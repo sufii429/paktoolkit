@@ -23,14 +23,14 @@ h2{font-size:1.3rem;margin:30px 0 10px}
 h3{font-size:1.08rem;margin:18px 0 6px}
 .breadcrumb{font-size:.9rem;color:var(--muted);padding-top:14px}
 .breadcrumb a{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
-.card{background:var(--card);border:2.5px solid var(--ink);border-radius:0;padding:20px 20px 20px 30px;text-decoration:none;color:var(--ink);display:block;box-shadow:none;position:relative;transition:background .12s ease}
+.grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:0;padding:13px 14px 13px 26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:center;min-height:72px;box-shadow:none;position:relative;transition:background .12s ease}
 .card:hover{background:#FFFDF6;border-color:var(--ink);box-shadow:none;transform:none}
 .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--green)}
 .grid .card:nth-child(3n+2)::before{background:var(--ink)}
 .card .icon{font-size:1.5rem;width:52px;height:52px;border-radius:0;background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
-.card h3{margin:10px 0 4px;color:var(--ink);font-weight:800}
-.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card h3{margin:0 0 3px;color:var(--ink);font-weight:800;font-size:1.06rem;line-height:1.15;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.5}
 .toolbox{background:#fff;border:2.5px solid var(--ink);border-radius:0;padding:18px;margin:14px 0;box-shadow:none}
 .toolbox label{display:block;font-weight:600;margin:12px 0 4px}
 .toolbox input,.toolbox select{width:100%;padding:12px;font-size:1rem;border:2px solid var(--ink);border-radius:0;min-height:48px;background:#fff;font-family:inherit}
@@ -77,12 +77,12 @@ canvas.preview, img.preview{max-width:100%;border:1px solid var(--line);border-r
   .searchbox{border-radius:0;padding:14px 16px;box-shadow:none}
   h1{font-size:1.45rem}
   /* app grid cards with coloured icon tiles */
-  .grid{grid-template-columns:1fr 1fr;gap:12px}
-  .card{border:2.5px solid var(--ink);border-radius:0;box-shadow:none;padding:15px 13px 15px 24px}
-  .card:active{transform:scale(.97)}
+  .grid{gap:10px}
+  .card{border:2.5px solid var(--ink);border-radius:0;box-shadow:none;padding:13px 14px 13px 26px}
+  .card:active{background:#FFFDF6}
   .card .icon{font-size:1.35rem;width:46px;height:46px;border-radius:0;background:var(--card);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-  .card h3{font-size:1rem}
-  .card p{font-size:.85rem}
+  .card h3{font-size:1.06rem}
+  .card p{font-size:.84rem}
   /* tool sheet */
   .toolbox{border:2.5px solid var(--ink);border-radius:0;box-shadow:none;padding:18px 16px}
   .toolbox input,.toolbox select{border:2px solid var(--ink);background:#fff;border-radius:0;min-height:52px;padding:12px 14px}

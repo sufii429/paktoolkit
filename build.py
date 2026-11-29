@@ -172,7 +172,7 @@ def footer(active="", extra=""):
 def card(slug):
     t = TOOLS[slug]
     search = esc(t["name"] + " " + t["blurb"])
-    return f'<a class="card tool-card" data-search="{search}" href="/{slug}/"><div class="icon">{t["icon"]}</div><h3>{esc(t["name"])}</h3><p>{esc(t["blurb"])}</p></a>'
+    return f'<a class="card tool-card" data-search="{search}" href="/{slug}/"><h3>{esc(t["name"])}</h3><p>{esc(t["blurb"])}</p></a>'
 
 def faq_html(faqs):
     parts = []
