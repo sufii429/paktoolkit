@@ -24,8 +24,8 @@ CATEGORIES = {
     "everyday-calculators": {
         "name": "Everyday Calculators",
         "icon": "🔢",
-        "intro": "Small tools for everyday questions — an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, and a meeting time overlap finder for Karachi, London, Dubai and more. Everything runs in your browser; nothing is sent anywhere.",
-        "tools": ["age-calculator", "whatsapp-link-maker", "invoice-maker", "email-signature-maker", "campaign-link-builder", "meeting-time-overlap"],
+        "intro": "Small tools for everyday questions — an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, a meeting time overlap finder for Karachi, London, Dubai and more, and a CV maker that turns a simple form into a ready-to-send PDF for job seekers. Everything runs in your browser; nothing is sent anywhere.",
+        "tools": ["age-calculator", "whatsapp-link-maker", "invoice-maker", "email-signature-maker", "campaign-link-builder", "meeting-time-overlap", "cv-maker"],
     },
     "cards-invitations": {
         "name": "Cards & Invitations",
@@ -568,6 +568,71 @@ TOOLS["meeting-time-overlap"] = _tool(
      ("Can I compare more than three cities?", "Yes — tick as many as you like. The more cities you add, the smaller the shared window gets, which is exactly the point of the tool."),
      ("Is anything I enter sent anywhere?", "No. The times are worked out inside your browser; nothing leaves your device.")],
     False)
+
+TOOLS["cv-maker"] = _tool(
+    "cv-maker", "everyday-calculators", "CV Maker", "📄",
+    "Fill a simple form and download a clean, ready-to-send CV as a PDF — free, in about 3 minutes.",
+    "This CV maker turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF — the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers — medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs — who otherwise pay a shop or send an untidy Word file.",
+    """
+<h3>Your details</h3>
+<div class="row2">
+<div><label for="cv-name">Full name *</label><input id="cv-name" type="text" placeholder="e.g. Ahmed Khan" autocomplete="name"></div>
+<div><label for="cv-title">Applying for (post)</label><input id="cv-title" type="text" placeholder="e.g. Medical Representative"></div>
+</div>
+<div class="row2">
+<div><label for="cv-phone">Phone / WhatsApp *</label><input id="cv-phone" type="tel" inputmode="tel" enterkeyhint="done" placeholder="e.g. 0300 1234567" autocomplete="tel"></div>
+<div><label for="cv-email">Email</label><input id="cv-email" type="email" inputmode="email" enterkeyhint="done" placeholder="e.g. ahmed.khan@gmail.com" autocomplete="email"></div>
+</div>
+<div class="row2">
+<div><label for="cv-city">City</label><input id="cv-city" type="text" placeholder="e.g. Faisalabad"></div>
+<div><label for="cv-salary">Expected salary (optional)</label><input id="cv-salary" type="text" placeholder="e.g. Rs 80,000 per month"></div>
+</div>
+<label for="cv-photo">Photo (optional)</label>
+<input id="cv-photo" type="file" accept="image/*">
+<p class="small">A photo is optional — many companies in Pakistan expect one on the CV. It is placed on your CV only; it is never uploaded anywhere.</p>
+<label for="cv-summary">Professional summary (optional)</label>
+<textarea id="cv-summary" rows="3" placeholder="2-3 lines about yourself — e.g. Medical Representative with 3 years of experience in the Faisalabad territory, consistently achieving monthly sales targets."></textarea>
+<h3>Experience</h3>
+<div id="cv-exp-rows"></div>
+<button class="btn secondary" id="cv-exp-add" type="button">+ Add experience</button>
+<h3>Education</h3>
+<div id="cv-edu-rows"></div>
+<button class="btn secondary" id="cv-edu-add" type="button">+ Add education</button>
+<h3>Pharma details (optional)</h3>
+<label for="cv-territories">Territories covered</label>
+<input id="cv-territories" type="text" placeholder="e.g. Faisalabad, Jhang, Toba Tek Singh">
+<label for="cv-brands">Brands / products handled</label>
+<input id="cv-brands" type="text" placeholder="e.g. Antibiotics, multivitamins, gastro range">
+<div class="row2">
+<div><label for="cv-skills">Skills (comma separated)</label><input id="cv-skills" type="text" placeholder="e.g. Doctor calling, Product knowledge, MS Office"></div>
+<div><label for="cv-langs">Languages</label><input id="cv-langs" type="text" placeholder="e.g. Urdu, English, Punjabi"></div>
+</div>
+<h3>Template</h3>
+<div class="cv-tpls" role="radiogroup" aria-label="CV template">
+<label class="cv-tpl"><input type="radio" name="cv-tpl" value="classic" checked> Classic — formal, black &amp; white</label>
+<label class="cv-tpl"><input type="radio" name="cv-tpl" value="modern"> Modern — blue sidebar</label>
+</div>
+<h3>Your CV — live preview</h3>
+<div class="cv-sheet" id="cv-sheet"></div>
+<label class="cv-nl"><input type="checkbox" id="cv-newsletter"> Har haftay ki nayi jobs email par bhejein — subscribe me to MrJobs Weekly (free, optional)</label>
+<button class="btn" id="cv-download" type="button">Download CV as PDF</button>
+<p class="small" id="cv-note" role="status" aria-live="polite">Fill the form — your CV builds itself in the preview as you type. When it looks right, download the PDF and send it with your application.</p>
+<button class="btn secondary" id="cv-sample" type="button">Fill a sample first — see how it looks</button>
+<p class="small">Looking for a job to send this CV to? See today's vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>.</p>
+""",
+    ["Type your name, phone number and the post you are applying for — the CV preview builds itself as you type.",
+     "Add your experience and education, plus pharma details like territories covered and brands handled if they apply. Pick the Classic or Modern template.",
+     "Press Download CV as PDF and send the file with your job application on WhatsApp or email."],
+    "Everything happens inside your browser. As you type, the tool rebuilds the CV preview from your details; when you press download, it draws the same CV into a real PDF file on your own device using an open-source PDF library loaded on demand. No account, no server and no storage are involved — the details you type never leave your phone or computer, and closing this page wipes them. The one exception is the optional MrJobs Weekly tick-box: only if you tick it are your name, email and city sent to MrJobs so the weekly jobs email can reach you.",
+    "Example: Ahmed Khan, applying for Medical Representative, adds 3 years at a pharma company in Faisalabad, a BSc, his territories (Faisalabad and Jhang) and brands handled — and downloads a one-page Classic CV as a clean PDF, ready to attach to a WhatsApp application the same minute.",
+    [("Is the CV maker really free?", "Yes — completely free, no sign-up, no watermark and no limit on downloads. Make as many versions as you like, for example one per post you apply to."),
+     ("Is my personal data saved anywhere?", "No. Your details and photo are processed inside your browser only and are never uploaded or stored. When you close the page, they are gone. Only the optional MrJobs Weekly subscription sends your name, email and city — and only if you tick that box yourself."),
+     ("Should I add a photo to my CV?", "It is optional. Many Pakistani companies, including pharma companies hiring medical representatives, are used to a photo on the CV. If you add one, use a clear, plain-background photo — our Passport Size Photo Maker can prepare one."),
+     ("Why is there no Current Salary field?", "Deliberately. Your current salary is your private information and sharing it weakens your position in an interview. This CV carries only your expected salary, and that too only if you choose to write it."),
+     ("Which template should I pick?", "Classic is the safe, formal choice for pharma companies and government-style applications. Modern, with its blue sidebar, stands out a little more and suits private-sector and sales roles. Both carry exactly the same details."),
+     ("Can I make a CV on my phone?", "Yes — the form, the live preview and the PDF download all work on a phone. Most people finish in about three minutes.")],
+    False,
+    '<p class="note"><strong>Your privacy:</strong> this CV maker runs entirely in your browser — your name, number, photo and work history are never uploaded or saved anywhere. The only exception is the optional MrJobs Weekly tick-box above, which sends your name, email and city to <a href="https://mrjobs.top/">MrJobs</a> only if you tick it.</p>')
 
 TOOLS["wedding-invitation-maker"] = _tool(
     "wedding-invitation-maker", "cards-invitations", "Wedding Invitation Maker", "💌",

@@ -196,3 +196,46 @@ details.wsub summary{font-size:.95rem}
 .cookiebar a{color:#9fe8c1;text-decoration:underline}
 .cookiebar button{flex:none;background:#fff;color:var(--green-dark);border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.86rem;cursor:pointer;min-height:40px}
 @media(max-width:700px){.cookiebar{left:10px;right:10px;bottom:86px;max-width:none}}
+
+/* CV Maker (2026-11-29) */
+.cv-row{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:#fbfdfb}
+.cv-row input{width:100%;margin-bottom:8px}
+.cv-del{background:#fde8e8;border:1px solid #e5b4b4;color:#a11;border-radius:9px;min-height:40px;cursor:pointer;font-size:.9rem;padding:6px 14px}
+.cv-tpls{display:grid;gap:8px;margin:6px 0 4px}
+.cv-tpl{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer;font-weight:600}
+.cv-tpl input{width:20px;height:20px;flex:none}
+.cv-nl{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:600;cursor:pointer;line-height:1.45}
+.cv-nl input{width:22px;height:22px;flex:none;margin-top:2px}
+.cv-sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 28px;color:#1a1a1a;font-family:Arial,Helvetica,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.cv-sheet p{margin:3px 0;line-height:1.5}
+.cv-ph{color:#9aa3a8}
+.cv-photo-c{width:92px;height:92px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 10px}
+.cv-photo-m{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block;margin-bottom:14px}
+.cv-classic .cv-name{font-size:1.65rem;font-weight:800;text-align:center;letter-spacing:.3px}
+.cv-classic .cv-title{text-align:center;font-size:1.02rem;color:#444;margin-top:2px}
+.cv-contact{text-align:center;color:#555;font-size:.9rem;margin-top:4px!important}
+.cv-sec{margin-top:16px}
+.cv-sec>h3{font-size:.9rem;letter-spacing:1.6px;text-transform:uppercase;border-bottom:2px solid #1a1a1a;padding-bottom:4px;margin:0 0 8px}
+.cv-entry{margin-bottom:9px}
+.cv-entry-head{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.cv-entry-dur{font-weight:400;color:#666;white-space:nowrap;font-size:.88rem}
+.cv-entry-det{color:#333}
+.cv-mod{display:flex;margin:-26px -28px}
+.cv-side{width:34%;background:#14507a;color:#fff;padding:24px 18px;border-radius:11px 0 0 11px}
+.cv-side .cv-sec>h3{border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font-size:.76rem;letter-spacing:.6px}
+.cv-side{overflow:hidden}
+.cv-side p{color:#eaf2f8;font-size:.9rem;word-break:break-word}
+.cv-main{flex:1;padding:24px 22px;min-width:0}
+.cv-modern .cv-name{font-size:1.55rem;font-weight:800;color:#14507a}
+.cv-modern .cv-title{font-size:1rem;color:#555;margin-top:2px}
+.cv-modern .cv-sec>h3{border-bottom:2px solid #14507a;color:#14507a}
+@media(max-width:560px){
+  .cv-sheet{padding:18px 16px}
+  .cv-mod{margin:-18px -16px}
+  .cv-side{padding:16px 12px}
+  .cv-main{padding:16px 14px}
+  .cv-classic .cv-name{font-size:1.3rem}
+  .cv-modern .cv-name{font-size:1.2rem}
+  .cv-entry-head{flex-wrap:wrap}
+  .cv-photo-m{width:72px;height:72px}
+}
