@@ -121,17 +121,20 @@ def head(row, path):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{BASE}/assets/og-image.jpg">
-<meta name="theme-color" content="#065e32">
+<meta name="theme-color" content="#0B5136">
 <meta name="p:domain_verify" content="7ae647abf07bf072976110be1bf1a763"/>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 {schema_for(path, row)}
 </head>"""
 
 HEADER = """<header class="site"><div class="wrap header-in">
-<a class="logo" href="/"><img class="logo-mark" src="/assets/logo-mark.png" alt="PakToolkit logo" width="38" height="38">Pak<span>Toolkit</span></a>
+<a class="logo" href="/"><img class="logo-mark" src="/assets/logo-mark.png" alt="PakToolkit logo" width="38" height="38"><span class="logo-text">Pak<span>Toolkit</span></span></a>
 <nav class="mainnav">
 <a href="/pakistan-calculators/">Pakistan Calculators</a>
 <a href="/image-tools/">Image Tools</a>
@@ -251,7 +254,7 @@ def category_page(path, row):
 STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools — always on top of the homepage.
 
 def home_page(path, row):
-    star_cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS)
+    star_cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS and s != "wedding-invitation-maker")  # wedding gets the teal feature panel below
     sections = [f'<section class="cat-section star-section"><h2>⭐ Star Tools</h2><div class="grid">{star_cards}</div></section>']
     for cslug, cat in CATEGORIES.items():
         cards = "\n".join(card(s) for s in cat["tools"])
@@ -265,8 +268,10 @@ def home_page(path, row):
 <p>Free online tools made for Pakistan — bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools. No sign-up, works on mobile, and your files stay on your device.</p>
 <input class="searchbox" id="toolSearch" type="search" placeholder="Search tools… try “bijli”, “pdf” or “zakat”" aria-label="Search tools">
 </div>
+<section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
+<section class="wedding-panel"><h2 class="wedding-title">{esc(TOOLS["wedding-invitation-maker"]["name"])}</h2><p>{esc(TOOLS["wedding-invitation-maker"]["blurb"])}</p><a class="wedding-link" href="/wedding-invitation-maker/">{esc(TOOLS["wedding-invitation-maker"]["name"])}</a></section>
 {''.join(sections)}
-<section>
+<section class="panel-block">
 <h2>Why PakToolkit</h2>
 <p><strong>Pakistan first:</strong> global tool sites do not have Pakistani tariff slabs, the MDCAT 10/40/50 formula or a Marla/Kanal converter. We do.</p>
 <p><strong>Private by design:</strong> every tool runs inside your browser. Your images, PDFs and numbers are never uploaded to a server — we could not see them even if we wanted to.</p>
