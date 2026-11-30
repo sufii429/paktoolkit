@@ -288,6 +288,27 @@ def home_page(path, row):
 </main>
 {footer('home')}"""
 
+def not_found_page():
+    row = {"title": "Page Not Found | PakToolkit",
+           "meta_description": "This page does not exist on PakToolkit. Go back to the homepage to find free online tools for Pakistan.",
+           "url": BASE + "/404.html", "h1": "Page Not Found", "schema_types": ""}
+    h = head(row, "/404.html")
+    h = h.replace(f'<link rel="canonical" href="{BASE}/404.html">', '<meta name="robots" content="noindex">')
+    h = h.replace(f'<meta property="og:url" content="{BASE}/404.html">', '')
+    cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS)
+    return f"""{h}
+<body>
+{HEADER}
+<main class="wrap">
+<div class="hero">
+<h1>404 — Page Not Found</h1>
+<p>The page you are looking for does not exist, or its address has changed. Head back to the homepage, or pick one of the popular tools below.</p>
+<a class="btn-primary" href="/">Back to homepage</a>
+</div>
+<section class="cat-section"><h2>⭐ Star Tools</h2><div class="grid">{cards}</div></section>
+</main>
+{footer('home')}"""
+
 def trust_page(path, row):
     slug = path.strip("/")
     title, sections = TRUST[slug]
@@ -377,6 +398,8 @@ def main():
     shutil.copy(os.path.join(HERE, "robots.txt"), os.path.join(DIST, "robots.txt"))
     # engine-test.html and imgly-test.html stay in the repo as dormant diagnostics (not copied to dist).
     # Engine comparison concluded 2026-11-09: BiRefNet-lite 512 (WASM + fp32) won and is integrated in tools.js.
+    with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
+        f.write(not_found_page())
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap(built))
     print(f"Built {len(built)} pages into dist/")
