@@ -17,6 +17,7 @@ nav.mainnav a:hover{background:rgba(255,255,255,.16);color:#fff}
 .hero{background:var(--green);border:3px solid var(--ink);border-radius:0;padding:38px 30px 34px;margin:20px 0 6px;color:#fff;box-shadow:none}
 .hero h1{font-size:2.1rem;margin:0 0 14px;line-height:1.05;color:#fff;font-weight:900;letter-spacing:-.02em;display:inline-block;border-bottom:7px solid var(--marigold);padding-bottom:10px}
 .hero p{color:#fff;max-width:640px;margin:0 0 18px}
+.hero a{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .searchbox{width:100%;padding:15px 18px;font-size:1.06rem;border:2.5px solid var(--ink);border-radius:0;min-height:56px;background:#fff;box-shadow:none;font-family:inherit}
 h1{font-size:1.7rem;line-height:1.25;margin:14px 0 8px}
 h2{font-size:1.3rem;margin:30px 0 10px}
