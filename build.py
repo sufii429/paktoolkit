@@ -173,7 +173,7 @@ def footer(active="", extra=""):
 """ + tabbar(active) + """
 <script src="/assets/tools.js" defer></script>
 """ + extra + """
-<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit sets no tracking cookies. Two small choices are stored on your own device only — see our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
+<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic — no advertising cookies, and nothing you enter in a tool ever leaves your device. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
 <script>(function(){try{var k="pt-cookie-consent";if(!localStorage.getItem(k)){var b=document.getElementById("cookiebar");if(b){b.hidden=false;document.getElementById("cookieok").addEventListener("click",function(){try{localStorage.setItem(k,"1");}catch(e){}b.hidden=true;});}}}catch(e){}})();</script>
 </body></html>"""
 
