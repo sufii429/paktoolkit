@@ -189,9 +189,14 @@ def related(slug):
     rest = [s for s in rot if TOOLS[s]["cat"] != tool["cat"]]
     return (same + rest)[:3]
 
+INT_NOTES = {
+    "cv-maker": '<p class="note">Need a photo for your CV? Make a correct <a href="/passport-size-photo-maker/">passport size photo</a> free with our photo maker, then add it here.</p>',
+    "image-converter": '<p class="note">Converting a photo for an application form? If it also has to be passport size, make the <a href="/passport-size-photo-maker/">passport size photo</a> first, then convert it here.</p>',
+}
+
 CROSS_NOTES = {
     "passport-size-photo-maker": '<p class="note">Applying for a job? A correct-size photo is only step one — see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
-    "image-compressor-to-kb": '<p class="note">Making a photo or document small enough for an online job application? When it is ready, see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
+    "image-compressor-to-kb": '<p class="note">Making a photo or document small enough for an online job application? If the form also needs the photo itself in passport size, start with our <a href="/passport-size-photo-maker/">passport size photo maker</a>. When everything is ready, see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
 }
 
 def tool_page(path, row):
@@ -225,6 +230,7 @@ def tool_page(path, row):
 <p>{esc(t['works'])}</p>
 <p><strong>Worked example:</strong> {esc(t['example'])}</p>
 {CROSS_NOTES.get(slug, '')}
+{INT_NOTES.get(slug, '')}
 {t['extra']}
 <h2>Frequently asked questions</h2>
 {faq_html(t['faqs'])}
@@ -265,7 +271,7 @@ def home_page(path, row):
 <main class="wrap">
 <div class="hero">
 <h1>{esc(row['h1'])}</h1>
-<p>Free online tools made for Pakistan — bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools. No sign-up, works on mobile, and your files stay on your device.</p>
+<p>Free online tools made for Pakistan — bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
 <input class="searchbox" id="toolSearch" type="search" placeholder="Search tools… try “bijli”, “pdf” or “zakat”" aria-label="Search tools">
 </div>
 <section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
