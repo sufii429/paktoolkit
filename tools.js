@@ -1202,7 +1202,7 @@ function buildSignature(f){
   if (f.phone) rows += '<tr><td style="color:#5a4632;font-size:13px;padding:1px 0;">&#9742; ' + escHtml(f.phone) + '</td></tr>';
   if (f.email) rows += '<tr><td style="font-size:13px;padding:1px 0;"><a href="mailto:' + escHtml(f.email) + '" style="color:#065e32;text-decoration:none;">' + escHtml(f.email) + '</a></td></tr>';
   if (f.web) rows += '<tr><td style="font-size:13px;padding:1px 0;"><a href="' + escHtml(f.webUrl) + '" style="color:#065e32;text-decoration:none;">' + escHtml(f.web) + '</a></td></tr>';
-  var img = f.photo ? '<td style="padding-right:12px;vertical-align:middle;"><img src="' + escHtml(f.photo) + '" alt="" width="64" height="64" style="border-radius:50%;display:block;"></td>' : "";
+  var img = f.photo ? '<td style="padding-right:12px;vertical-align:middle;"><img src="' + escHtml(f.photo) + '" alt="Invoice photo" width="64" height="64" style="border-radius:50%;display:block;"></td>' : "";
   var name = escHtml(f.name || "Your Name");
   var role = escHtml([f.role, f.company].filter(Boolean).join(" · ") || "");
   return '<table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;"><tr>' + img +
@@ -1566,7 +1566,7 @@ function initCV(){
     if (d.tpl === "modern"){
       var wrap = el("div"); wrap.className = "cv-mod";
       var side = el("aside"); side.className = "cv-side";
-      if (cvPhotoUrl){ var im = el("img"); im.src = cvPhotoUrl; im.alt = ""; im.className = "cv-photo-m"; side.appendChild(im); }
+      if (cvPhotoUrl){ var im = el("img"); im.src = cvPhotoUrl; im.alt = "Your CV photo"; im.className = "cv-photo-m"; side.appendChild(im); }
       var sc = sec(side, "Contact");
       sc.appendChild(el("p", d.phone || "03xx xxxxxxx"));
       if (d.email) sc.appendChild(el("p", d.email));
@@ -1581,7 +1581,7 @@ function initCV(){
       fillMain(main, d, true);
       wrap.appendChild(main); sheet.appendChild(wrap);
     } else {
-      if (cvPhotoUrl){ var im2 = el("img"); im2.src = cvPhotoUrl; im2.alt = ""; im2.className = "cv-photo-c"; sheet.appendChild(im2); }
+      if (cvPhotoUrl){ var im2 = el("img"); im2.src = cvPhotoUrl; im2.alt = "Your CV photo"; im2.className = "cv-photo-c"; sheet.appendChild(im2); }
       var nm2 = el("div"); nm2.className = "cv-name"; nm2.appendChild(span(d.name, "Your Name")); sheet.appendChild(nm2);
       var tt2 = el("div"); tt2.className = "cv-title"; tt2.appendChild(span(d.title, "Post you are applying for")); sheet.appendChild(tt2);
       sheet.appendChild(contactLine(d));
