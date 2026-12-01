@@ -574,7 +574,7 @@ TOOLS["meeting-time-overlap"] = _tool(
 TOOLS["cv-maker"] = _tool(
     "cv-maker", "everyday-calculators", "CV Maker", "📄",
     "Fill a simple form and download a clean, ready-to-send CV as a PDF — free, in about 3 minutes.",
-    "This CV maker turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF — the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers — medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs — who otherwise pay a shop or send an untidy Word file.",
+    "This free CV maker online turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF — the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers — medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs — who otherwise pay a shop or send an untidy Word file. Whether you call it a CV or a resume, the result is the same clean PDF employers expect.",
     """
 <h3>Your details</h3>
 <div class="row2">
