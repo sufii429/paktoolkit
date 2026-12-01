@@ -20,6 +20,16 @@ CATEGORIES = {
         "icon": "📄",
         "intro": "Merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
         "tools": ["merge-pdf", "split-pdf", "jpg-to-pdf"],
+        "body": [
+            "Your documents never leave your device. Most PDF websites work by uploading your file to their server, doing the job there and sending the result back — which means a copy of your document sits on a stranger's computer. PakToolkit is built the other way round: the PDF libraries (pdf-lib and pdf.js) load into your browser and do all the work on your own phone or computer. A bank statement, a CNIC scan, a degree or a signed contract is never transmitted to us, never stored anywhere, and cannot be seen by anyone else. Close the tab and everything is gone.",
+            "Which tool do you need? Use Merge PDF when a job portal, university or embassy asks for one single file — combine your CNIC, degrees and experience letters into a single upload instead of fighting with separate attachments. Use Split PDF when you only need a few pages out of a long document — two pages of a bank statement, or one certificate out of a combined scan. Use JPG to PDF when your documents exist as photos: photograph each page with your phone, turn the pictures into one clean PDF, and send or upload that instead of loose images.",
+            "All three tools are free, with no sign-up, no watermark and no page-count limit. The only limit is your device's memory: ordinary application documents of a few megabytes merge, split and convert in seconds, even on an older phone.",
+        ],
+        "faqs": [
+            ("Are my PDF files uploaded to your server?", "No. There is no upload at all — the tools run as JavaScript inside your browser, on your device. Your PDFs are never sent to PakToolkit or anywhere else."),
+            ("Why do portals ask for one merged PDF?", "Most application systems accept a single attachment per field. Merging your documents into one PDF, in the right order, is the standard way to submit a complete application."),
+            ("Can I use these PDF tools on my phone?", "Yes. The tools are made for phones first: pick the files from your gallery or file manager, press the button, and download the result — no app to install."),
+        ],
     },
     "everyday-calculators": {
         "name": "Everyday Calculators",
@@ -236,7 +246,7 @@ TOOLS["passport-size-photo-maker"] = _tool(
     ["Choose a clear front-facing photo — a plain wall behind you gives the cleanest background removal.",
      "Adjust the zoom slider so your face fills the frame the way you want, and pick White, Blue or Keep original as the background.",
      "Press Make passport photo and download the 413 × 531 px JPG. For the studio, also make the print sheet — 4 copies on one 4 × 6 inch page."],
-    "The standard passport photo size is 35 mm wide and 45 mm high — that is 3.5 × 4.5 cm, or 1.38 × 1.77 inches. As a digital image at print quality (300 DPI), the passport size image size is 413 × 531 pixels. The tool centre-crops your picture to the 35:45 ratio — keeping the face area — and places it on a white background at exactly that size.",
+    "The standard passport photo size is 35 mm wide and 45 mm high — that is 3.5 × 4.5 cm, or 1.38 × 1.77 inches. As a digital image at print quality (300 DPI), the passport size image size is 413 × 531 pixels. The tool centre-crops your picture to the 35:45 ratio — keeping the face area — and exports it at exactly that size. If you pick White or Blue, its on-device AI first removes your photo's original background and replaces it cleanly; with Keep, your original background stays as it is.",
     "Example: a normal selfie cropped with zoom 1.4 usually frames the head and shoulders correctly for a 35 × 45 mm print.",
     [("What is the passport size photo size in mm, cm, inches and pixels?", "The passport photo size is 35 × 45 mm, which is 3.5 × 4.5 cm or 1.38 × 1.77 inches. As a digital image at 300 DPI it is 413 × 531 pixels — exactly the size this tool makes. This is the size used in Pakistan for passports and CNIC-related forms."),
      ("How can I make a passport size photo online for free?", "Upload any clear front-facing photo above, adjust the zoom so your face fills the frame, choose a white or blue background and press Make passport photo. The finished JPG downloads straight away — free, with no sign-up and no watermark."),
@@ -244,7 +254,19 @@ TOOLS["passport-size-photo-maker"] = _tool(
      ("Can I use this photo for online forms?", "Yes — the JPG is sized for both printing and uploading. If a form also has a KB limit, run the result through our Image Compressor to KB tool."),
      ("What background should a passport photo have?", "A plain white background is the standard requirement (some forms ask for blue). This tool removes your photo's background with a photo-grade AI matting model — it works on busy backgrounds too, not just plain walls, and keeps hair edges clean — and replaces it with white or blue. The AI model downloads once (about 190 MB) and then runs entirely on your device; your photo is never uploaded."),
      ("Is my photo uploaded anywhere?", "No. The crop is made in your browser; your files never leave your device.")],
-    False)
+    False,
+    """
+<h2>Pakistan passport photo requirements</h2>
+<table class="reqtable">
+<tr><th>Photo size (print)</th><td>35 × 45 mm (3.5 × 4.5 cm, or 1.38 × 1.77 inches)</td></tr>
+<tr><th>This tool's output</th><td>413 × 531 pixels at 300 DPI — exactly the print size above</td></tr>
+<tr><th>Head size</th><td>29 to 34 mm from chin to the top of the head — about 64–76% of the photo's height</td></tr>
+<tr><th>Background</th><td>Plain white</td></tr>
+<tr><th>Online upload (DGIP e-Services Portal)</th><td>JPG or PNG, and the file must not exceed 20 KB</td></tr>
+<tr><th>Photo age</th><td>Taken within the last 6 months</td></tr>
+</table>
+<p class="small">Requirements as published on the Directorate General of Immigration &amp; Passports (DGIP) photo requirements page, checked December 2026. Portals can change their rules, so confirm on the portal before you submit — and if your file must fit a KB limit, shrink it free with our <a href="/image-compressor-to-kb/">Image Compressor to KB</a>.</p>
+""")
 
 TOOLS["image-converter"] = _tool(
     "image-converter", "image-tools", "Image Converter", "🔄",

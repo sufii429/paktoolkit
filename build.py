@@ -188,14 +188,32 @@ def faq_html(faqs):
         parts.append(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>")
     return "\n".join(parts)
 
+TOPICAL = {
+    "image-compressor-to-kb": ["passport-size-photo-maker", "merge-pdf", "jpg-to-pdf"],
+    "merge-pdf": ["jpg-to-pdf", "split-pdf", "image-compressor-to-kb"],
+    "jpg-to-pdf": ["merge-pdf", "split-pdf", "image-compressor-to-kb"],
+    "split-pdf": ["merge-pdf", "jpg-to-pdf"],
+    "passport-size-photo-maker": ["image-compressor-to-kb", "cv-maker", "image-converter"],
+    "cv-maker": ["passport-size-photo-maker", "image-compressor-to-kb"],
+}
+
 def related(slug):
     tool = TOOLS[slug]
     order = list(TOOLS)
     k = order.index(slug)
     rot = order[k + 1:] + order[:k]
-    same = [s for s in rot if TOOLS[s]["cat"] == tool["cat"]]
-    rest = [s for s in rot if TOOLS[s]["cat"] != tool["cat"]]
-    return (same + rest)[:3]
+    picked = [s for s in TOPICAL.get(slug, []) if s in TOOLS and s != slug]
+    same = [s for s in rot if TOOLS[s]["cat"] == tool["cat"] and s not in picked]
+    rest = [s for s in rot if TOOLS[s]["cat"] != tool["cat"] and s not in picked]
+    return (picked + same + rest)[:6]
+
+UPDATED_NOTES = {
+    "bijli-bill-calculator": '<p class="note">Last updated: 2026. Tariff source: DISCO tariff under S.R.O. 279(I)/2026 (NEPRA). Rates are editable on the page, and your DISCO bill is always final.</p>',
+    "salary-tax-calculator-pakistan": '<p class="note">Last updated: November 2026. Source: FBR Circular No. 02 of 2026-27 — salaried income tax slabs under the Finance Act 2026.</p>',
+    "mdcat-aggregate-calculator": '<p class="note">Last updated: 2026. Formula source: the standard MDCAT aggregate weightage — Matric 10%, FSc 40%, MDCAT 50%.</p>',
+    "marla-kanal-converter": '<p class="note">Last updated: 2026. Units: standard Punjab land measurement — 1 Marla = 272.25 sq ft; 1 Kanal = 20 Marla = 5,445 sq ft.</p>',
+    "zakat-calculator": '<p class="note">Last updated: December 2026. Nisab source: Ministry of Poverty Alleviation and Social Safety notification for 1447 AH — Rs 503,529, the value of 52.5 tola silver.</p>',
+}
 
 INT_NOTES = {
     "cv-maker": '<p class="note">Need a photo for your CV? Make a correct <a href="/passport-size-photo-maker/">passport size photo</a> free with our photo maker, then add it here.</p>',
@@ -212,6 +230,7 @@ def tool_page(path, row):
     t = TOOLS[slug]
     cat = CATEGORIES[t["cat"]]
     steps = "\n".join(f"<li>{esc(s)}</li>" for s in t["steps"])
+    example = t["example"][9:] if t["example"].startswith("Example: ") else t["example"]
     steps_ur_html = ""
     if t.get("steps_ur"):
         items_ur = "\n".join(f"<li>{esc(s)}</li>" for s in t["steps_ur"])
@@ -236,7 +255,7 @@ def tool_page(path, row):
 {steps_ur_html}
 <h2>How it works</h2>
 <p>{esc(t['works'])}</p>
-<p><strong>Worked example:</strong> {esc(t['example'])}</p>
+<p><strong>Worked example:</strong> {esc(example)}</p>
 {CROSS_NOTES.get(slug, '')}
 {INT_NOTES.get(slug, '')}
 {t['extra']}
@@ -244,6 +263,7 @@ def tool_page(path, row):
 {faq_html(t['faqs'])}
 <h2>Related tools</h2>
 <div class="grid">{rel_cards}</div>
+{UPDATED_NOTES.get(slug, '')}
 {disclaimer}
 </main>
 {footer(TAB_FOR_CAT[t['cat']], '<script src="/assets/shotdata-maroon.js" defer></script><script src="/assets/shotdata-green.js" defer></script><script src="/assets/shotdata-royal.js" defer></script><script src="/assets/fabricdata.js" defer></script><script src="/assets/floraldata.js" defer></script><script src="/assets/floralalphadata.js" defer></script><script src="/assets/lifafadata.js" defer></script><script src="/assets/premiumdata.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script><script src="/assets/designcardsdata.js" defer></script><script src="/assets/wedding.js?v=24" defer></script><script src="/assets/lifafa.js?v=3" defer></script><script src="/assets/premium.js?v=1" defer></script>' if slug == "wedding-invitation-maker" else ('<script src="/assets/ramadan.js?v=7" defer></script>' if slug == "ramadan-calendar-maker" else ('<script src="/assets/eid.js?v=9" defer></script>' if slug == "eid-card-maker" else "")))}"""
@@ -253,6 +273,11 @@ def category_page(path, row):
     slug = path.strip("/")
     cat = CATEGORIES[slug]
     cards = "\n".join(card(s) for s in cat["tools"])
+    body_html = ""
+    if cat.get("body"):
+        body_html = "\n" + "\n".join(f"<p>{esc(p)}</p>" for p in cat["body"])
+        if cat.get("faqs"):
+            body_html += "\n<h2>Frequently asked questions</h2>\n" + faq_html(cat["faqs"])
     return f"""{head(row, path)}
 <body>
 {HEADER}
@@ -262,6 +287,7 @@ def category_page(path, row):
 <p>{esc(cat['intro'])}</p>
 <div class="grid">{cards}</div>
 <p class="small">Every tool on PakToolkit is free, needs no sign-up, and runs in your browser — your files never leave your device.</p>
+{body_html}
 </main>
 {footer(TAB_FOR_CAT[slug])}"""
 
