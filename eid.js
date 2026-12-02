@@ -1,4 +1,4 @@
-/* PakToolkit — Eid Card Maker.
+/* PakToolkit, Eid Card Maker.
    Retro 90s-style Eid cards drawn entirely on a canvas in the visitor's
    browser: five free designs, funny and emotional Urdu shayari presets,
    sender/recipient name personalisation, PNG download and WhatsApp share.
@@ -37,13 +37,13 @@ function initEid(){
     seed = 7;
     for (var i = 0; i < n; i++){
       var x = 70 + rnd() * (W - 140), y = 60 + rnd() * yMax, r = 5 + rnd() * 9;
-      /* the middle band stays clear — a star never lands on the sher */
+      /* the middle band stays clear, a star never lands on the sher */
       if (y > 730 && y < 1020 && x > 105 && x < W - 105) continue;
       ctx.globalAlpha = 0.35 + rnd() * 0.6; star4(x, y, r, color);
     }
     ctx.globalAlpha = 1;
   }
-  /* True crescent path (two circle arcs) — no cut-out disc, so it sits
+  /* True crescent path (two circle arcs), no cut-out disc, so it sits
      cleanly on gradients and sunburst rays, with a soft 90s glow. */
   function crescent(x, y, r, color, cut){
     var dx = r * 0.42, dy = -r * 0.22, r2 = r * 0.82;
@@ -66,7 +66,7 @@ function initEid(){
     ctx.strokeStyle = c1; ctx.lineWidth = 6; ctx.strokeRect(34, 34, W - 68, H - 68);
     ctx.restore();
     ctx.strokeStyle = c2; ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-    /* 90s printed-card motif band — tiny diamonds marching between the rules */
+    /* 90s printed-card motif band, tiny diamonds marching between the rules */
     ctx.fillStyle = c2;
     for (var mx = 84; mx < W - 62; mx += 46){ dia(mx, 43, 5, c2); dia(mx, H - 43, 5, c2); }
     for (var my = 84; my < H - 62; my += 46){ dia(43, my, 5, c2); dia(W - 43, my, 5, c2); }
@@ -108,14 +108,14 @@ function initEid(){
     s = s || 1;
     ctx.fillStyle = color;
     ctx.fillRect(0, baseY, W, H - baseY);
-    /* side domes — fillStyle is re-set before every shape: star4() changes it */
+    /* side domes, fillStyle is re-set before every shape: star4() changes it */
     [-40, W - 190].forEach(function(x){
       ctx.fillStyle = color;
       ctx.beginPath(); ctx.arc(x + 115, baseY, 115 * s, Math.PI, 0); ctx.fill();
       ctx.fillRect(x + 103, baseY - 52 * s, 24, 52 * s);
       star4(x + 115, baseY - 66 * s, 13, win);
     });
-    /* main dome — no finial star: it used to land right on the sher's
+    /* main dome, no finial star: it used to land right on the sher's
        second line (Mazeen's screenshot, 2026-11-24) */
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.arc(W / 2, baseY, 185 * s, Math.PI, 0); ctx.fill();
@@ -161,7 +161,7 @@ function initEid(){
     return size;
   }
   function printedUrduFont(size){ return "700 " + size + "px 'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif"; }
-  /* Handwriting style: AlQalam Tehreeri for Urdu (self-hosted woff2 —
+  /* Handwriting style: AlQalam Tehreeri for Urdu (self-hosted woff2 -
      Mazeen's pick, 2026-11-19: thin pencil-like hand, full Urdu letters),
      Caveat for Latin. Loaded lazily, only when the style is picked. */
   function loadGF(){
@@ -172,17 +172,17 @@ function initEid(){
     document.head.appendChild(l);
   }
   /* Noto Nastaliq Urdu is NOT a system font on Android and the site never
-     loaded it as a webfont — printed cards silently fell back to the
+     loaded it as a webfont, printed cards silently fell back to the
      phone's default Urdu font (Mazeen's report, 2026-11-24).
      THE RACE (found 2026-11-24, after two wrong cache theories): the
      Google Fonts stylesheet is fetched async, and fonts.load() called
-     before it lands finds NO matching @font-face yet — its promise
+     before it lands finds NO matching @font-face yet, its promise
      resolves instantly with an empty list, the "wait" waits for nothing,
      and the card paints in the fallback font for good. On a warm cache
      the stylesheet is instant, which is why the maker (and any refresh)
      looked fine while a fresh guest view never did.
      waitFonts therefore retries until fonts.load() actually returns
-     faces — proof the stylesheet has landed and the font is in. */
+     faces, proof the stylesheet has landed and the font is in. */
   function fontSample(){
     return SHAYARI.map(function(s){ return s.join(" "); }).join(" ") + " عید مبارک کی طرف سے Ahmed Khan";
   }
@@ -193,7 +193,7 @@ function initEid(){
       tries++;
       Promise.all(specs.map(function(sp){ return document.fonts.load(sp, fontSample()); })).then(function(res){
         /* success = the font is verifiably usable for our text. check()
-           is the ground truth — load()'s returned list can stay empty in
+           is the ground truth, load()'s returned list can stay empty in
            some browsers even after the font has landed. */
         var ok = specs.every(function(sp){
           try { return document.fonts.check(sp, fontSample()); } catch (e) { return false; }
@@ -295,7 +295,7 @@ function initEid(){
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
         frame(this.main, this.accent);
         ctx.strokeStyle = this.accent; ctx.lineWidth = 2; ctx.strokeRect(70, 70, W - 140, H - 140);
-        /* stitched inner line — like the printed cards of the era */
+        /* stitched inner line, like the printed cards of the era */
         ctx.save(); ctx.strokeStyle = this.accent; ctx.lineWidth = 3; ctx.lineCap = "round";
         ctx.setLineDash([1, 12]); ctx.strokeRect(90, 90, W - 180, H - 180); ctx.restore();
         medallion(W / 2, 208, 104, this.accent);
@@ -327,7 +327,7 @@ function initEid(){
   });
 
   /* "Mera dost" versions of the two gendered shers (Mazeen, 2026-11-24:
-     the cake sher only had "meri dost" — a boy's version must exist too) */
+     the cake sher only had "meri dost", a boy's version must exist too) */
   var DOST_MERA = {
     0: ["ڈبے میں ڈبہ، ڈبے میں کیک", "میرا دوست لاکھوں میں ایک"],
     3: ["عید آئی ہے زمانے میں", "میرا دوست گر گیا غسل خانے میں"]
@@ -350,7 +350,7 @@ function initEid(){
     var isMasjid = d.id === "masjid";
     ctx.save();
     d.draw();
-    /* greeting — foil-gold with a soft print shadow, like the era's cards */
+    /* greeting, foil-gold with a soft print shadow, like the era's cards */
     spacing("10px");
     ctx.save();
     ctx.font = "700 96px Georgia,'Times New Roman',serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -390,17 +390,17 @@ function initEid(){
       spacing("0px");
       txt(to, W / 2, isMasjid ? 1045 : 1092, handMode() ? (isUrdu(to) ? "400 62px 'AlQalam Tehreeri','Noto Nastaliq Urdu',serif" : "700 62px 'Caveat','AlQalam Tehreeri',cursive") : "700 58px Georgia,'Noto Nastaliq Urdu',serif", d.main);
     }
-    /* sender — on Masjid-e-Noor it sits in gold on the dark mosque band.
-       Urdu naam: the WHOLE line in Urdu, one font ("نام کی طرف سے") —
+    /* sender, on Masjid-e-Noor it sits in gold on the dark mosque band.
+       Urdu naam: the WHOLE line in Urdu, one font ("نام کی طرف سے") -
        the old mixed line (Urdu naam + Latin "ki taraf se") sat in two
        halves at two heights (Mazeen's review, 2026-11-24). */
     var from = $("e-from").value.trim();
     if (from){
       var sy = isMasjid ? 1288 : 1180, scol = isMasjid ? "#ffd94d" : d.soft;
       if (isUrdu(from)) txt(from + " کی طرف سے", W / 2, sy, handMode() ? "400 54px 'AlQalam Tehreeri','Noto Nastaliq Urdu',serif" : printedUrduFont(48), scol);
-      else txt("— " + from + " ki taraf se", W / 2, sy, handMode() ? "700 47px 'Caveat',cursive" : "italic 600 42px Georgia,serif", scol);
+      else txt("- " + from + " ki taraf se", W / 2, sy, handMode() ? "700 47px 'Caveat',cursive" : "italic 600 42px Georgia,serif", scol);
     }
-    /* brand — inside the frame on framed designs; Vintage Cream has a
+    /* brand, inside the frame on framed designs; Vintage Cream has a
        third inner rule at H-70, so its brand line sits higher (it used to
        be struck through by that rule) */
     ctx.globalAlpha = isMasjid ? 0.85 : 0.66;
@@ -423,7 +423,7 @@ function initEid(){
     var name = "eid-card-" + DESIGNS[state.design].id + ".png";
     function done(href){
       var a = document.createElement("a"); a.href = href; a.download = name; a.click();
-      $("e-status").textContent = "Card download ho gaya ✓ — WhatsApp par share kar dein.";
+      $("e-status").textContent = "Card download ho gaya ✓, WhatsApp par share kar dein.";
     }
     if (cv.toBlob) cv.toBlob(function(b){ b ? done(URL.createObjectURL(b)) : done(cv.toDataURL("image/png")); }, "image/png");
     else done(cv.toDataURL("image/png"));
@@ -431,10 +431,10 @@ function initEid(){
 
   $("e-share").addEventListener("click", function(){
     var from = $("e-from").value.trim();
-    var text = "Eid Mubarak! 🌙" + (from ? " — " + from + " ki taraf se" : "") + " (Card banaya: paktoolkit.top/eid-card-maker/)";
+    var text = "Eid Mubarak! 🌙" + (from ? ", " + from + " ki taraf se" : "") + " (Card banaya: paktoolkit.top/eid-card-maker/)";
     function waFallback(){
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-      $("e-status").textContent = "WhatsApp khul gaya hai — pehle card download karke wahan attach kar dein.";
+      $("e-status").textContent = "WhatsApp khul gaya hai, pehle card download karke wahan attach kar dein.";
     }
     if (navigator.share && cv.toBlob){
       cv.toBlob(function(b){
@@ -450,8 +450,8 @@ function initEid(){
   /* ---------- shareable card link + guest view ----------
      The whole card travels inside the link (?d= payload), exactly like
      the wedding maker: nothing is uploaded. A guest who taps the link
-     on WhatsApp finds a sealed lifafa; one tap opens it — the same
-     card, with a burst of stars — plus a road back to making their own. */
+     on WhatsApp finds a sealed lifafa; one tap opens it, the same
+     card, with a burst of stars, plus a road back to making their own. */
   function encObj(o){
     return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
@@ -473,20 +473,20 @@ function initEid(){
   if (linkBtn) linkBtn.addEventListener("click", function(){
     var url = location.origin + location.pathname + "?d=" + encObj(buildPayload());
     var box2 = $("e-linkresult");
-    box2.classList.add("show"); /* .result stays display:none until .show — the site-wide convention */
+    box2.classList.add("show"); /* .result stays display:none until .show, the site-wide convention */
     box2.style.display = "";
     box2.textContent = "";
     var head = document.createElement("p");
-    head.textContent = "Aap ke card ka link tayyar hai — copy karke kahin bhi bhejein. Jo bhi is par tap karega, use wahi card khulta hua milega:";
+    head.textContent = "Aap ke card ka link tayyar hai, copy karke kahin bhi bhejein. Jo bhi is par tap karega, use wahi card khulta hua milega:";
     var code = document.createElement("p");
     code.style.cssText = "word-break:break-all;font-size:.92em;background:#f4f1e6;border:1px dashed #b8912f;border-radius:8px;padding:8px";
     code.textContent = url;
     var wa = document.createElement("a");
     wa.className = "btn"; wa.target = "_blank"; wa.rel = "noopener";
-    wa.href = "https://wa.me/?text=" + encodeURIComponent("Eid Mubarak! 🌙 Aap ke liye aik Eid card bheja hai — tap karke kholein: " + url);
+    wa.href = "https://wa.me/?text=" + encodeURIComponent("Eid Mubarak! 🌙 Aap ke liye aik Eid card bheja hai, tap karke kholein: " + url);
     wa.textContent = "💬 Yeh link WhatsApp par bhejein";
     box2.appendChild(head); box2.appendChild(code); box2.appendChild(wa);
-    $("e-status").textContent = "Link tayyar hai ✓ — neeche wale box mein hai";
+    $("e-status").textContent = "Link tayyar hai ✓, neeche wale box mein hai";
     if (box2.scrollIntoView) box2.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
@@ -556,7 +556,7 @@ function initEid(){
           var opened = false;
           var openIt = function(){
             if (opened) return; opened = true;
-            /* repaint the moment the card is revealed — the first paint
+            /* repaint the moment the card is revealed, the first paint
                happens behind the cover, often before the Urdu webfont has
                arrived, and a canvas never swaps fonts by itself. This
                redraw (once the font lands) is what the guest actually sees. */
@@ -581,7 +581,7 @@ function initEid(){
     } catch (e) { /* a broken link simply shows the normal maker */ }
   }
 
-  /* first paint now, then repaint once the Urdu webfont is really in —
+  /* first paint now, then repaint once the Urdu webfont is really in -
      a canvas keeps whatever font was available at draw time. Two extra
      safety nets for slow networks and WebViews (Mazeen's YPN browser):
      a repaint on window load, and one timed repaint. */

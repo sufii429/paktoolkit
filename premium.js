@@ -1,15 +1,15 @@
-/* PakToolkit — Premium wedding theme (Ivory & Gold) guest renderer.
+/* PakToolkit, Premium wedding theme (Ivory & Gold) guest renderer.
    Loaded only on the wedding tool page, after wedding.js + lifafa.js;
    the branch inside wRenderGuest calls wRenderPremium from here.
    Design: the viral interactive-invitation pattern Mazeen approved
-   2026-11-24 — sealed ivory envelope with a gold wax seal, one bespoke
+   2026-11-24, sealed ivory envelope with a gold wax seal, one bespoke
    floral artwork (premiumdata.js) carried through the cover, falling
    petals, scroll reveals, events timeline, venue artwork + Maps,
    Add to Calendar (.ics), countdown, and a clear Our Song button.
-   All motion is CSS (transform/opacity) — no GSAP dependency — and
+   All motion is CSS (transform/opacity), no GSAP dependency, and
    every reveal carries a fail-safe so no screen can stay blank. */
 var W_PREM_CSS = `
-/* ================= Premium — Ivory & Gold (sty-premium) ================= */
+/* ================= Premium, Ivory & Gold (sty-premium) ================= */
 #wguest.sty-premium{background:#e9dfc8;font-family:'Playfair Display',Georgia,serif;color:#3f3826;--pr-gold:#b8912f;--pr-gold2:#cfa73f;--pr-deep:#6d5410;--pr-ink:#3f3826;--pr-soft:#6f6450;--pr-cream:#faf5ec}
 #wguest.sty-premium .pr-stage{max-width:430px;margin:0 auto;background:var(--pr-cream);min-height:100%;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(60,45,10,.45)}
 #wguest.sty-premium .pr-script{font-family:'Great Vibes',cursive;font-weight:400}
@@ -94,7 +94,7 @@ var W_PREM_CSS = `
 /* song pill */
 #wguest.sty-premium .pr-song{position:fixed;right:14px;bottom:14px;z-index:260;display:none;align-items:center;gap:7px;background:linear-gradient(180deg,#cfa73f,#a37f24);color:#fffbef;border:none;border-radius:999px;padding:11px 18px;font-family:inherit;font-size:.85rem;letter-spacing:.05em;cursor:pointer;box-shadow:0 8px 18px rgba(140,110,40,.45)}
 #wguest.sty-premium .pr-song.off{background:#7c7261}
-/* reveals — with a hard fail-safe in JS */
+/* reveals, with a hard fail-safe in JS */
 #wguest.sty-premium .pr-rise{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 #wguest.sty-premium .pr-rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -111,7 +111,7 @@ function wInjectPremCSS(){
 }
 
 /* ---- Premium guest view: sealed ivory envelope + gold wax seal, then
-   a long ivory-and-gold invitation — artwork cover with countdown,
+   a long ivory-and-gold invitation, artwork cover with countdown,
    optional couple section (the maker's photo), story, events timeline,
    families, FAQ, venue artwork + Maps + Calendar + WhatsApp RSVP. ---- */
 function wRenderPremium(d, opts){
@@ -124,7 +124,7 @@ function wRenderPremium(d, opts){
   var root = el("div"); root.id = "wguest";
   root.className = "pal-" + (d.pal || "maroon") + " sty-premium";
   var stage = el("div"); stage.className = "pr-stage"; root.appendChild(stage);
-  /* photo: maker's upload (preview opts / #p= hash) or a built-in shot —
+  /* photo: maker's upload (preview opts / #p= hash) or a built-in shot -
      it feeds the couple section; the cover is always the artwork */
   var photoSrc = null;
   if (opts.photo) photoSrc = opts.photo;
@@ -152,7 +152,7 @@ function wRenderPremium(d, opts){
   var flap = el("div"); flap.className = "pr-flap"; env.appendChild(flap);
   var cord = el("div"); cord.className = "pr-cord"; env.appendChild(cord);
   var seal = el("div"); seal.className = "pr-seal";
-  seal.title = "Seal par tap karein — kholein";
+  seal.title = "Seal par tap karein, kholein";
   seal.textContent = (d.g || "G").charAt(0).toUpperCase() + "&" + (d.b || "B").charAt(0).toUpperCase();
   env.appendChild(seal);
   var envText = el("div"); envText.className = "pr-envtext";
@@ -207,7 +207,7 @@ function wRenderPremium(d, opts){
   cover.appendChild(count);
   var shint = el("div", "👇 Neeche dekhein"); shint.className = "pr-scrollhint"; cover.appendChild(shint);
   inv.appendChild(cover);
-  /* couple section — only when a photo was given */
+  /* couple section, only when a photo was given */
   var coupleBox = null;
   if (photoSrc){
     coupleBox = el("section"); coupleBox.className = "pr-sec pr-rise";
@@ -259,7 +259,7 @@ function wRenderPremium(d, opts){
      ["Bride's Side", d.fam[1], "request the honour of your presence at the wedding of their daughter"]].forEach(function(sd){
       var side = el("div"); side.className = "pr-side";
       var h4 = el("h4", sd[0]); side.appendChild(h4);
-      var par = el("div", sd[1] || "—"); par.className = "parents"; side.appendChild(par);
+      var par = el("div", sd[1] || "-"); par.className = "parents"; side.appendChild(par);
       var pp = el("p", sd[2]); side.appendChild(pp);
       fgrid.appendChild(side);
     });
@@ -301,7 +301,7 @@ function wRenderPremium(d, opts){
   var calB = el("button", "📅 Add to Calendar"); calB.className = "pr-btn pr-btngold"; calB.type = "button";
   calB.addEventListener("click", function(){ wDownloadICS(d, mev); });
   btns.appendChild(calB);
-  var mapA = el("a", "📍 Google Maps — Rasta Dekhein"); mapA.className = "pr-btn pr-btnline";
+  var mapA = el("a", "📍 Google Maps, Rasta Dekhein"); mapA.className = "pr-btn pr-btnline";
   mapA.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((d.venue || "") + ", " + (d.addr || ""));
   mapA.target = "_blank"; mapA.rel = "noopener"; btns.appendChild(mapA);
   if (d.rsvp){
@@ -321,7 +321,7 @@ function wRenderPremium(d, opts){
   foot.appendChild(document.createElement("br"));
   foot.appendChild(document.createTextNode("Apna muft banayein"));
   inv.appendChild(foot);
-  /* song pill — a clear guest-facing music button (brief: "Our Song") */
+  /* song pill, a clear guest-facing music button (brief: "Our Song") */
   var song = el("button", "🎵 Our Song"); song.className = "pr-song"; song.type = "button";
   song.title = "Gaana on/off"; root.appendChild(song);
   document.body.appendChild(root);
@@ -330,7 +330,7 @@ function wRenderPremium(d, opts){
   if (opts.preview){
     var closeB = el("button", "✕"); closeB.className = "sndbtn";
     closeB.style.left = "14px"; closeB.style.right = "auto"; closeB.style.display = "flex";
-    closeB.title = "Band karein — maker par wapas";
+    closeB.title = "Band karein, maker par wapas";
     closeB.addEventListener("click", function(){
       if (tune && tune.stop) tune.stop();
       if (pvAudio) pvAudio.pause();

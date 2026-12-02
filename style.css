@@ -62,7 +62,7 @@ canvas.preview, img.preview{max-width:100%;border:1px solid var(--line);border-r
 .tabbar{display:none}
 
 /* ================= Mobile app look (approved namuna v1, 2026-11-09) =================
-   Mobile only — desktop rendering is untouched. Pure CSS, no assets. */
+   Mobile only, desktop rendering is untouched. Pure CSS, no assets. */
 @media (max-width:700px){
   body{padding-bottom:72px;background:var(--bg)}
   /* app bar: logo tile + scrollable pill nav */
@@ -107,7 +107,7 @@ canvas.preview, img.preview{max-width:100%;border:1px solid var(--line);border-r
 
 .star-section .card{border:2.5px solid var(--ink);background:var(--card)}
 
-/* Wedding maker — 5-qadam saaf layout (cleanup, 2026-11-19) */
+/* Wedding maker, 5-qadam saaf layout (cleanup, 2026-11-19) */
 .toolbox details.wstep{margin:12px 0;padding:14px 16px}
 .wstep>summary{font-size:1.06rem;color:var(--green-dark)}
 .wstep[hidden]{display:none}
@@ -149,14 +149,14 @@ details.wsub summary{font-size:.95rem}
   body.inv-print #inv-sheet{position:absolute;left:0;top:0;width:100%;margin:0;border:0;border-radius:0;padding:0}
 }
 
-/* Eid Card Maker — design swatches */
+/* Eid Card Maker, design swatches */
 .eid-designs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
 .eid-swatch{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card,#fff);border:2px solid var(--line,#d9e2d9);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;min-width:104px}
 .eid-swatch.on{border-color:var(--green);box-shadow:0 4px 14px rgba(10,122,66,.22)}
 .eid-sw{display:block;width:64px;height:44px;border-radius:9px}
 .eid-nm{font-size:.82rem;font-weight:600;color:var(--ink)}
 
-/* Wedding maker — visual design cards (2026-11-27) */
+/* Wedding maker, visual design cards (2026-11-27) */
 .wcards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 12px}
 @media(max-width:560px){.wcards{grid-template-columns:repeat(2,1fr)}}
 .wcard{appearance:none;-webkit-appearance:none;background:#fff;border:2px solid #e3ddcf;border-radius:12px;padding:0;cursor:pointer;overflow:hidden;text-align:center;font:inherit;transition:border-color .15s,box-shadow .15s}

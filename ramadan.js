@@ -1,11 +1,11 @@
-/* PakToolkit — Ramadan Calendar Maker (loaded only on the ramadan tool page).
+/* PakToolkit, Ramadan Calendar Maker (loaded only on the ramadan tool page).
    Defines initRamadan; tools.js calls it from its dispatch under a window guard.
 
    A printable Ramadan calendar in the local printing-press style: a ready
    design with a "patti" (band) in the middle where the user puts their own
    shop / business / personal name, phones and address. Sehri & Iftar times
    are computed on-device for the chosen city with the University of Islamic
-   Sciences, Karachi method (Fajr 18°, Iftar at sunset) — PrayTimes math.
+   Sciences, Karachi method (Fajr 18°, Iftar at sunset), PrayTimes math.
    Nothing is uploaded anywhere. */
 
 var R_CITIES = [
@@ -136,7 +136,7 @@ var R_CSS = `
 .for-export .rsheet .band .shop{font-size:2.3rem !important}
 `;
 
-/* Header photos — freely licensed on Wikimedia Commons (credits shown on the
+/* Header photos, freely licensed on Wikimedia Commons (credits shown on the
    tool page): Nabawi CC0 (TheHadiRahim) · Kaaba CC BY-SA 4.0 (Adli Wahid) ·
    Badshahi CC BY-SA 4.0 (Zapata1000) · Data Darbar CC BY 2.0 (Guilhem Vellut). */
 var R_PHOTOS = [
@@ -206,11 +206,11 @@ function initRamadan(){
 
   /* design picker: 1 free + 2 premium (WhatsApp manual model; owner-unlockable) */
   var designs = [
-    { id: "emerald", nm: "Sabz (Emerald)", tag: "Muft — free design", free: true,
+    { id: "emerald", nm: "Sabz (Emerald)", tag: "Muft, free design", free: true,
       sw: "linear-gradient(160deg,#0e4d2e,#08331d)" },
-    { id: "royal", nm: "Shahi Neela (Royal)", tag: "Muft — free design", free: true,
+    { id: "royal", nm: "Shahi Neela (Royal)", tag: "Muft, free design", free: true,
       sw: "linear-gradient(160deg,#21397a,#0f1c40)" },
-    { id: "wine", nm: "Mehroon Sunehra (Wine & Gold)", tag: "Muft — free design", free: true,
+    { id: "wine", nm: "Mehroon Sunehra (Wine & Gold)", tag: "Muft, free design", free: true,
       sw: "linear-gradient(160deg,#7c1d30,#4a0d19)" }
   ];
   designs.forEach(function(dz){
@@ -219,7 +219,7 @@ function initRamadan(){
     card.className = "rdesign" + (dz.id === currentDesign ? " sel" : "") + (usable ? "" : " locked");
     var sw = document.createElement("div"); sw.className = "sw"; sw.style.background = dz.sw; card.appendChild(sw);
     var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = (usable ? "" : "🔒 ") + dz.nm; card.appendChild(nm);
-    var tg = document.createElement("div"); tg.className = "tag"; tg.textContent = usable && !dz.free ? "Premium — unlocked ✓" : dz.tag; card.appendChild(tg);
+    var tg = document.createElement("div"); tg.className = "tag"; tg.textContent = usable && !dz.free ? "Premium, unlocked ✓" : dz.tag; card.appendChild(tg);
     if (usable){
       card.addEventListener("click", function(){
         currentDesign = dz.id;
@@ -232,7 +232,7 @@ function initRamadan(){
         status.className = "result show";
         status.textContent = "";
         var p = document.createElement("p");
-        p.textContent = "Ye premium design hai (Rs 20). WhatsApp par order karein — design aap ke naam ke saath tayyar karke bhej diya jayega: ";
+        p.textContent = "Ye premium design hai (Rs 20). WhatsApp par order karein, design aap ke naam ke saath tayyar karke bhej diya jayega: ";
         var a = document.createElement("a"); a.href = PREMIUM_WA; a.target = "_blank"; a.rel = "noopener";
         a.textContent = "WhatsApp par order karein";
         p.appendChild(a); status.appendChild(p);
@@ -241,7 +241,7 @@ function initRamadan(){
     designsBox.appendChild(card);
   });
 
-  /* Header photo picker — freely licensed photos (Wikimedia Commons). */
+  /* Header photo picker, freely licensed photos (Wikimedia Commons). */
   var currentPhoto = R_PHOTOS[0];
   var photosBox = document.getElementById("r-photos");
   if (photosBox) R_PHOTOS.forEach(function(ph){
@@ -274,7 +274,7 @@ function initRamadan(){
         sehri: t.sehri, iftar: t.iftar, qadr: [21, 23, 25, 27, 29].indexOf(i + 1) >= 0 });
     }
     var end = new Date(start.getTime() + 29 * 86400000);
-    var rangeEn = R_MONE[start.getUTCMonth()] + " — " + R_MONE[end.getUTCMonth()] + " " + end.getUTCFullYear();
+    var rangeEn = R_MONE[start.getUTCMonth()] + ", " + R_MONE[end.getUTCMonth()] + " " + end.getUTCFullYear();
 
     var sheet = el("div"); sheet.className = "rsheet" + (currentDesign !== "emerald" ? " theme-" + currentDesign : ""); sheet.id = "r-sheet-inner";
     var hdr = el("div"); hdr.className = "hdr";
@@ -301,13 +301,13 @@ function initRamadan(){
     if (contact.childNodes.length) band.appendChild(contact);
     sheet.appendChild(band);
 
-    var cl = el("div", "Sehri & Iftar Timings — " + c[0]); cl.className = "cityline"; sheet.appendChild(cl);
+    var cl = el("div", "Sehri & Iftar Timings, " + c[0]); cl.className = "cityline"; sheet.appendChild(cl);
 
     var cols = el("div"); cols.className = "cols";
     var ashras = [
-      { rows: rows.slice(0, 10), hd: "پہلا عشرہ — رحمت", dua: "رَبِّ اغْفِرْ وَارْحَمْ وَاَنْتَ خَيْرُ الرّٰحِمِيْنَ", cls: "blk b1" },
-      { rows: rows.slice(10, 20), hd: "دوسرا عشرہ — مغفرت", dua: "اَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَّاَتُوْبُ اِلَيْهِ", cls: "blk b2" },
-      { rows: rows.slice(20, 30), hd: "تیسرا عشرہ — نجات", dua: "اَللّٰهُمَّ اَجِرْنِيْ مِنَ النَّارِ", cls: "blk b3" }
+      { rows: rows.slice(0, 10), hd: "پہلا عشرہ، رحمت", dua: "رَبِّ اغْفِرْ وَارْحَمْ وَاَنْتَ خَيْرُ الرّٰحِمِيْنَ", cls: "blk b1" },
+      { rows: rows.slice(10, 20), hd: "دوسرا عشرہ، مغفرت", dua: "اَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَّاَتُوْبُ اِلَيْهِ", cls: "blk b2" },
+      { rows: rows.slice(20, 30), hd: "تیسرا عشرہ، نجات", dua: "اَللّٰهُمَّ اَجِرْنِيْ مِنَ النَّارِ", cls: "blk b3" }
     ];
     ashras.forEach(function(a){
       var blk = el("div"); blk.className = a.cls;
@@ -346,8 +346,8 @@ function initRamadan(){
     var foot = el("div"); foot.className = "foot";
     foot.appendChild(document.createTextNode("★ = تیسرے عشرے کی طاق راتیں (شبِ قدر کی تلاش) · جمعہ کی سطریں نمایاں ہیں"));
     foot.appendChild(document.createElement("br"));
-    foot.appendChild(document.createTextNode("اوقات یونیورسٹی آف اسلامک سائنسز کراچی کے طریقے سے کمپیوٹ شدہ ہیں۔ پہلے روزے کی تاریخ چاند نظر آنے پر ایک دن آگے/پیچھے ہو سکتی ہے — مقامی اعلان کی تصدیق کر لیں۔ فقیہ جعفریہ کے لیے سحری تقریباً ۱۰ منٹ پہلے اور افطار تقریباً ۱۰ منٹ بعد ہے۔"));
-    var br2 = el("div", "💌 PakToolkit — Ramadan Calendar Maker (muft banayein: paktoolkit.top)"); br2.className = "brand"; foot.appendChild(br2);
+    foot.appendChild(document.createTextNode("اوقات یونیورسٹی آف اسلامک سائنسز کراچی کے طریقے سے کمپیوٹ شدہ ہیں۔ پہلے روزے کی تاریخ چاند نظر آنے پر ایک دن آگے/پیچھے ہو سکتی ہے، مقامی اعلان کی تصدیق کر لیں۔ فقیہ جعفریہ کے لیے سحری تقریباً ۱۰ منٹ پہلے اور افطار تقریباً ۱۰ منٹ بعد ہے۔"));
+    var br2 = el("div", "💌 PakToolkit, Ramadan Calendar Maker (muft banayein: paktoolkit.top)"); br2.className = "brand"; foot.appendChild(br2);
     sheet.appendChild(foot);
 
     sheetBox.textContent = "";
@@ -377,7 +377,7 @@ function initRamadan(){
     try {
       if (!window.html2canvas) await loadScript("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js", "sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H");
       /* Always export the DESKTOP sheet layout (840px, three ashra columns
-         side by side) from an off-screen clone — even on a phone, where the
+         side by side) from an off-screen clone, even on a phone, where the
          live sheet stacks into a tall, unreadable ribbon. */
       var srcNode = document.getElementById("r-sheet-inner");
       holder = document.createElement("div");
@@ -394,7 +394,7 @@ function initRamadan(){
         else { chi.onload = r; chi.onerror = r; setTimeout(r, 4000); }
       });
       /* html2canvas ignores object-fit and would stretch the header photo
-         flat — pre-crop the clone's photo to the strip's exact shape. */
+         flat, pre-crop the clone's photo to the strip's exact shape. */
       if (chi && chi.naturalWidth){
         try {
           var tw = chp.clientWidth, th = chp.clientHeight;
@@ -416,7 +416,7 @@ function initRamadan(){
       var done = function(href){
         var a = document.createElement("a");
         a.download = fname; a.href = href; a.click();
-        status.textContent = "Tasveer download ho gayi ✓ — WhatsApp par share kar dein.";
+        status.textContent = "Tasveer download ho gayi ✓, WhatsApp par share kar dein.";
       };
       if (canvas.toBlob) {
         canvas.toBlob(function(b){
@@ -425,7 +425,7 @@ function initRamadan(){
         }, "image/png");
       } else done(canvas.toDataURL("image/png"));
     } catch (e) {
-      status.textContent = "Tasveer nahi ban saki — Print / PDF wala button istemal kar lein.";
+      status.textContent = "Tasveer nahi ban saki, Print / PDF wala button istemal kar lein.";
     } finally {
       if (holder) holder.remove();
     }

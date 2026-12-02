@@ -1,4 +1,4 @@
-/* PakToolkit — Mehroon Lifafa guest renderer + styles.
+/* PakToolkit, Mehroon Lifafa guest renderer + styles.
    Loaded only on the wedding tool page, after wedding.js; the
    branch inside wRenderGuest calls wRenderLifafa from here. */
 var W_LIFAFA_CSS = `
@@ -108,10 +108,10 @@ function wInjectLifafaCSS(){
   document.head.appendChild(st);
 }
 /* ---- Mehroon Lifafa guest view: envelope + wax seal opening, then a
-   long invitation — hero, bismillah, event chips, countdown, per-event
+   long invitation, hero, bismillah, event chips, countdown, per-event
    cards (the main event carries the scratch date), families, FAQ, RSVP.
    Animations: GSAP when present (transform/opacity only, whole-line
-   text fades — never letter splits), CSS-class fallback otherwise. ---- */
+   text fades, never letter splits), CSS-class fallback otherwise. ---- */
 function wRenderLifafa(d, opts){
   opts = opts || {};
   wLoadFonts(); wInjectCSS(); wInjectLifafaCSS();
@@ -145,12 +145,12 @@ function wRenderLifafa(d, opts){
   envBox.appendChild(envCard);
   var flap = el("div"); flap.className = "lf-flap"; envBox.appendChild(flap);
   var seal = el("div"); seal.className = "lf-seal";
-  seal.title = "Seal par tap karein — kholein";
+  seal.title = "Seal par tap karein, kholein";
   var blob = el("div"); blob.className = "blob"; seal.appendChild(blob);
   var ring = el("div", (d.g || "G").charAt(0).toUpperCase() + "✦" + (d.b || "B").charAt(0).toUpperCase()); ring.className = "ring"; seal.appendChild(ring);
   envBox.appendChild(seal);
   /* Glow burst (Reel 2): a light burst from the centre when the envelope
-     opens — a plain div animated by CSS, triggered on open. */
+     opens, a plain div animated by CSS, triggered on open. */
   var glow = el("div"); glow.className = "lf-glow"; envBox.appendChild(glow);
   env.appendChild(envBox);
   var tapHint = el("div", "Seal par tap karein ✦"); tapHint.className = "lf-taphint"; env.appendChild(tapHint);
@@ -187,14 +187,14 @@ function wRenderLifafa(d, opts){
   var bpg = el("b", d.g || ""); bp.appendChild(bpg);
   if (d.gf){ bp.appendChild(document.createElement("br")); bp.appendChild(document.createTextNode(d.gf)); }
   bp.appendChild(document.createElement("br"));
-  bp.appendChild(document.createTextNode("— ♥ weds ♥ —"));
+  bp.appendChild(document.createTextNode("- ♥ weds ♥ -"));
   bp.appendChild(document.createElement("br"));
   var bpb = el("b", d.b || ""); bp.appendChild(bpb);
   if (d.bf){ bp.appendChild(document.createElement("br")); bp.appendChild(document.createTextNode(d.bf)); }
   bc.appendChild(bp);
   if (d.gu || d.bu){ var un = el("div"); un.className = "urdu"; un.style.cssText = "font-size:1.1rem;color:#5f1220;margin-top:8px"; un.textContent = (d.gu || d.g) + " ♥ " + (d.bu || d.b); bc.appendChild(un); }
   inv.appendChild(bc);
-  /* Our Story (borrowed idea, Reel 4) — only when the maker filled it in */
+  /* Our Story (borrowed idea, Reel 4), only when the maker filled it in */
   if (d.story){
     var st = el("section"); st.className = "lf-card lf-rise";
     var sth = el("h2", "Our Story"); sth.className = "lf-script"; st.appendChild(sth);
@@ -205,7 +205,7 @@ function wRenderLifafa(d, opts){
   /* dear guests + chips */
   var dg = el("section"); dg.className = "lf-maroon lf-rise";
   var dgh = el("h2", "Dear Guests,"); dgh.className = "lf-script"; dg.appendChild(dgh);
-  var dgm = el("p", "Har taqreeb ki tafseel neeche hai — kisi bhi taqreeb par tap karein, seedha us ki maloomat par pahunchein ge."); dgm.className = "msg"; dg.appendChild(dgm);
+  var dgm = el("p", "Har taqreeb ki tafseel neeche hai, kisi bhi taqreeb par tap karein, seedha us ki maloomat par pahunchein ge."); dgm.className = "msg"; dg.appendChild(dgm);
   var chips = el("div"); chips.className = "lf-chips";
   d.ev.forEach(function(ev, i){
     var a = document.createElement("a"); a.href = "#lf-ev-" + i;
@@ -238,7 +238,7 @@ function wRenderLifafa(d, opts){
     var s = wEventDate(ev), e2 = new Date(s.getTime() + 3 * 3600000);
     function st(dt){ return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
     return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
-      encodeURIComponent(ev.n + " — " + (d.g || "") + " & " + (d.b || "")) +
+      encodeURIComponent(ev.n + ", " + (d.g || "") + " & " + (d.b || "")) +
       "&dates=" + st(s) + "/" + st(e2) + "&location=" + encodeURIComponent(ev.vn || d.venue || "");
   }
   d.ev.forEach(function(ev, i){
@@ -256,7 +256,7 @@ function wRenderLifafa(d, opts){
     if (i === main){
       var dmode = d.datemode || "scratch";
       if (dmode === "tiles" || dmode === "both"){
-        /* Date as 3 tiles (Reel 2) — same day/month/year as the scratch card */
+        /* Date as 3 tiles (Reel 2), same day/month/year as the scratch card */
         var tiles = wDateTiles(ev); tiles.className = "lf-tiles"; card.appendChild(tiles);
       }
       if (dmode !== "tiles"){
@@ -268,7 +268,7 @@ function wRenderLifafa(d, opts){
         sbox.appendChild(sdate);
         scratchCanvas = document.createElement("canvas"); scratchCanvas.id = "wscratch"; scratchCanvas.width = 290; scratchCanvas.height = 96;
         sbox.appendChild(scratchCanvas); card.appendChild(sbox);
-        var sh = el("div", "👆 Ungli se raghrein — tareekh zahir hogi"); sh.className = "lf-scratchlbl"; card.appendChild(sh);
+        var sh = el("div", "👆 Ungli se raghrein, tareekh zahir hogi"); sh.className = "lf-scratchlbl"; card.appendChild(sh);
       }
     }
     var btns = el("div"); btns.className = "lf-btns";
@@ -291,7 +291,7 @@ function wRenderLifafa(d, opts){
      ["Bride's Side", d.fam[1], "request the honour of your presence at the wedding of their daughter"]].forEach(function(sd){
       var side = el("div"); side.className = "lf-side lf-stagger";
       var sh4 = el("h4", sd[0]); side.appendChild(sh4);
-      var par = el("div", sd[1] || "—"); par.className = "parents"; side.appendChild(par);
+      var par = el("div", sd[1] || "-"); par.className = "parents"; side.appendChild(par);
       var sp2 = el("p", sd[2]); side.appendChild(sp2);
       famBox.appendChild(side);
     });
@@ -333,7 +333,7 @@ function wRenderLifafa(d, opts){
   mapB.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((d.venue || "") + ", " + (d.addr || ""));
   mapB.target = "_blank"; mapB.rel = "noopener"; vc.appendChild(mapB);
   var ics = el("button", "📅 Save the Date"); ics.className = "lf-icsbtn"; ics.type = "button"; vc.appendChild(ics);
-  var rp = el("p", "Apni shirkat ki tasdeeq kar dein — ye hamare liye khushi ki baat hogi."); rp.style.marginTop = "16px"; vc.appendChild(rp);
+  var rp = el("p", "Apni shirkat ki tasdeeq kar dein, ye hamare liye khushi ki baat hogi."); rp.style.marginTop = "16px"; vc.appendChild(rp);
   if (d.rsvp){
     var wa = el("a", "✅ WhatsApp par RSVP"); wa.className = "lf-rsvpbtn";
     wa.href = "https://wa.me/" + d.rsvp + "?text=" + encodeURIComponent("Assalam-o-Alaikum! Main " + (d.g || "") + " & " + (d.b || "") + " ki shaadi mein shirkat ki tasdeeq karta hoon.");
@@ -344,7 +344,7 @@ function wRenderLifafa(d, opts){
   var brand = el("div"); brand.className = "lf-brand";
   brand.appendChild(document.createTextNode("💌 Ye invitation "));
   var ba = el("a", "PakToolkit"); ba.href = "https://paktoolkit.top/wedding-invitation-maker/"; brand.appendChild(ba);
-  brand.appendChild(document.createTextNode(" se banaya gaya — apna muft banayein"));
+  brand.appendChild(document.createTextNode(" se banaya gaya, apna muft banayein"));
   inv.appendChild(brand);
   document.body.appendChild(root);
   if (scratchCanvas) wInitScratch(scratchCanvas, d);
@@ -353,7 +353,7 @@ function wRenderLifafa(d, opts){
   if (opts.preview){
     var closeB = el("button", "✕"); closeB.className = "sndbtn";
     closeB.style.left = "14px"; closeB.style.right = "auto"; closeB.style.display = "flex";
-    closeB.title = "Band karein — maker par wapas";
+    closeB.title = "Band karein, maker par wapas";
     closeB.addEventListener("click", function(){
       if (tune && tune.stop) tune.stop();
       if (pvAudio) pvAudio.pause();
@@ -384,7 +384,7 @@ function wRenderLifafa(d, opts){
   }
   var opened = false;
   /* The wax seal is the tap target (Reel 1: the guest taps/breaks the
-     seal to open) — the whole envelope stays clickable as a fallback. */
+     seal to open), the whole envelope stays clickable as a fallback. */
   function openLifafa(){
     if (opened) return; opened = true;
     glow.classList.add("burst");

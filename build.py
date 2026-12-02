@@ -15,7 +15,7 @@ from content import CATEGORIES, TOOLS, HOME_FAQS, TRUST
 # --- CSS/JS minification (audit fix 4, 2026-11-20) -------------------------
 # Vendored single-file minifiers (rjsmin / rcssmin, pure Python) live in
 # vendor/ so the Netlify build needs no pip installs. Any failure falls
-# back to copying the file unminified — minification must never break
+# back to copying the file unminified, minification must never break
 # the build or the site.
 sys.path.insert(0, os.path.join(HERE, "vendor"))
 try:
@@ -66,12 +66,12 @@ def schema_for(path, row, extra=None):
         out.append(ld({"@context": "https://schema.org", "@type": "WebSite", "name": "PakToolkit", "url": BASE + "/"}))
         out.append(ld({"@context": "https://schema.org", "@type": "Organization", "name": "PakToolkit",
                        "url": BASE + "/", "logo": BASE + "/assets/icon-192.png",
-                       "description": "Free online tools for Pakistan — calculators, image and PDF tools that run in your browser."}))
+                       "description": "Free online tools for Pakistan, calculators, image and PDF tools that run in your browser."}))
     if "WebApplication" in types:
         slug = path.strip("/")
         tool = TOOLS[slug]
         out.append(ld({"@context": "https://schema.org", "@type": "WebApplication", "name": row["h1"], "url": url,
-                       "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any — browser",
+                       "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, browser",
                        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "PKR"},
                        "description": row["meta_description"]}))
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
@@ -165,15 +165,15 @@ def tabbar(active):
 
 def footer(active="", extra=""):
     return """<footer class="site"><div class="wrap">
-<p><strong>PakToolkit</strong> — free online tools for Pakistan. Every tool runs in your browser; your files never leave your device.</p>
+<p><strong>PakToolkit</strong>, free online tools for Pakistan. Every tool runs in your browser; your files never leave your device.</p>
 <p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a></p>
-<p>Our other projects: <a href="https://mrjobs.top/">MrJobs — Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha — Urdu Film Reviews</a></p>
+<p>Our other projects: <a href="https://mrjobs.top/">MrJobs, Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha, Urdu Film Reviews</a></p>
 <p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Everyday Calculators</a> <a href="/cards-invitations/">Cards &amp; Invitations</a></p>
 </div></footer>
 """ + tabbar(active) + """
 <script src="/assets/tools.js" defer></script>
 """ + extra + """
-<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic — no advertising cookies, and nothing you enter in a tool ever leaves your device. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
+<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic, no advertising cookies, and nothing you enter in a tool ever leaves your device. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
 <script>(function(){try{var k="pt-cookie-consent";if(!localStorage.getItem(k)){var b=document.getElementById("cookiebar");if(b){b.hidden=false;document.getElementById("cookieok").addEventListener("click",function(){try{localStorage.setItem(k,"1");}catch(e){}b.hidden=true;});}}}catch(e){}})();</script>
 </body></html>"""
 
@@ -210,10 +210,10 @@ def related(slug):
 
 UPDATED_NOTES = {
     "bijli-bill-calculator": '<p class="note">Last updated: 2026. Tariff source: DISCO tariff under S.R.O. 279(I)/2026 (NEPRA). Rates are editable on the page, and your DISCO bill is always final.</p>',
-    "salary-tax-calculator-pakistan": '<p class="note">Last updated: November 2026. Source: FBR Circular No. 02 of 2026-27 — salaried income tax slabs under the Finance Act 2026.</p>',
-    "mdcat-aggregate-calculator": '<p class="note">Last updated: 2026. Formula source: the standard MDCAT aggregate weightage — Matric 10%, FSc 40%, MDCAT 50%.</p>',
-    "marla-kanal-converter": '<p class="note">Last updated: 2026. Units: standard Punjab land measurement — 1 Marla = 272.25 sq ft; 1 Kanal = 20 Marla = 5,445 sq ft.</p>',
-    "zakat-calculator": '<p class="note">Last updated: December 2026. Nisab source: Ministry of Poverty Alleviation and Social Safety notification for 1447 AH — Rs 503,529, the value of 52.5 tola silver.</p>',
+    "salary-tax-calculator-pakistan": '<p class="note">Last updated: November 2026. Source: FBR Circular No. 02 of 2026-27, salaried income tax slabs under the Finance Act 2026.</p>',
+    "mdcat-aggregate-calculator": '<p class="note">Last updated: 2026. Formula source: the standard MDCAT aggregate weightage, Matric 10%, FSc 40%, MDCAT 50%.</p>',
+    "marla-kanal-converter": '<p class="note">Last updated: 2026. Units: standard Punjab land measurement, 1 Marla = 272.25 sq ft; 1 Kanal = 20 Marla = 5,445 sq ft.</p>',
+    "zakat-calculator": '<p class="note">Last updated: December 2026. Nisab source: Ministry of Poverty Alleviation and Social Safety notification for 1447 AH, Rs 503,529, the value of 52.5 tola silver.</p>',
 }
 
 INT_NOTES = {
@@ -222,7 +222,7 @@ INT_NOTES = {
 }
 
 CROSS_NOTES = {
-    "passport-size-photo-maker": '<p class="note">Applying for a job? A correct-size photo is only step one — see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
+    "passport-size-photo-maker": '<p class="note">Applying for a job? A correct-size photo is only step one, see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
     "image-compressor-to-kb": '<p class="note">Making a photo or document small enough for an online job application? If the form also needs the photo itself in passport size, start with our <a href="/passport-size-photo-maker/">passport size photo maker</a>. When everything is ready, see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
 }
 
@@ -238,8 +238,8 @@ def tool_page(path, row):
         steps_ur_html = ("<h2 dir=\"rtl\" lang=\"ur\" style=\"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;text-align:right\">استعمال کا طریقہ</h2>\n"
                          f"<ol dir=\"rtl\" lang=\"ur\" style=\"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.4;text-align:right\">{items_ur}</ol>")
     rel_cards = "\n".join(card(s) for s in related(slug))
-    disclaimer = '<p class="note">Disclaimer: figures from this calculator are estimates based on published rates. The official figure — from your DISCO bill, FBR or the relevant authority — is always final. See our <a href="/disclaimer/">Disclaimer</a>.</p>' if t["disclaimer"] else ""
-    privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else '<p class="privacy">🔒 Your numbers never leave your device — everything is calculated in your browser.</p>'
+    disclaimer = '<p class="note">Disclaimer: figures from this calculator are estimates based on published rates. The official figure, from your DISCO bill, FBR or the relevant authority, is always final. See our <a href="/disclaimer/">Disclaimer</a>.</p>' if t["disclaimer"] else ""
+    privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else '<p class="privacy">🔒 Your numbers never leave your device, everything is calculated in your browser.</p>'
     body = f"""{head(row, path)}
 <body>
 {HEADER}
@@ -287,26 +287,26 @@ def category_page(path, row):
 <h1>{esc(row['h1'])}</h1>
 <p>{esc(cat['intro'])}</p>
 <div class="grid">{cards}</div>
-<p class="small">Every tool on PakToolkit is free, needs no sign-up, and runs in your browser — your files never leave your device.</p>
+<p class="small">Every tool on PakToolkit is free, needs no sign-up, and runs in your browser, your files never leave your device.</p>
 {body_html}
 </main>
 {footer(TAB_FOR_CAT[slug])}"""
 
-STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools — always on top of the homepage.
+STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools, always on top of the homepage.
 
 def home_page(path, row):
     star_cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS and s != "wedding-invitation-maker")  # wedding gets the teal feature panel below
-    sections = [f'<section class="cat-section star-section"><h2>⭐ Star Tools</h2><div class="grid">{star_cards}</div></section>']
+    sections = [f'<section class="cat-section star-section"><h2>Star Tools</h2><div class="grid">{star_cards}</div></section>']
     for cslug, cat in CATEGORIES.items():
         cards = "\n".join(card(s) for s in cat["tools"])
-        sections.append(f'<section class="cat-section"><h2><span class="cat-ic">{cat.get("icon", "")}</span> <a href="/{cslug}/">{esc(cat["name"])}</a></h2><div class="grid">{cards}</div></section>')
+        sections.append(f'<section class="cat-section"><h2><a href="/{cslug}/">{esc(cat["name"])}</a></h2><div class="grid">{cards}</div></section>')
     return f"""{head(row, path)}
 <body>
 {HEADER}
 <main class="wrap">
 <div class="hero">
 <h1>{esc(row['h1'])}</h1>
-<p>Free online tools made for Pakistan — bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
+<p>Free online tools made for Pakistan, bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
 <input class="searchbox" id="toolSearch" type="search" placeholder="Search tools… try “bijli”, “pdf” or “zakat”" aria-label="Search tools">
 </div>
 <section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
@@ -315,7 +315,7 @@ def home_page(path, row):
 <section class="panel-block">
 <h2>Why PakToolkit</h2>
 <p><strong>Pakistan first:</strong> global tool sites do not have Pakistani tariff slabs, the MDCAT 10/40/50 formula or a Marla/Kanal converter. We do.</p>
-<p><strong>Private by design:</strong> every tool runs inside your browser. Your images, PDFs and numbers are never uploaded to a server — we could not see them even if we wanted to.</p>
+<p><strong>Private by design:</strong> every tool runs inside your browser. Your images, PDFs and numbers are never uploaded to a server, we could not see them even if we wanted to.</p>
 <p><strong>Free, no sign-up:</strong> open a tool and use it. No accounts, no watermarks, no “premium” lock on basic tools.</p>
 <h2>Frequently asked questions</h2>
 {faq_html(HOME_FAQS)}
@@ -336,11 +336,11 @@ def not_found_page():
 {HEADER}
 <main class="wrap">
 <div class="hero">
-<h1>404 — Page Not Found</h1>
+<h1>404, Page Not Found</h1>
 <p>The page you are looking for does not exist, or its address has changed. Head back to the homepage, or pick one of the popular tools below.</p>
 <a class="btn-primary" href="/">Back to homepage</a>
 </div>
-<section class="cat-section"><h2>⭐ Star Tools</h2><div class="grid">{cards}</div></section>
+<section class="cat-section"><h2>Star Tools</h2><div class="grid">{cards}</div></section>
 </main>
 {footer('home')}"""
 

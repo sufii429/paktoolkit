@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """PakToolkit page content: tools, categories, trust pages.
-Titles / meta / H1 come from seo-meta.csv in build.py — not repeated here."""
+Titles / meta / H1 come from seo-meta.csv in build.py, not repeated here."""
 
 CATEGORIES = {
     "pakistan-calculators": {
         "name": "Pakistan Calculators",
         "icon": "🧮",
-        "intro": "These calculators are built only for Pakistan: the bijli bill calculator Pakistan users search for every month, salary tax for 2026-27, the MDCAT aggregate formula, zakat with the government-notified nisab, and the Marla/Kanal land converter. Every figure is calculated on your own phone or computer — nothing is sent anywhere.",
+        "intro": "These calculators are built only for Pakistan: the bijli bill calculator Pakistan users search for every month, salary tax for 2026-27, the MDCAT aggregate formula, zakat with the government-notified nisab, and the Marla/Kanal land converter. Every figure is calculated on your own phone or computer, nothing is sent anywhere.",
         "tools": ["bijli-bill-calculator", "marla-kanal-converter", "salary-tax-calculator-pakistan", "mdcat-aggregate-calculator", "zakat-calculator"],
     },
     "image-tools": {
         "name": "Image Tools",
         "icon": "🖼️",
-        "intro": "Free image tools that run entirely in your browser: compress an image to an exact KB size for online forms, make a correct passport-size photo, or convert between JPG, PNG and WebP. Your images are never uploaded — the work happens on your device.",
+        "intro": "Free image tools that run entirely in your browser: compress an image to an exact KB size for online forms, make a correct passport-size photo, or convert between JPG, PNG and WebP. Your images are never uploaded, the work happens on your device.",
         "tools": ["image-compressor-to-kb", "passport-size-photo-maker", "image-converter"],
     },
     "pdf-tools": {
@@ -21,26 +21,26 @@ CATEGORIES = {
         "intro": "Edit, merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
         "tools": ["pdf-editor", "merge-pdf", "split-pdf", "jpg-to-pdf"],
         "body": [
-            "Your documents never leave your device. Most PDF websites work by uploading your file to their server, doing the job there and sending the result back — which means a copy of your document sits on a stranger's computer. PakToolkit is built the other way round: the PDF libraries (pdf-lib and pdf.js) load into your browser and do all the work on your own phone or computer. A bank statement, a CNIC scan, a degree or a signed contract is never transmitted to us, never stored anywhere, and cannot be seen by anyone else. Close the tab and everything is gone.",
-            "Which tool do you need? Use the PDF Editor when the words themselves need changing — fix a name, a date or an amount in a text PDF without re-making the whole document. Use Merge PDF when a job portal, university or embassy asks for one single file — combine your CNIC, degrees and experience letters into a single upload instead of fighting with separate attachments. Use Split PDF when you only need a few pages out of a long document — two pages of a bank statement, or one certificate out of a combined scan. Use JPG to PDF when your documents exist as photos: photograph each page with your phone, turn the pictures into one clean PDF, and send or upload that instead of loose images.",
+            "Your documents never leave your device. Most PDF websites work by uploading your file to their server, doing the job there and sending the result back, which means a copy of your document sits on a stranger's computer. PakToolkit is built the other way round: the PDF libraries (pdf-lib and pdf.js) load into your browser and do all the work on your own phone or computer. A bank statement, a CNIC scan, a degree or a signed contract is never transmitted to us, never stored anywhere, and cannot be seen by anyone else. Close the tab and everything is gone.",
+            "Which tool do you need? Use the PDF Editor when the words themselves need changing, fix a name, a date or an amount in a text PDF without re-making the whole document. Use Merge PDF when a job portal, university or embassy asks for one single file, combine your CNIC, degrees and experience letters into a single upload instead of fighting with separate attachments. Use Split PDF when you only need a few pages out of a long document, two pages of a bank statement, or one certificate out of a combined scan. Use JPG to PDF when your documents exist as photos: photograph each page with your phone, turn the pictures into one clean PDF, and send or upload that instead of loose images.",
             "All of these tools are free, with no sign-up, no watermark and no page-count limit. The only limit is your device's memory: ordinary application documents of a few megabytes merge, split and convert in seconds, even on an older phone.",
         ],
         "faqs": [
-            ("Are my PDF files uploaded to your server?", "No. There is no upload at all — the tools run as JavaScript inside your browser, on your device. Your PDFs are never sent to PakToolkit or anywhere else."),
+            ("Are my PDF files uploaded to your server?", "No. There is no upload at all, the tools run as JavaScript inside your browser, on your device. Your PDFs are never sent to PakToolkit or anywhere else."),
             ("Why do portals ask for one merged PDF?", "Most application systems accept a single attachment per field. Merging your documents into one PDF, in the right order, is the standard way to submit a complete application."),
-            ("Can I use these PDF tools on my phone?", "Yes. The tools are made for phones first: pick the files from your gallery or file manager, press the button, and download the result — no app to install."),
+            ("Can I use these PDF tools on my phone?", "Yes. The tools are made for phones first: pick the files from your gallery or file manager, press the button, and download the result, no app to install."),
         ],
     },
     "everyday-calculators": {
         "name": "Everyday Calculators",
         "icon": "🔢",
-        "intro": "Small tools for everyday questions — an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, a meeting time overlap finder for Karachi, London, Dubai and more, and a CV maker that turns a simple form into a ready-to-send PDF for job seekers. Everything runs in your browser; nothing is sent anywhere.",
+        "intro": "Small tools for everyday questions, an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, a meeting time overlap finder for Karachi, London, Dubai and more, and a CV maker that turns a simple form into a ready-to-send PDF for job seekers. Everything runs in your browser; nothing is sent anywhere.",
         "tools": ["age-calculator", "whatsapp-link-maker", "invoice-maker", "email-signature-maker", "campaign-link-builder", "meeting-time-overlap", "cv-maker"],
     },
     "cards-invitations": {
         "name": "Cards & Invitations",
         "icon": "💌",
-        "intro": "Beautiful digital cards and invitations that you make in your browser and share on WhatsApp — a full wedding invitation maker with opening curtains, music, a live countdown and RSVP, and a Ramadan calendar maker in the local printing-press style with your own name band. Free, no sign-up, and everything is created on your own device.",
+        "intro": "Beautiful digital cards and invitations that you make in your browser and share on WhatsApp, a full wedding invitation maker with opening curtains, music, a live countdown and RSVP, and a Ramadan calendar maker in the local printing-press style with your own name band. Free, no sign-up, and everything is created on your own device.",
         "tools": ["ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"],
     },
 }
@@ -69,23 +69,23 @@ TOOLS["bijli-bill-calculator"] = _tool(
 <div><label for="b-gst">GST % (editable)</label><input id="b-gst" type="number" inputmode="decimal" enterkeyhint="done" step="0.1" value="18"></div>
 <div><label for="b-extra">FPA / extra charges per unit, Rs (editable)</label><input id="b-extra" type="number" inputmode="decimal" enterkeyhint="done" step="0.01" value="0"></div>
 </div>
-<p class="small">FPA is charged <strong>per unit</strong> — copy the small per-unit FPA rate from your bill, not the total FPA amount printed on it.</p>
-<h3>Slab rates (Rs/unit — editable)</h3>
+<p class="small">FPA is charged <strong>per unit</strong>, copy the small per-unit FPA rate from your bill, not the total FPA amount printed on it.</p>
+<h3>Slab rates (Rs/unit, editable)</h3>
 <p class="small">Base tariff per S.R.O. 279(I)/2026. Rates are editable because upper-slab figures can vary slightly between DISCO publications.</p>
 <div id="b-rates"></div>
 <button class="btn" id="b-calc" type="button">Calculate my bill</button>
 <div class="result" id="b-result" role="status" aria-live="polite"></div>
 """,
     ["Read the units consumed from your meter or last bill and type them in.",
-     "Select your consumer category — Non-protected, Protected or Lifeline — and adjust GST or FPA only if you know your latest figures.",
+     "Select your consumer category, Non-protected, Protected or Lifeline, and adjust GST or FPA only if you know your latest figures.",
      "Press Calculate to see the slab-wise breakdown and the estimated total."],
-    "The bill is progressive: the first block of units is charged at the lowest rate, the next block at a higher rate, and so on — you never pay the top rate on all units. This calculator uses the base tariff per S.R.O. 279(I)/2026, before FPA (Fuel Price Adjustment), quarterly adjustments and fixed charges, so it is an estimate only and your DISCO bill (LESCO, IESCO, K-Electric and others) is final. Protected consumers lose protected status above 200 units, and lifeline rates stop applying above 100 units; the calculator applies those rules automatically and tells you when it does.",
+    "The bill is progressive: the first block of units is charged at the lowest rate, the next block at a higher rate, and so on, you never pay the top rate on all units. This calculator uses the base tariff per S.R.O. 279(I)/2026, before FPA (Fuel Price Adjustment), quarterly adjustments and fixed charges, so it is an estimate only and your DISCO bill (LESCO, IESCO, K-Electric and others) is final. Protected consumers lose protected status above 200 units, and lifeline rates stop applying above 100 units; the calculator applies those rules automatically and tells you when it does.",
     "Example: 350 units, Non-protected = 100 × Rs 22.44 + 100 × Rs 28.91 + 100 × Rs 33.10 + 50 × Rs 37.99 = Rs 10,344.50 base; plus 18% GST = Rs 12,206.51, about Rs 12,207.",
     [("How is a bijli bill calculated in Pakistan?", "Your units are split into slabs. Each slab is charged at its own rate, the amounts are added, extra charges such as FPA are added, and then 18% GST is applied on the total."),
      ("What is the difference between protected and non-protected consumers?", "Protected consumers use 200 units or less over the qualifying period and pay much lower slab rates. If consumption goes above 200 units, protected status is lost and all units are charged at non-protected rates."),
-     ("What is FPA in an electricity bill?", "FPA is Fuel Price Adjustment — a monthly per-unit charge (sometimes a refund) that passes fuel cost changes to consumers. It changes month to month, so it is an editable field here and defaults to zero."),
+     ("What is FPA in an electricity bill?", "FPA is Fuel Price Adjustment, a monthly per-unit charge (sometimes a refund) that passes fuel cost changes to consumers. It changes month to month, so it is an editable field here and defaults to zero."),
      ("Why is my real bill different from this estimate?", "The real bill can include FPA, quarterly tariff adjustments, fixed charges, meter rent, TV fee and arrears, which vary by month and DISCO. This tool estimates from the base tariff per S.R.O. 279(I)/2026 only."),
-     ("Does this work for LESCO, IESCO and K-Electric?", "Yes — the same notified national tariff structure applies across DISCOs, though small publication differences can occur, which is why the slab rates on this page are editable.")],
+     ("Does this work for LESCO, IESCO and K-Electric?", "Yes, the same notified national tariff structure applies across DISCOs, though small publication differences can occur, which is why the slab rates on this page are editable.")],
     True)
 
 TOOLS["marla-kanal-converter"] = _tool(
@@ -107,13 +107,13 @@ TOOLS["marla-kanal-converter"] = _tool(
     ["Type the area you know, for example 10 in Marla.",
      "Choose the unit of that value from the list.",
      "Press Convert and read every other unit in the result table."],
-    "All conversions go through square feet: 1 Marla = 272.25 sq ft, 1 Kanal = 20 Marla (5,445 sq ft), 1 Acre = 8 Kanal, 1 square yard = 9 sq ft and 1 square metre = 10.7639 sq ft. Note: in a few areas a smaller Marla of 225 sq ft is used locally — if your documents use that standard, confirm with your local records.",
+    "All conversions go through square feet: 1 Marla = 272.25 sq ft, 1 Kanal = 20 Marla (5,445 sq ft), 1 Acre = 8 Kanal, 1 square yard = 9 sq ft and 1 square metre = 10.7639 sq ft. Note: in a few areas a smaller Marla of 225 sq ft is used locally, if your documents use that standard, confirm with your local records.",
     "Example: 1 Kanal = 20 Marla = 5,445 square feet = 605 square yards = about 505.86 square metres.",
     [("How many Marla are in one Kanal?", "There are exactly 20 Marla in 1 Kanal, using the standard Marla of 272.25 square feet."),
      ("How many square feet are in one Marla?", "One standard Marla is 272.25 square feet (16.5 × 16.5 feet). Some localities historically use a 225 sq ft Marla, so check your property documents."),
      ("How many Kanal are in one Acre?", "One acre equals 8 Kanal, which is 160 Marla or 43,560 square feet."),
      ("What is a Gaj in land measurement?", "Gaj is the local name for a square yard. One square yard equals 9 square feet, so 1 Marla is 30.25 Gaj."),
-     ("Is 5 Marla a common plot size?", "Yes — 5 Marla (1,361.25 sq ft), 10 Marla and 1 Kanal are the most common residential plot sizes in Pakistan.")],
+     ("Is 5 Marla a common plot size?", "Yes, 5 Marla (1,361.25 sq ft), 10 Marla and 1 Kanal are the most common residential plot sizes in Pakistan.")],
     False,
     """<h3>Quick conversion table</h3>
 <table><tr><th>Unit</th><th>Marla</th><th>Square Feet</th></tr>
@@ -130,34 +130,34 @@ TOOLS["salary-tax-calculator-pakistan"] = _tool(
     """
 <label for="t-monthly">Monthly salary (Rs)</label>
 <input id="t-monthly" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="100000">
-<label for="t-annual">OR annual salary (Rs) — leave monthly if you prefer</label>
-<input id="t-annual" type="number" inputmode="numeric" enterkeyhint="done" min="0" placeholder="Optional — overrides monthly × 12">
+<label for="t-annual">OR annual salary (Rs), leave monthly if you prefer</label>
+<input id="t-annual" type="number" inputmode="numeric" enterkeyhint="done" min="0" placeholder="Optional, overrides monthly × 12">
 <button class="btn" id="t-calc" type="button">Calculate tax</button>
 <div class="result" id="t-result" role="status" aria-live="polite"></div>
 """,
-    ["Enter your gross monthly salary — or your annual salary in the second box.",
+    ["Enter your gross monthly salary, or your annual salary in the second box.",
      "Press Calculate tax.",
      "Read your annual and monthly tax and your take-home salary."],
-    "Salaried tax for 2026-27 is slab-based: no tax up to Rs 600,000 a year; 1% on the part between Rs 600,000 and Rs 1,200,000; then fixed amounts plus 11%, 20%, 25%, 29%, 32% and 35% on the parts in the higher slabs. The Section 4AB surcharge of 9% of the tax no longer applies to salaried individuals from tax year 2026-27 — the calculator adds no surcharge at any income. These are the 2026-27 slabs under the Finance Act 2026; tax is normally withheld monthly by your employer.",
+    "Salaried tax for 2026-27 is slab-based: no tax up to Rs 600,000 a year; 1% on the part between Rs 600,000 and Rs 1,200,000; then fixed amounts plus 11%, 20%, 25%, 29%, 32% and 35% on the parts in the higher slabs. The Section 4AB surcharge of 9% of the tax no longer applies to salaried individuals from tax year 2026-27, the calculator adds no surcharge at any income. These are the 2026-27 slabs under the Finance Act 2026; tax is normally withheld monthly by your employer.",
     "Example: a monthly salary of Rs 100,000 is Rs 1,200,000 a year. Tax = 1% of the Rs 600,000 above the exempt slab = Rs 6,000 per year, just Rs 500 a month; take-home is Rs 99,500 a month.",
     [("What is the tax-free salary limit in Pakistan for 2026-27?", "Salaried income up to Rs 600,000 per year (Rs 50,000 per month) is exempt from income tax in tax year 2026-27."),
-     ("How much tax is deducted on a Rs 100,000 monthly salary?", "Rs 100,000 a month is Rs 1,200,000 a year, which gives a tax of Rs 6,000 per year — Rs 500 per month."),
-     ("What is the Section 4AB surcharge?", "From tax year 2026-27 the Section 4AB surcharge of 9% no longer applies to salaried individuals — it was abolished for them under the Finance Act 2026. This calculator therefore adds no surcharge at any income level."),
+     ("How much tax is deducted on a Rs 100,000 monthly salary?", "Rs 100,000 a month is Rs 1,200,000 a year, which gives a tax of Rs 6,000 per year, Rs 500 per month."),
+     ("What is the Section 4AB surcharge?", "From tax year 2026-27 the Section 4AB surcharge of 9% no longer applies to salaried individuals, it was abolished for them under the Finance Act 2026. This calculator therefore adds no surcharge at any income level."),
      ("Are salaried and non-salaried tax slabs the same?", "No. Salaried individuals have their own slab table, which is more favourable at lower incomes. This calculator uses the salaried table only."),
      ("Is this the final tax I will pay?", "It is an accurate estimate on salary alone. Other income, tax credits, deductible allowances and adjustments by your employer or in your annual return can change the final figure.")],
     True)
 
 TOOLS["mdcat-aggregate-calculator"] = _tool(
     "mdcat-aggregate-calculator", "pakistan-calculators", "MDCAT Aggregate Calculator", "🩺",
-    "Your MDCAT aggregate from Matric, FSc and MDCAT marks — 10/40/50 formula.",
+    "Your MDCAT aggregate from Matric, FSc and MDCAT marks, 10/40/50 formula.",
     "This MDCAT aggregate calculator works out your merit aggregate exactly the way admissions do: 10% Matric, 40% FSc and 50% MDCAT. Enter obtained and total marks for each and see your aggregate percentage instantly.",
     """
-<div class="row2"><div><label for="m-mat-o">Matric — obtained marks</label><input id="m-mat-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="900"></div>
-<div><label for="m-mat-t">Matric — total marks</label><input id="m-mat-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="1100"></div></div>
-<div class="row2"><div><label for="m-fsc-o">FSc — obtained marks</label><input id="m-fsc-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="950"></div>
-<div><label for="m-fsc-t">FSc — total marks</label><input id="m-fsc-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="1100"></div></div>
-<div class="row2"><div><label for="m-md-o">MDCAT — obtained marks</label><input id="m-md-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="170"></div>
-<div><label for="m-md-t">MDCAT — total marks</label><input id="m-md-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="200"></div></div>
+<div class="row2"><div><label for="m-mat-o">Matric, obtained marks</label><input id="m-mat-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="900"></div>
+<div><label for="m-mat-t">Matric, total marks</label><input id="m-mat-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="1100"></div></div>
+<div class="row2"><div><label for="m-fsc-o">FSc, obtained marks</label><input id="m-fsc-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="950"></div>
+<div><label for="m-fsc-t">FSc, total marks</label><input id="m-fsc-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="1100"></div></div>
+<div class="row2"><div><label for="m-md-o">MDCAT, obtained marks</label><input id="m-md-o" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="170"></div>
+<div><label for="m-md-t">MDCAT, total marks</label><input id="m-md-t" type="number" inputmode="numeric" enterkeyhint="done" min="1" value="200"></div></div>
 <button class="btn" id="m-calc" type="button">Calculate aggregate</button>
 <div class="result" id="m-result" role="status" aria-live="polite"></div>
 """,
@@ -169,7 +169,7 @@ TOOLS["mdcat-aggregate-calculator"] = _tool(
     [("What is the MDCAT aggregate formula?", "Matric counts 10%, FSc counts 40% and MDCAT counts 50%. Each is taken as a percentage of its total marks before weighting."),
      ("How much MDCAT score do I need for a good aggregate?", "It depends on your Matric and FSc marks, but because MDCAT is 50% of the aggregate, most students need 85% or above in MDCAT to stay competitive for public-sector colleges."),
      ("Does this calculator work for all provinces?", "The 10/40/50 weighting is the standard formula used for MDCAT admissions across Pakistan. Always confirm the current year's policy with the admitting university."),
-     ("Can I use marks from improvement exams?", "Yes — enter whichever final marks appear on your result cards; the formula is the same.")],
+     ("Can I use marks from improvement exams?", "Yes, enter whichever final marks appear on your result cards; the formula is the same.")],
     False)
 
 TOOLS["zakat-calculator"] = _tool(
@@ -180,29 +180,29 @@ TOOLS["zakat-calculator"] = _tool(
 <label for="z-cash">Cash in hand + bank balances (Rs)</label><input id="z-cash" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
 <label for="z-gold">Value of gold owned (Rs)</label><input id="z-gold" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
 <label for="z-silver">Value of silver owned (Rs)</label><input id="z-silver" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
-<p class="small">Gold and silver are entered as rupee values — if you know the weight instead, value = weight in tola × the current price per tola.</p>
-<label for="z-other">Other zakatable assets — savings, business stock, money owed to you (Rs)</label><input id="z-other" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
-<label for="z-liab">Liabilities — debts you must repay (Rs)</label><input id="z-liab" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
-<label for="z-nisab">Nisab (Rs — editable)</label><input id="z-nisab" type="number" inputmode="numeric" enterkeyhint="done" min="0">
-<p class="small">Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529 — based on 52.5 tola silver; editable.</p>
+<p class="small">Gold and silver are entered as rupee values, if you know the weight instead, value = weight in tola × the current price per tola.</p>
+<label for="z-other">Other zakatable assets, savings, business stock, money owed to you (Rs)</label><input id="z-other" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
+<label for="z-liab">Liabilities, debts you must repay (Rs)</label><input id="z-liab" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
+<label for="z-nisab">Nisab (Rs, editable)</label><input id="z-nisab" type="number" inputmode="numeric" enterkeyhint="done" min="0">
+<p class="small">Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver; editable.</p>
 <button class="btn" id="z-calc" type="button">Calculate Zakat</button>
 <div class="result" id="z-result" role="status" aria-live="polite"></div>
 """,
     ["Add up your cash, bank balances, and the current value of gold and silver you own.",
      "Add other zakatable assets, subtract debts you must repay, and check the nisab figure.",
-     "Press Calculate Zakat — if your net assets reach nisab, Zakat is 2.5% of the net amount."],
-    "Zakat is 2.5% (one-fortieth) of net zakatable wealth held for a full lunar year, payable when that wealth reaches the nisab — the value of 52.5 tola silver (or 7.5 tola gold). Personal items such as your home, car and household goods are not zakatable. The nisab field uses the Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver, and stays editable for later years.",
+     "Press Calculate Zakat, if your net assets reach nisab, Zakat is 2.5% of the net amount."],
+    "Zakat is 2.5% (one-fortieth) of net zakatable wealth held for a full lunar year, payable when that wealth reaches the nisab, the value of 52.5 tola silver (or 7.5 tola gold). Personal items such as your home, car and household goods are not zakatable. The nisab field uses the Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver, and stays editable for later years.",
     "Example: net assets of Rs 1,000,000 are above the Rs 503,529 nisab, so Zakat due = 2.5% × 1,000,000 = Rs 25,000.",
     [("What is the nisab for Zakat in 2026?", "The Government-notified nisab for 1447 AH (Ramadan 2026) is Rs 503,529, based on the value of 52.5 tola silver. If your net zakatable assets are below this, Zakat is not due."),
      ("How much Zakat is charged on cash and savings?", "2.5% of the total net amount, once it reaches nisab and a lunar year has passed over it."),
      ("Is Zakat due on the house I live in and my car?", "No. Your residence, personal car and household items are not zakatable. Zakat applies to cash, gold, silver, savings and trade goods beyond personal use."),
-     ("Should I deduct my debts?", "Yes — money you genuinely owe and must repay is deducted before checking nisab and calculating the 2.5%."),
+     ("Should I deduct my debts?", "Yes, money you genuinely owe and must repay is deducted before checking nisab and calculating the 2.5%."),
      ("When should Zakat be paid?", "Many people choose a fixed date in Ramadan each year. What matters is that a full lunar year (hawl) has passed over the wealth.")],
     True)
 
 TOOLS["image-compressor-to-kb"] = _tool(
     "image-compressor-to-kb", "image-tools", "Image Compressor to KB", "🗜️",
-    "Shrink a JPG or PNG to an exact KB size for online forms — without uploading it.",
+    "Shrink a JPG or PNG to an exact KB size for online forms, without uploading it.",
     "Need to compress image to KB size for a job application, admission form or portal that rejects big files? Choose your photo, set the target size in KB, and this tool recompresses it on your own device until it fits.",
     """
 <label for="c-file">Choose an image (JPG / PNG)</label><input id="c-file" type="file" accept="image/*">
@@ -212,29 +212,29 @@ TOOLS["image-compressor-to-kb"] = _tool(
 <div class="result" id="c-result" role="status" aria-live="polite"></div>
 """,
     ["Choose the image from your phone or computer.",
-     "Type the target size in KB — for example 200, the limit on many Pakistani online forms.",
+     "Type the target size in KB, for example 200, the limit on many Pakistani online forms.",
      "Press Compress and download the smaller JPG when it is ready."],
-    "The tool first lowers the JPEG quality step by step; if the target is still not reached, it gradually reduces the image dimensions as well. Everything runs in your browser with the Canvas API — the image is never uploaded to any server.",
+    "The tool first lowers the JPEG quality step by step; if the target is still not reached, it gradually reduces the image dimensions as well. Everything runs in your browser with the Canvas API, the image is never uploaded to any server.",
     "Example: a 3 MB phone photo usually compresses to under 200 KB at good readable quality, small enough for NADRA-style and university admission portals.",
     [("Why do online forms ask for images under 200 KB or 100 KB?", "Portals limit file sizes to keep uploads fast and storage small. Photos straight from a phone camera are often 2–5 MB, so they must be compressed first."),
      ("Will compressing reduce my photo quality?", "A little, but at typical form sizes (200 KB) the result stays clear. Documents and ID photos remain readable; very small targets like 20 KB will look softer."),
      ("Is my image uploaded to your server?", "No. Compression happens inside your browser on your device. Your files never leave your device."),
-     ("Which formats can I compress?", "Any image your browser can open — JPG, PNG, WebP and most phone formats. The output is always a JPG, which gives the smallest size.")],
+     ("Which formats can I compress?", "Any image your browser can open, JPG, PNG, WebP and most phone formats. The output is always a JPG, which gives the smallest size.")],
     False)
 
 TOOLS["passport-size-photo-maker"] = _tool(
     "passport-size-photo-maker", "image-tools", "Passport Size Photo Maker", "🪪",
-    "Make a passport size photo online free — correct 35 × 45 mm size, ready to print or upload.",
-    "Use this free passport size photo maker online to create a passport size photo from any picture: it crops your photo to the official 35 × 45 mm size and exports it at 413 × 531 pixels (300 DPI) — the size used for Pakistani passports, CNIC-related forms and most visa applications. It can also remove the background of your photo and replace it with plain white or blue, and make a 4-copy print sheet for the studio.",
+    "Make a passport size photo online free, correct 35 × 45 mm size, ready to print or upload.",
+    "Use this free passport size photo maker online to create a passport size photo from any picture: it crops your photo to the official 35 × 45 mm size and exports it at 413 × 531 pixels (300 DPI), the size used for Pakistani passports, CNIC-related forms and most visa applications. It can also remove the background of your photo and replace it with plain white or blue, and make a 4-copy print sheet for the studio.",
     """
-<p class="note">📸 For the best result, choose a clear, front-facing photo in good light. The tool uses a photo-grade AI model to remove the background — even a busy background — and replace it with white or blue (pick below), keeping hair edges clean. The first time you use it, the AI model downloads once (about 190 MB, so use Wi-Fi if you can); after that it stays cached, runs right on your device, and your photo is never uploaded. Tip: take earphones and loose wires off before the photo — thin wires can confuse the AI.</p>
+<p class="note">📸 For the best result, choose a clear, front-facing photo in good light. The tool uses a photo-grade AI model to remove the background, even a busy background, and replace it with white or blue (pick below), keeping hair edges clean. The first time you use it, the AI model downloads once (about 190 MB, so use Wi-Fi if you can); after that it stays cached, runs right on your device, and your photo is never uploaded. Tip: take earphones and loose wires off before the photo, thin wires can confuse the AI.</p>
 <label for="p-file">Choose your photo</label><input id="p-file" type="file" accept="image/*">
 <label for="p-zoom">Zoom (1 = whole photo, higher = closer face crop)</label>
 <input id="p-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
 <label for="p-bg">Background</label>
 <select id="p-bg">
-<option value="white" selected>White — remove my background</option>
-<option value="blue">Blue — remove my background</option>
+<option value="white" selected>White, remove my background</option>
+<option value="blue">Blue, remove my background</option>
 <option value="keep">Keep the original background</option>
 </select>
 <p id="p-preload" class="note" style="display:none"></p>
@@ -243,35 +243,35 @@ TOOLS["passport-size-photo-maker"] = _tool(
 <p id="p-status" role="status" aria-live="polite"></p>
 <div id="p-result"></div>
 """,
-    ["Choose a clear front-facing photo — a plain wall behind you gives the cleanest background removal.",
+    ["Choose a clear front-facing photo, a plain wall behind you gives the cleanest background removal.",
      "Adjust the zoom slider so your face fills the frame the way you want, and pick White, Blue or Keep original as the background.",
-     "Press Make passport photo and download the 413 × 531 px JPG. For the studio, also make the print sheet — 4 copies on one 4 × 6 inch page."],
-    "The standard passport photo size is 35 mm wide and 45 mm high — that is 3.5 × 4.5 cm, or 1.38 × 1.77 inches. As a digital image at print quality (300 DPI), the passport size image size is 413 × 531 pixels. The tool centre-crops your picture to the 35:45 ratio — keeping the face area — and exports it at exactly that size. If you pick White or Blue, its on-device AI first removes your photo's original background and replaces it cleanly; with Keep, your original background stays as it is.",
+     "Press Make passport photo and download the 413 × 531 px JPG. For the studio, also make the print sheet, 4 copies on one 4 × 6 inch page."],
+    "The standard passport photo size is 35 mm wide and 45 mm high, that is 3.5 × 4.5 cm, or 1.38 × 1.77 inches. As a digital image at print quality (300 DPI), the passport size image size is 413 × 531 pixels. The tool centre-crops your picture to the 35:45 ratio, keeping the face area, and exports it at exactly that size. If you pick White or Blue, its on-device AI first removes your photo's original background and replaces it cleanly; with Keep, your original background stays as it is.",
     "Example: a normal selfie cropped with zoom 1.4 usually frames the head and shoulders correctly for a 35 × 45 mm print.",
-    [("What is the passport size photo size in mm, cm, inches and pixels?", "The passport photo size is 35 × 45 mm, which is 3.5 × 4.5 cm or 1.38 × 1.77 inches. As a digital image at 300 DPI it is 413 × 531 pixels — exactly the size this tool makes. This is the size used in Pakistan for passports and CNIC-related forms."),
-     ("How can I make a passport size photo online for free?", "Upload any clear front-facing photo above, adjust the zoom so your face fills the frame, choose a white or blue background and press Make passport photo. The finished JPG downloads straight away — free, with no sign-up and no watermark."),
-     ("Can I take my passport photo with a phone?", "Yes. A normal phone selfie, or a photo someone takes of you against a wall, both work — the tool crops the picture to the passport ratio and can replace the background with plain white or blue using its on-device AI model."),
-     ("Can I use this photo for online forms?", "Yes — the JPG is sized for both printing and uploading. If a form also has a KB limit, run the result through our Image Compressor to KB tool."),
-     ("What background should a passport photo have?", "A plain white background is the standard requirement (some forms ask for blue). This tool removes your photo's background with a photo-grade AI matting model — it works on busy backgrounds too, not just plain walls, and keeps hair edges clean — and replaces it with white or blue. The AI model downloads once (about 190 MB) and then runs entirely on your device; your photo is never uploaded."),
+    [("What is the passport size photo size in mm, cm, inches and pixels?", "The passport photo size is 35 × 45 mm, which is 3.5 × 4.5 cm or 1.38 × 1.77 inches. As a digital image at 300 DPI it is 413 × 531 pixels, exactly the size this tool makes. This is the size used in Pakistan for passports and CNIC-related forms."),
+     ("How can I make a passport size photo online for free?", "Upload any clear front-facing photo above, adjust the zoom so your face fills the frame, choose a white or blue background and press Make passport photo. The finished JPG downloads straight away, free, with no sign-up and no watermark."),
+     ("Can I take my passport photo with a phone?", "Yes. A normal phone selfie, or a photo someone takes of you against a wall, both work, the tool crops the picture to the passport ratio and can replace the background with plain white or blue using its on-device AI model."),
+     ("Can I use this photo for online forms?", "Yes, the JPG is sized for both printing and uploading. If a form also has a KB limit, run the result through our Image Compressor to KB tool."),
+     ("What background should a passport photo have?", "A plain white background is the standard requirement (some forms ask for blue). This tool removes your photo's background with a photo-grade AI matting model, it works on busy backgrounds too, not just plain walls, and keeps hair edges clean, and replaces it with white or blue. The AI model downloads once (about 190 MB) and then runs entirely on your device; your photo is never uploaded."),
      ("Is my photo uploaded anywhere?", "No. The crop is made in your browser; your files never leave your device.")],
     False,
     """
 <h2>Pakistan passport photo requirements</h2>
 <table class="reqtable">
 <tr><th>Photo size (print)</th><td>35 × 45 mm (3.5 × 4.5 cm, or 1.38 × 1.77 inches)</td></tr>
-<tr><th>This tool's output</th><td>413 × 531 pixels at 300 DPI — exactly the print size above</td></tr>
-<tr><th>Head size</th><td>29 to 34 mm from chin to the top of the head — about 64–76% of the photo's height</td></tr>
+<tr><th>This tool's output</th><td>413 × 531 pixels at 300 DPI, exactly the print size above</td></tr>
+<tr><th>Head size</th><td>29 to 34 mm from chin to the top of the head, about 64–76% of the photo's height</td></tr>
 <tr><th>Background</th><td>Plain white</td></tr>
 <tr><th>Online upload (DGIP e-Services Portal)</th><td>JPG or PNG, and the file must not exceed 20 KB</td></tr>
 <tr><th>Photo age</th><td>Taken within the last 6 months</td></tr>
 </table>
-<p class="small">Requirements as published on the Directorate General of Immigration &amp; Passports (DGIP) photo requirements page, checked December 2026. Portals can change their rules, so confirm on the portal before you submit — and if your file must fit a KB limit, shrink it free with our <a href="/image-compressor-to-kb/">Image Compressor to KB</a>.</p>
+<p class="small">Requirements as published on the Directorate General of Immigration &amp; Passports (DGIP) photo requirements page, checked December 2026. Portals can change their rules, so confirm on the portal before you submit, and if your file must fit a KB limit, shrink it free with our <a href="/image-compressor-to-kb/">Image Compressor to KB</a>.</p>
 """)
 
 TOOLS["image-converter"] = _tool(
     "image-converter", "image-tools", "Image Converter", "🔄",
     "Convert images between JPG, PNG and WebP formats in your browser.",
-    "Use this image converter jpg to png, PNG to JPG or anything to WebP — without installing an app. Choose a file, pick the output format, and download the converted image, all on your own device.",
+    "Use this image converter jpg to png, PNG to JPG or anything to WebP, without installing an app. Choose a file, pick the output format, and download the converted image, all on your own device.",
     """
 <label for="v-file">Choose an image</label><input id="v-file" type="file" accept="image/*">
 <label for="v-format">Convert to</label>
@@ -281,7 +281,7 @@ TOOLS["image-converter"] = _tool(
 <div class="result" id="v-result" role="status" aria-live="polite"></div>
 """,
     ["Choose the image you want to convert.",
-     "Select the output format — JPG, PNG or WebP.",
+     "Select the output format, JPG, PNG or WebP.",
      "Press Convert and download the new file."],
     "The image is drawn onto a browser canvas and re-encoded in the chosen format. JPG gives the smallest files for photos, PNG keeps sharp edges and transparency, and WebP usually gives the best size-to-quality balance. Transparent areas become white when converting to JPG, because JPG has no transparency.",
     "Example: a 1.2 MB PNG screenshot typically converts to a JPG of about 150–250 KB at quality 0.92.",
@@ -293,8 +293,8 @@ TOOLS["image-converter"] = _tool(
 
 TOOLS["pdf-editor"] = _tool(
     "pdf-editor", "pdf-tools", "PDF Editor", "\u270f\ufe0f",
-    "Click any text in a PDF and change it — privately, in your browser.",
-    "Edit PDF online free — click the text inside your PDF and change it in place: fix a name, a date or an amount without re-making the whole document. This free PDF editor works on text-based PDFs, matches the original font size and colour as closely as possible, and also lets you add new text anywhere on the page. Like every PakToolkit tool, it runs 100% in your browser — your document is never uploaded to a server, and nothing is saved anywhere.",
+    "Click any text in a PDF and change it, privately, in your browser.",
+    "Edit PDF online free, click the text inside your PDF and change it in place: fix a name, a date or an amount without re-making the whole document. This free PDF editor works on text-based PDFs, matches the original font size and colour as closely as possible, and also lets you add new text anywhere on the page. Like every PakToolkit tool, it runs 100% in your browser, your document is never uploaded to a server, and nothing is saved anywhere.",
     """
 <label for="pe-file">Choose a PDF file</label>
 <input id="pe-file" type="file" accept="application/pdf">
@@ -314,21 +314,21 @@ TOOLS["pdf-editor"] = _tool(
 <p id="pe-status"></p>
 <div id="pe-result"></div>
 """,
-    ["Choose the PDF you want to edit — it opens right here on the page; nothing is uploaded.",
+    ["Choose the PDF you want to edit, it opens right here on the page; nothing is uploaded.",
      "Click any line of text to change it. Use + Add text, then click anywhere on the page, to write something new.",
      "Move between pages with Prev / Next, make all your changes, then press Download edited PDF."],
-    "When you open a PDF, an open-source reader (PDF.js) loads in your browser and reads the page: every line of real text, its position, its font name and size. The colour of each line is sampled from the rendered page. When you change a line, the editor covers the old text with a patch in the page's own background colour and writes your new text over it at the same size, in the closest matching standard font (the Helvetica, Times or Courier family) and the sampled colour, using the pdf-lib library. Added text is written the same way, with the font, size and colour you picked. Everything happens on your device — the file never leaves it.",
-    "Example: an application form PDF prints your name as 'Mohammad Sufyan' when it should be 'Muhammad Sufyan' — click the name, correct it, and download the fixed PDF.",
-    [("Is my PDF uploaded to a server?", "No. The editor runs entirely in your browser — your file never leaves your device, and nothing you type is stored or sent anywhere."),
-     ("Will the edited text look exactly like the original font?", "Very close, but not identical. The editor reads the original font's name, size and colour and writes the new text in the closest matching standard font at the same size and colour. On most documents the change is hard to spot, but it is a close match — not the document's original embedded font."),
-     ("Can I edit a scanned PDF?", "Not yet. A scanned page is a photograph — it has no real text inside to click. This editor works on PDFs with selectable text, and it will tell you when a page has no text. OCR editing for scanned PDFs is planned for this tool."),
+    "When you open a PDF, an open-source reader (PDF.js) loads in your browser and reads the page: every line of real text, its position, its font name and size. The colour of each line is sampled from the rendered page. When you change a line, the editor covers the old text with a patch in the page's own background colour and writes your new text over it at the same size, in the closest matching standard font (the Helvetica, Times or Courier family) and the sampled colour, using the pdf-lib library. Added text is written the same way, with the font, size and colour you picked. Everything happens on your device, the file never leaves it.",
+    "Example: an application form PDF prints your name as 'Mohammad Sufyan' when it should be 'Muhammad Sufyan', click the name, correct it, and download the fixed PDF.",
+    [("Is my PDF uploaded to a server?", "No. The editor runs entirely in your browser, your file never leaves your device, and nothing you type is stored or sent anywhere."),
+     ("Will the edited text look exactly like the original font?", "Very close, but not identical. The editor reads the original font's name, size and colour and writes the new text in the closest matching standard font at the same size and colour. On most documents the change is hard to spot, but it is a close match, not the document's original embedded font."),
+     ("Can I edit a scanned PDF?", "Not yet. A scanned page is a photograph, it has no real text inside to click. This editor works on PDFs with selectable text, and it will tell you when a page has no text. OCR editing for scanned PDFs is planned for this tool."),
      ("Can I add new text, or only change existing text?", "Both. Click existing text to change it, or press + Add text and click anywhere on the page to place new text with your choice of font, size and colour.")],
-    "Edits are written into a new PDF — your original file is never changed. Edited passages use the closest standard font, so check the downloaded result before using it for official purposes. Very large PDFs can be slow on phones.",
+    "Edits are written into a new PDF, your original file is never changed. Edited passages use the closest standard font, so check the downloaded result before using it for official purposes. Very large PDFs can be slow on phones.",
 )
 
 TOOLS["merge-pdf"] = _tool(
     "merge-pdf", "pdf-tools", "Merge PDF", "📎",
-    "Combine several PDFs into one file — privately, in your browser.",
+    "Combine several PDFs into one file, privately, in your browser.",
     "Merge PDF online free without handing your documents to a stranger's server. Select two or more PDFs, press Merge, and download one combined file. The files are joined inside your browser in the order you selected them.",
     """
 <label for="mp-files">Choose PDF files (2 or more)</label>
@@ -338,20 +338,20 @@ TOOLS["merge-pdf"] = _tool(
 <div id="mp-result"></div>
 """,
     ["Select all the PDF files you want to combine.",
-     "Check the file names shown — pages will be added in that order.",
+     "Check the file names shown, pages will be added in that order.",
      "Press Merge PDFs and download the combined file."],
     "When you press Merge, a small open-source PDF library (pdf-lib) is loaded on demand and runs entirely in your browser tab. Each source PDF's pages are copied into one new document. Nothing is uploaded, stored or tracked.",
     "Example: combine a CNIC scan PDF, a degrees PDF and an experience letter PDF into one file for a job application portal that accepts a single upload.",
-    [("Is it safe to merge private documents here?", "Yes — the merging happens on your device. Your PDFs are never uploaded to a server, so bank statements, ID documents and certificates stay private."),
+    [("Is it safe to merge private documents here?", "Yes, the merging happens on your device. Your PDFs are never uploaded to a server, so bank statements, ID documents and certificates stay private."),
      ("In what order are the PDFs merged?", "In the order the files are listed after selection. On most phones and computers that is the order you tapped them."),
      ("Is there a limit on file size or pages?", "Only your device's memory. Typical application documents (a few MB each) merge quickly."),
-     ("Why did merging fail?", "A file may be corrupted, password-protected, or the PDF library could not load because of a connection problem. You will see a clear message — fix the file or connection and try again.")],
+     ("Why did merging fail?", "A file may be corrupted, password-protected, or the PDF library could not load because of a connection problem. You will see a clear message, fix the file or connection and try again.")],
     False)
 
 TOOLS["split-pdf"] = _tool(
     "split-pdf", "pdf-tools", "Split PDF", "✂️",
     "Extract the pages you need from a PDF into a new, smaller file.",
-    "Split PDF online free by extracting only the pages you need. Enter a page range like 1-3, 5 and download a new PDF with just those pages — processed privately in your browser, never uploaded.",
+    "Split PDF online free by extracting only the pages you need. Enter a page range like 1-3, 5 and download a new PDF with just those pages, processed privately in your browser, never uploaded.",
     """
 <label for="sp-file">Choose a PDF file</label><input id="sp-file" type="file" accept="application/pdf">
 <label for="sp-range">Pages to extract (e.g. 1-3, 5, 8-10)</label>
@@ -361,40 +361,40 @@ TOOLS["split-pdf"] = _tool(
 <div id="sp-result"></div>
 """,
     ["Choose the PDF you want to split.",
-     "Type the pages to keep, using ranges and commas — for example 1-3, 5.",
+     "Type the pages to keep, using ranges and commas, for example 1-3, 5.",
      "Press Extract pages and download the new smaller PDF."],
     "A PDF library (pdf-lib) loads on demand in your browser, reads the page count, copies only the pages in your range into a fresh document, and offers it as a download. Invalid page numbers are ignored safely, and the tool tells you if no valid pages remain.",
     "Example: from a 20-page bank statement, extract pages 1-2 only for an application that asks for the summary pages.",
     [("How do I write the page range?", "Use commas for separate pages and hyphens for ranges: 1-3, 5, 8-10 extracts pages 1, 2, 3, 5, 8, 9 and 10."),
      ("Is my PDF uploaded to a server?", "No. Splitting happens in your browser on your device."),
-     ("Can I split a password-protected PDF?", "No — protected files must be unlocked first with their password in another app."),
-     ("Will the extracted PDF keep its quality?", "Yes. Pages are copied exactly as they are — no re-compression or quality loss.")],
+     ("Can I split a password-protected PDF?", "No, protected files must be unlocked first with their password in another app."),
+     ("Will the extracted PDF keep its quality?", "Yes. Pages are copied exactly as they are, no re-compression or quality loss.")],
     False)
 
 TOOLS["jpg-to-pdf"] = _tool(
     "jpg-to-pdf", "pdf-tools", "JPG to PDF Converter", "🖼️",
-    "Images to PDF — and PDF pages back to JPG — in one private tool.",
-    "This jpg to pdf converter does both directions: turn one or more JPG/PNG images into a single PDF, or render every page of a PDF into JPG images. Everything happens in your browser — no uploads, no sign-up.",
+    "Images to PDF, and PDF pages back to JPG, in one private tool.",
+    "This jpg to pdf converter does both directions: turn one or more JPG/PNG images into a single PDF, or render every page of a PDF into JPG images. Everything happens in your browser, no uploads, no sign-up.",
     """
-<h3>Mode 1 — Images to PDF</h3>
+<h3>Mode 1, Images to PDF</h3>
 <label for="j-files">Choose images (JPG / PNG)</label>
 <input id="j-files" type="file" accept="image/jpeg,image/png" multiple>
 <button class="btn" id="j-go" type="button">Convert images to PDF</button>
 <p id="j-status" role="status" aria-live="polite"></p>
 <div id="j-result"></div>
-<h3>Mode 2 — PDF to JPG</h3>
+<h3>Mode 2, PDF to JPG</h3>
 <label for="pj-file">Choose a PDF file</label>
 <input id="pj-file" type="file" accept="application/pdf">
 <button class="btn secondary" id="pj-go" type="button">Convert PDF pages to JPG</button>
 <p id="pj-status"></p>
 <div id="pj-result"></div>
 """,
-    ["For images to PDF: select your images and press Convert images to PDF — each image becomes one page, in order.",
+    ["For images to PDF: select your images and press Convert images to PDF, each image becomes one page, in order.",
      "For PDF to JPG: select a PDF and press Convert PDF pages to JPG.",
      "Download the PDF, or each page's JPG from the links that appear."],
     "Images-to-PDF uses pdf-lib (loaded on demand): each image is embedded on a page of its own size. PDF-to-JPG uses pdf.js (also loaded on demand) to render every page at double size and save it as a JPG. Both run fully in your browser.",
     "Example: photograph three pages of a form, convert them to one PDF, and upload that single file to an application portal.",
-    [("Can I put several images into one PDF?", "Yes — select multiple images and they become consecutive pages of one PDF, in selection order."),
+    [("Can I put several images into one PDF?", "Yes, select multiple images and they become consecutive pages of one PDF, in selection order."),
      ("What quality are the PDF-to-JPG images?", "Pages are rendered at 2× scale, which is sharp enough for sharing and re-uploading to forms."),
      ("Are my files uploaded?", "No. Both conversions run in your browser; your files never leave your device."),
      ("Which image types work for images-to-PDF?", "JPG and PNG. Other formats can be converted first with our Image Converter tool.")],
@@ -402,8 +402,8 @@ TOOLS["jpg-to-pdf"] = _tool(
 
 TOOLS["age-calculator"] = _tool(
     "age-calculator", "everyday-calculators", "Age & Date Difference Calculator", "🎂",
-    "Exact age in years, months and days — plus the difference between any two dates.",
-    "This age calculator gives your exact age — not just the year count, but years, months and days, with totals in days and weeks. It also has a date difference mode for finding the exact gap between any two dates.",
+    "Exact age in years, months and days, plus the difference between any two dates.",
+    "This age calculator gives your exact age, not just the year count, but years, months and days, with totals in days and weeks. It also has a date difference mode for finding the exact gap between any two dates.",
     """
 <h3>Your exact age</h3>
 <label for="dob">Date of birth</label><input id="dob" type="date" value="2000-01-01">
@@ -417,20 +417,20 @@ TOOLS["age-calculator"] = _tool(
 <div class="result" id="dd-result" role="status" aria-live="polite"></div>
 """,
     ["Enter your date of birth.",
-     "Leave 'Age at date' as today, or pick any date — a job application deadline, for example.",
+     "Leave 'Age at date' as today, or pick any date, a job application deadline, for example.",
      "Press Calculate age for the exact figure in years, months, days and total days."],
-    "The calculator counts full calendar years first, then full months, then the remaining days — the same method used on official forms. Total days are counted exactly between the two dates, and total weeks are whole weeks within that count.",
-    "Example: born on 1 January 2000, your age on 1 January 2025 is exactly 25 years, 0 months, 0 days — 9,132 days in total, including leap days.",
+    "The calculator counts full calendar years first, then full months, then the remaining days, the same method used on official forms. Total days are counted exactly between the two dates, and total weeks are whole weeks within that count.",
+    "Example: born on 1 January 2000, your age on 1 January 2025 is exactly 25 years, 0 months, 0 days, 9,132 days in total, including leap days.",
     [("Why do forms ask for age in years, months and days?", "Many Pakistani government job and admission forms set age limits like '25 years on the closing date'. An exact years-months-days figure shows immediately whether you are within the limit."),
-     ("Does the calculator count leap years correctly?", "Yes — total days are counted from the actual calendar, so 29 February leap days are included."),
+     ("Does the calculator count leap years correctly?", "Yes, total days are counted from the actual calendar, so 29 February leap days are included."),
      ("Can I check my age on a future date?", "Yes. Set 'Age at date' to any future date, such as an application closing date."),
-     ("What is the date difference mode for?", "It finds the exact gap between any two dates — useful for service duration, tenancy periods or counting days between events.")],
+     ("What is the date difference mode for?", "It finds the exact gap between any two dates, useful for service duration, tenancy periods or counting days between events.")],
     False)
 
 TOOLS["whatsapp-link-maker"] = _tool(
     "whatsapp-link-maker", "everyday-calculators", "WhatsApp Link Maker", "💬",
-    "Create a wa.me click-to-chat link and QR code for any number — with a pre-filled message.",
-    "This WhatsApp link maker turns any phone number into a click-to-chat link: customers tap it and land straight in a WhatsApp chat with you — no saving your number first. Add a pre-filled message, copy the link for your social profiles and website, or print the QR code for your shop counter.",
+    "Create a wa.me click-to-chat link and QR code for any number, with a pre-filled message.",
+    "This WhatsApp link maker turns any phone number into a click-to-chat link: customers tap it and land straight in a WhatsApp chat with you, no saving your number first. Add a pre-filled message, copy the link for your social profiles and website, or print the QR code for your shop counter.",
     """
 <label for="wa-cc">Country</label>
 <select id="wa-cc"></select>
@@ -438,9 +438,9 @@ TOOLS["whatsapp-link-maker"] = _tool(
 <input id="wa-num" type="tel" inputmode="tel" enterkeyhint="done" placeholder="e.g. 0300 1234567" autocomplete="off">
 <label for="wa-msg">Pre-filled message (optional)</label>
 <textarea id="wa-msg" rows="3" placeholder="e.g. Assalam-o-Alaikum! I want to ask about…"></textarea>
-<p class="small" id="wa-hint" role="status" aria-live="polite">Pick your country and type the number — your link and QR code appear here instantly. Spaces, dashes and a starting 0 are cleaned automatically.</p>
+<p class="small" id="wa-hint" role="status" aria-live="polite">Pick your country and type the number, your link and QR code appear here instantly. Spaces, dashes and a starting 0 are cleaned automatically.</p>
 <div class="result" id="wa-result" role="status" aria-live="polite">
-<p class="small">Your WhatsApp link — tap it to test, share it anywhere:</p>
+<p class="small">Your WhatsApp link, tap it to test, share it anywhere:</p>
 <p class="wa-link"><a id="wa-link" href="#" target="_blank" rel="noopener"></a></p>
 <canvas id="wa-qr-canvas" width="200" height="200" aria-hidden="true"></canvas>
 <p class="small" id="wa-qr-note">Let customers scan this QR code to open the chat on their phone.</p>
@@ -449,13 +449,13 @@ TOOLS["whatsapp-link-maker"] = _tool(
 <p class="small" id="wa-note"></p>
 </div>
 """,
-    ["Pick your country — Pakistan (+92) is selected by default.",
+    ["Pick your country, Pakistan (+92) is selected by default.",
      "Type the WhatsApp number. Spaces, dashes and a starting 0 are cleaned automatically.",
      "Optionally type a pre-filled message, then copy the link, tap Open in WhatsApp to test it, or let customers scan the QR code."],
     "WhatsApp's click-to-chat feature opens a chat from a simple web address: wa.me followed by the full international number, with no plus sign, spaces or brackets. This maker cleans the number you type (removing spaces, dashes and the local trunk 0), adds the country code, and encodes your optional message so English or Urdu text survives the link intact. The QR code is drawn on your own device from the same link.",
-    "Example: country Pakistan (+92), number 0300 1234567 and the message 'Assalam-o-Alaikum, is this item available?' gives https://wa.me/923001234567?text=Assalam-o-Alaikum%2C%20is%20this%20item%20available%3F — tapping it opens a chat with the message already typed, ready to send.",
-    [("Do I need to save the number before chatting?", "No. A wa.me link opens a chat with any WhatsApp number directly — that is the whole point of click-to-chat. The person never has to be in your contacts, and your customers never have to save your number either."),
-     ("Why does the link use the country code without a + sign?", "WhatsApp links must use the full international number with no +, spaces or brackets — for Pakistan that means 92 followed by the number without its starting 0. This tool cleans and formats the number for you."),
+    "Example: country Pakistan (+92), number 0300 1234567 and the message 'Assalam-o-Alaikum, is this item available?' gives https://wa.me/923001234567?text=Assalam-o-Alaikum%2C%20is%20this%20item%20available%3F, tapping it opens a chat with the message already typed, ready to send.",
+    [("Do I need to save the number before chatting?", "No. A wa.me link opens a chat with any WhatsApp number directly, that is the whole point of click-to-chat. The person never has to be in your contacts, and your customers never have to save your number either."),
+     ("Why does the link use the country code without a + sign?", "WhatsApp links must use the full international number with no +, spaces or brackets, for Pakistan that means 92 followed by the number without its starting 0. This tool cleans and formats the number for you."),
      ("Can I add a pre-filled message?", "Yes. Type it in the message box and it is added to the link, properly encoded. When someone taps the link, WhatsApp opens with your message already typed, ready for them to send."),
      ("Where can I use this link and QR code?", "Anywhere: your Instagram or Facebook bio, a Google Business profile, a website button, or the QR code printed on a flyer, shop counter or product label."),
      ("Is my phone number uploaded anywhere?", "No. The link and QR code are created inside your browser; your number is never sent to a server.")],
@@ -463,8 +463,8 @@ TOOLS["whatsapp-link-maker"] = _tool(
 
 TOOLS["invoice-maker"] = _tool(
     "invoice-maker", "everyday-calculators", "Invoice Maker", "🧾",
-    "Make a clean invoice in PKR, USD, GBP or AED — print it or save it as a PDF.",
-    "This invoice maker builds a clean, professional invoice right in your browser: your name, your client, itemised rows, tax and a discount if you need them, and the total in figures and in words. Press print and only the invoice comes out — ready to save as a PDF and send to your client.",
+    "Make a clean invoice in PKR, USD, GBP or AED, print it or save it as a PDF.",
+    "This invoice maker builds a clean, professional invoice right in your browser: your name, your client, itemised rows, tax and a discount if you need them, and the total in figures and in words. Press print and only the invoice comes out, ready to save as a PDF and send to your client.",
     """
 <div class="row2">
 <div><label for="inv-from">Your business / your name (From)</label><input id="inv-from" type="text" placeholder="e.g. Ahmed Design Studio"></div>
@@ -473,10 +473,10 @@ TOOLS["invoice-maker"] = _tool(
 <div class="row2">
 <div><label for="inv-no">Invoice number</label><input id="inv-no" type="text" placeholder="INV-001"></div>
 <div><label for="inv-cur">Currency</label><select id="inv-cur">
-<option value="PKR" selected>PKR — Pakistani Rupee (Rs)</option>
-<option value="USD">USD — US Dollar ($)</option>
-<option value="GBP">GBP — British Pound (£)</option>
-<option value="AED">AED — UAE Dirham (AED)</option>
+<option value="PKR" selected>PKR, Pakistani Rupee (Rs)</option>
+<option value="USD">USD, US Dollar ($)</option>
+<option value="GBP">GBP, British Pound (£)</option>
+<option value="AED">AED, UAE Dirham (AED)</option>
 </select></div>
 </div>
 <div class="row2">
@@ -499,9 +499,9 @@ TOOLS["invoice-maker"] = _tool(
 <div class="inv-title">INVOICE</div>
 </div>
 <div class="inv-meta">
-<div><span>Invoice no.</span><strong id="inv-p-no">—</strong></div>
-<div><span>Issue date</span><strong id="inv-p-issue">—</strong></div>
-<div><span>Due date</span><strong id="inv-p-due">—</strong></div>
+<div><span>Invoice no.</span><strong id="inv-p-no">-</strong></div>
+<div><span>Issue date</span><strong id="inv-p-issue">-</strong></div>
+<div><span>Due date</span><strong id="inv-p-due">-</strong></div>
 </div>
 <div class="inv-billto"><span>Bill to</span><strong id="inv-p-to">Client Name</strong></div>
 <table class="inv-table"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody id="inv-p-items"></tbody></table>
@@ -513,26 +513,26 @@ TOOLS["invoice-maker"] = _tool(
 </div>
 <p class="inv-words">Amount in words: <span id="inv-p-words"></span></p>
 <div id="inv-p-notes-wrap" style="display:none"><h4>Notes</h4><p id="inv-p-notes"></p></div>
-<p class="inv-foot small">Made with the free PakToolkit Invoice Maker — paktoolkit.top</p>
+<p class="inv-foot small">Made with the free PakToolkit Invoice Maker, paktoolkit.top</p>
 </div>
 <button class="btn" id="inv-print" type="button">Print / Save as PDF</button>
-<p class="small">Printing shows only the invoice above — the form and the rest of this page stay off the paper.</p>
+<p class="small">Printing shows only the invoice above, the form and the rest of this page stay off the paper.</p>
 """,
     ["Fill in your business name and your client's name, pick the currency, and check the invoice number and dates.",
-     "Add your items with quantities and rates — amounts and totals update as you type.",
+     "Add your items with quantities and rates, amounts and totals update as you type.",
      "Add a discount or tax percentage if they apply, then press Print / Save as PDF for a clean copy."],
-    "Every line item multiplies quantity by rate, and the amounts add up to the subtotal. If you enter a discount percentage it comes off the subtotal first, and tax is then charged on the reduced amount — the same order most accountants use. Totals are formatted for the currency you pick, and the grand total is also written out in words, as on a formal invoice.",
-    "Example: 2 × 'Logo design' at Rs 15,000 plus 1 × 'Business cards printing' at Rs 4,500 gives a subtotal of Rs 34,500. With 5% tax and no discount, the grand total is Rs 36,225 — written out as 'Thirty-Six Thousand Two Hundred Twenty-Five Pakistani Rupees Only'.",
-    [("How do I save the invoice as a PDF?", "Press Print / Save as PDF and choose 'Save as PDF' in your browser's print window. Only the invoice prints — the form and the rest of the page are left out."),
-     ("Which currencies are supported?", "Pakistani Rupees (PKR), US Dollars (USD), British Pounds (GBP) and UAE Dirhams (AED), each with its own symbol and number format — useful when billing clients abroad."),
-     ("How are discount and tax calculated?", "The discount comes off the subtotal first, then tax is charged on the discounted amount. Both are optional — leave them empty and the grand total is simply the subtotal."),
-     ("Is my invoice data stored anywhere?", "No. The invoice is built entirely in your browser. Nothing is uploaded or saved — when you close the page the details are gone, so print or save your PDF before leaving."),
-     ("Can I add my logo?", "Not in this version — the invoice stays clean and text-based, with your business name at the top in place of a logo.")],
+    "Every line item multiplies quantity by rate, and the amounts add up to the subtotal. If you enter a discount percentage it comes off the subtotal first, and tax is then charged on the reduced amount, the same order most accountants use. Totals are formatted for the currency you pick, and the grand total is also written out in words, as on a formal invoice.",
+    "Example: 2 × 'Logo design' at Rs 15,000 plus 1 × 'Business cards printing' at Rs 4,500 gives a subtotal of Rs 34,500. With 5% tax and no discount, the grand total is Rs 36,225, written out as 'Thirty-Six Thousand Two Hundred Twenty-Five Pakistani Rupees Only'.",
+    [("How do I save the invoice as a PDF?", "Press Print / Save as PDF and choose 'Save as PDF' in your browser's print window. Only the invoice prints, the form and the rest of the page are left out."),
+     ("Which currencies are supported?", "Pakistani Rupees (PKR), US Dollars (USD), British Pounds (GBP) and UAE Dirhams (AED), each with its own symbol and number format, useful when billing clients abroad."),
+     ("How are discount and tax calculated?", "The discount comes off the subtotal first, then tax is charged on the discounted amount. Both are optional, leave them empty and the grand total is simply the subtotal."),
+     ("Is my invoice data stored anywhere?", "No. The invoice is built entirely in your browser. Nothing is uploaded or saved, when you close the page the details are gone, so print or save your PDF before leaving."),
+     ("Can I add my logo?", "Not in this version, the invoice stays clean and text-based, with your business name at the top in place of a logo.")],
     False)
 
 TOOLS["email-signature-maker"] = _tool(
     "email-signature-maker", "everyday-calculators", "Email Signature Maker", "✉️",
-    "A professional email signature with your name, role and contact details — copy-ready HTML.",
+    "A professional email signature with your name, role and contact details, copy-ready HTML.",
     "This email signature maker builds a clean, professional email footer from your details: your name, job title, company, phone, email and website, with an optional photo or logo. See the live preview as you type, then copy the ready HTML and paste it into Gmail, Outlook or any email app.",
     """
 <label for="es-name">Your name</label>
@@ -549,41 +549,41 @@ TOOLS["email-signature-maker"] = _tool(
 <input id="es-web" type="text" placeholder="e.g. www.ahmedstudio.com">
 <label for="es-photo">Photo / logo URL (optional)</label>
 <input id="es-photo" type="text" placeholder="e.g. https://example.com/logo.png">
-<p class="small">A photo or logo link must be a direct image address (ending in .png, .jpg or similar) that anyone can open — otherwise leave it empty.</p>
+<p class="small">A photo or logo link must be a direct image address (ending in .png, .jpg or similar) that anyone can open, otherwise leave it empty.</p>
 <h3>Live preview</h3>
 <div class="result show" id="es-preview" style="text-align:left"></div>
-<h3>Signature HTML — copy this</h3>
+<h3>Signature HTML, copy this</h3>
 <textarea id="es-html" rows="8" readonly style="width:100%;font-family:monospace;font-size:.82rem"></textarea>
 <button class="btn" id="es-copy" type="button">📋 Copy signature HTML</button>
 <p class="small" id="es-note" role="status" aria-live="polite"></p>
 """,
-    ["Type your name, role and company — the preview below updates as you type.",
+    ["Type your name, role and company, the preview below updates as you type.",
      "Add your phone, email and website. A photo or logo link is optional.",
      "Press Copy signature HTML, then paste it into your email app's signature settings (Gmail: Settings → See all settings → Signature; Outlook: Settings → Mail → Compose and reply)."],
-    "Email signatures are small tables with inline styling, because email apps strip most page CSS — that is why this tool builds a table and styles every part inline. The name is bold and dark green, the role and company sit underneath in grey, and phone, email and website appear as plain lines (email and website are links). If you add a photo or logo URL it appears as a small round picture on the left. The Copy button copies the HTML code, not just the visible text — paste it into the signature box of Gmail or Outlook and the formatting survives.",
-    "Example: Ahmed Khan, Sales Manager at Ahmed Design Studio, phone 0300 1234567, ahmed@example.com, www.ahmedstudio.com — the preview shows his name in bold with the details underneath, and the copied HTML pastes straight into Gmail's signature box.",
+    "Email signatures are small tables with inline styling, because email apps strip most page CSS, that is why this tool builds a table and styles every part inline. The name is bold and dark green, the role and company sit underneath in grey, and phone, email and website appear as plain lines (email and website are links). If you add a photo or logo URL it appears as a small round picture on the left. The Copy button copies the HTML code, not just the visible text, paste it into the signature box of Gmail or Outlook and the formatting survives.",
+    "Example: Ahmed Khan, Sales Manager at Ahmed Design Studio, phone 0300 1234567, ahmed@example.com, www.ahmedstudio.com, the preview shows his name in bold with the details underneath, and the copied HTML pastes straight into Gmail's signature box.",
     [("How do I add this signature to Gmail?", "Copy the signature HTML, open Gmail → Settings → See all settings → Signature → Create new, then paste into the signature box. Gmail renders the HTML formatting for you."),
-     ("Will the signature work in Outlook too?", "Yes. Outlook's signature editor accepts pasted HTML — paste into Settings → Mail → Compose and reply → Email signature."),
-     ("Why is my photo not showing in the preview?", "The photo field needs a direct, public image link (one that opens the image itself in a browser). A link to a web page, a Google Drive preview page or a private file will not load — leave it empty if you do not have a direct link."),
+     ("Will the signature work in Outlook too?", "Yes. Outlook's signature editor accepts pasted HTML, paste into Settings → Mail → Compose and reply → Email signature."),
+     ("Why is my photo not showing in the preview?", "The photo field needs a direct, public image link (one that opens the image itself in a browser). A link to a web page, a Google Drive preview page or a private file will not load, leave it empty if you do not have a direct link."),
      ("Is my information uploaded anywhere?", "No. The signature is built inside your browser from what you type; nothing is sent to a server.")],
     False)
 
 TOOLS["campaign-link-builder"] = _tool(
     "campaign-link-builder", "everyday-calculators", "Campaign Link Builder", "🔗",
-    "Add UTM tags to any link for your campaigns — copy the final tagged URL.",
+    "Add UTM tags to any link for your campaigns, copy the final tagged URL.",
     "This campaign link builder adds UTM tracking tags to any web address: paste your link, add the campaign source, medium and campaign name, and copy the final tagged link for your Facebook post, WhatsApp broadcast, email or ad. Analytics tools like Google Analytics read the tags and show exactly which post or campaign brought each visit.",
     """
 <label for="cb-base">Your link (base URL)</label>
 <input id="cb-base" type="url" placeholder="e.g. https://paktoolkit.top/wedding-invitation-maker/" value="https://paktoolkit.top/wedding-invitation-maker/">
-<label for="cb-source">utm_source — where the visit comes from (required)</label>
+<label for="cb-source">utm_source, where the visit comes from (required)</label>
 <input id="cb-source" type="text" placeholder="e.g. facebook" value="facebook">
-<label for="cb-medium">utm_medium — the channel (required)</label>
+<label for="cb-medium">utm_medium, the channel (required)</label>
 <input id="cb-medium" type="text" placeholder="e.g. social" value="social">
-<label for="cb-campaign">utm_campaign — the campaign name (required)</label>
+<label for="cb-campaign">utm_campaign, the campaign name (required)</label>
 <input id="cb-campaign" type="text" placeholder="e.g. eid-offer" value="eid-offer">
 <div class="row2">
-<div><label for="cb-term">utm_term (optional — ad keyword)</label><input id="cb-term" type="text" placeholder="e.g. wedding-cards"></div>
-<div><label for="cb-content">utm_content (optional — which post/ad)</label><input id="cb-content" type="text" placeholder="e.g. reel-version-2"></div>
+<div><label for="cb-term">utm_term (optional, ad keyword)</label><input id="cb-term" type="text" placeholder="e.g. wedding-cards"></div>
+<div><label for="cb-content">utm_content (optional, which post/ad)</label><input id="cb-content" type="text" placeholder="e.g. reel-version-2"></div>
 </div>
 <button class="btn" id="cb-go" type="button">Build my tagged link</button>
 <div class="result" id="cb-result" role="status" aria-live="polite"></div>
@@ -591,47 +591,47 @@ TOOLS["campaign-link-builder"] = _tool(
 <p class="small" id="cb-note" role="status" aria-live="polite"></p>
 """,
     ["Paste the page link you want people to land on.",
-     "Fill in utm_source (where it is shared), utm_medium (the channel) and utm_campaign (the campaign name) — the optional term and content fields are for keywords and telling two similar posts apart.",
+     "Fill in utm_source (where it is shared), utm_medium (the channel) and utm_campaign (the campaign name), the optional term and content fields are for keywords and telling two similar posts apart.",
      "Press Build my tagged link, check the result, then copy it and use it wherever you share the link."],
     "UTM tags are extra query parameters on a link: utm_source names the place (facebook, whatsapp, newsletter), utm_medium names the channel (social, email, cpc), utm_campaign names the campaign (eid-offer, ramadan-sale), and utm_term and utm_content are optional extras for a keyword or a specific post. The builder checks that your base link is a real http or https address, keeps any parameters the link already has, and adds the tags after them. Analytics tools then group your visits by these tags, so you can see which post actually brought people.",
     "Example: base https://paktoolkit.top/wedding-invitation-maker/ with source facebook, medium social and campaign eid-offer becomes https://paktoolkit.top/wedding-invitation-maker/?utm_source=facebook&utm_medium=social&utm_campaign=eid-offer.",
-    [("What are UTM tags?", "Small labels added to a link (utm_source, utm_medium, utm_campaign) that tell analytics tools where a visitor came from — which platform, which channel and which campaign."),
+    [("What are UTM tags?", "Small labels added to a link (utm_source, utm_medium, utm_campaign) that tell analytics tools where a visitor came from, which platform, which channel and which campaign."),
      ("What should I put in utm_source and utm_medium?", "Source is the place: facebook, instagram, whatsapp, newsletter. Medium is the channel type: social, email, cpc. Keep the same spellings across a campaign so the reports group together."),
-     ("Do I have to fill in utm_term and utm_content?", "No — both are optional. Use utm_term for a paid-search keyword and utm_content to tell two similar posts or ads apart, for example reel-version-2 vs story-version."),
-     ("What if my link already has a ? in it?", "The builder keeps the link's existing parameters and adds the UTM tags after them with an & — nothing already in the link is lost."),
+     ("Do I have to fill in utm_term and utm_content?", "No, both are optional. Use utm_term for a paid-search keyword and utm_content to tell two similar posts or ads apart, for example reel-version-2 vs story-version."),
+     ("What if my link already has a ? in it?", "The builder keeps the link's existing parameters and adds the UTM tags after them with an &, nothing already in the link is lost."),
      ("Is my link uploaded anywhere?", "No. The tagged link is built inside your browser; your links never leave your device.")],
     False)
 
 TOOLS["meeting-time-overlap"] = _tool(
     "meeting-time-overlap", "everyday-calculators", "Meeting Time Overlap", "🕐",
     "Find a meeting time that works across Karachi, London, Dubai and more.",
-    "This meeting time overlap finder is for anyone working with clients or a team abroad: pick a date, tick the cities involved, and see every zone's local time side by side for the whole day. The hours when everyone is inside normal work hours (9:00 AM – 6:00 PM) are highlighted, and the best meeting slots are named in plain words — in each city's own time.",
+    "This meeting time overlap finder is for anyone working with clients or a team abroad: pick a date, tick the cities involved, and see every zone's local time side by side for the whole day. The hours when everyone is inside normal work hours (9:00 AM – 6:00 PM) are highlighted, and the best meeting slots are named in plain words, in each city's own time.",
     """
 <label for="mt-date">Date</label>
 <input id="mt-date" type="date">
-<p class="small">Pick the date of the meeting — London's clock changes with daylight saving, so the overlap is worked out for this exact date.</p>
+<p class="small">Pick the date of the meeting, London's clock changes with daylight saving, so the overlap is worked out for this exact date.</p>
 <h3>Cities / zones</h3>
 <div id="mt-zones"></div>
-<p class="small">Karachi, London and Dubai are ticked by default. Add more as needed — the overlap is worked out across every city you tick.</p>
+<p class="small">Karachi, London and Dubai are ticked by default. Add more as needed, the overlap is worked out across every city you tick.</p>
 <button class="btn" id="mt-go" type="button">Find the overlap</button>
 <div class="result" id="mt-result" role="status" aria-live="polite"></div>
 """,
     ["Pick the date of the meeting.",
-     "Tick the cities involved — Karachi, London and Dubai are ticked by default.",
+     "Tick the cities involved, Karachi, London and Dubai are ticked by default.",
      "Press Find the overlap: the highlighted hours are inside everyone's 9:00 AM – 6:00 PM work day, and the best slots are named in plain words under the table."],
-    "Each city's work day is 9:00 AM to 6:00 PM in its own local time. The tool converts every city's work window into one common timeline for the date you picked — using each zone's real offset for that date, so London's daylight saving is handled — and keeps only the hours where all of them overlap. The 24-hour table is shown in Karachi time down the side, with each city's local time beside it, so you can read any hour in any city's clock at a glance. If no hour suits everyone, the tool says so plainly and shows each city's work window in Karachi time, so you can pick the least-bad hour yourself.",
-    "Example: on 1 December 2026, Karachi (UTC+5), London (UTC+0) and Dubai (UTC+4) share 9:00 AM – 1:00 PM in London's clock — which is 2:00 PM – 6:00 PM in Karachi and 1:00 PM – 5:00 PM in Dubai. The best slot is named exactly like that.",
-    [("Why does the date matter?", "Some zones move their clocks for daylight saving — London is one hour ahead in summer (BST) and on GMT in winter. The overlap is worked out for the exact date you pick, so a summer meeting and a winter meeting give different answers."),
+    "Each city's work day is 9:00 AM to 6:00 PM in its own local time. The tool converts every city's work window into one common timeline for the date you picked, using each zone's real offset for that date, so London's daylight saving is handled, and keeps only the hours where all of them overlap. The 24-hour table is shown in Karachi time down the side, with each city's local time beside it, so you can read any hour in any city's clock at a glance. If no hour suits everyone, the tool says so plainly and shows each city's work window in Karachi time, so you can pick the least-bad hour yourself.",
+    "Example: on 1 December 2026, Karachi (UTC+5), London (UTC+0) and Dubai (UTC+4) share 9:00 AM – 1:00 PM in London's clock, which is 2:00 PM – 6:00 PM in Karachi and 1:00 PM – 5:00 PM in Dubai. The best slot is named exactly like that.",
+    [("Why does the date matter?", "Some zones move their clocks for daylight saving, London is one hour ahead in summer (BST) and on GMT in winter. The overlap is worked out for the exact date you pick, so a summer meeting and a winter meeting give different answers."),
      ("What counts as the overlap?", "The hours when every ticked city is inside its normal work day, 9:00 AM to 6:00 PM local time. Those hours are highlighted in the table."),
      ("What if there is no overlap at all?", "With far-apart zones (Karachi and Sydney, for example) there may be no shared work hour. The tool says so plainly and shows each city's work window in Karachi time, so you can choose the hour that is least inconvenient."),
-     ("Can I compare more than three cities?", "Yes — tick as many as you like. The more cities you add, the smaller the shared window gets, which is exactly the point of the tool."),
+     ("Can I compare more than three cities?", "Yes, tick as many as you like. The more cities you add, the smaller the shared window gets, which is exactly the point of the tool."),
      ("Is anything I enter sent anywhere?", "No. The times are worked out inside your browser; nothing leaves your device.")],
     False)
 
 TOOLS["cv-maker"] = _tool(
     "cv-maker", "everyday-calculators", "CV Maker", "📄",
-    "Fill a simple form and download a clean, ready-to-send CV as a PDF — free, in about 3 minutes.",
-    "This free CV maker online turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF — the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers — medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs — who otherwise pay a shop or send an untidy Word file. Whether you call it a CV or a resume, the result is the same clean PDF employers expect.",
+    "Fill a simple form and download a clean, ready-to-send CV as a PDF, free, in about 3 minutes.",
+    "This free CV maker online turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF, the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers, medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs, who otherwise pay a shop or send an untidy Word file. Whether you call it a CV or a resume, the result is the same clean PDF employers expect.",
     """
 <h3>Your details</h3>
 <div class="row2">
@@ -648,9 +648,9 @@ TOOLS["cv-maker"] = _tool(
 </div>
 <label for="cv-photo">Photo (optional)</label>
 <input id="cv-photo" type="file" accept="image/*">
-<p class="small">A photo is optional — many companies in Pakistan expect one on the CV. It is placed on your CV only; it is never uploaded anywhere.</p>
+<p class="small">A photo is optional, many companies in Pakistan expect one on the CV. It is placed on your CV only; it is never uploaded anywhere.</p>
 <label for="cv-summary">Professional summary (optional)</label>
-<textarea id="cv-summary" rows="3" placeholder="2-3 lines about yourself — e.g. Medical Representative with 3 years of experience in the Faisalabad territory, consistently achieving monthly sales targets."></textarea>
+<textarea id="cv-summary" rows="3" placeholder="2-3 lines about yourself, e.g. Medical Representative with 3 years of experience in the Faisalabad territory, consistently achieving monthly sales targets."></textarea>
 <h3>Experience</h3>
 <div id="cv-exp-rows"></div>
 <button class="btn secondary" id="cv-exp-add" type="button">+ Add experience</button>
@@ -668,41 +668,41 @@ TOOLS["cv-maker"] = _tool(
 </div>
 <h3>Template</h3>
 <div class="cv-tpls" role="radiogroup" aria-label="CV template">
-<label class="cv-tpl"><input type="radio" name="cv-tpl" value="classic" checked> Classic — formal, black &amp; white</label>
-<label class="cv-tpl"><input type="radio" name="cv-tpl" value="modern"> Modern — blue sidebar</label>
+<label class="cv-tpl"><input type="radio" name="cv-tpl" value="classic" checked> Classic, formal, black &amp; white</label>
+<label class="cv-tpl"><input type="radio" name="cv-tpl" value="modern"> Modern, blue sidebar</label>
 </div>
-<h3>Your CV — live preview</h3>
+<h3>Your CV, live preview</h3>
 <div class="cv-sheet" id="cv-sheet"></div>
-<label class="cv-nl"><input type="checkbox" id="cv-newsletter"> Har haftay ki nayi jobs email par bhejein — subscribe me to MrJobs Weekly (free, optional)</label>
+<label class="cv-nl"><input type="checkbox" id="cv-newsletter"> Har haftay ki nayi jobs email par bhejein, subscribe me to MrJobs Weekly (free, optional)</label>
 <button class="btn" id="cv-download" type="button">Download CV as PDF</button>
-<p class="small" id="cv-note" role="status" aria-live="polite">Fill the form — your CV builds itself in the preview as you type. When it looks right, download the PDF and send it with your application.</p>
-<button class="btn secondary" id="cv-sample" type="button">Fill a sample first — see how it looks</button>
+<p class="small" id="cv-note" role="status" aria-live="polite">Fill the form, your CV builds itself in the preview as you type. When it looks right, download the PDF and send it with your application.</p>
+<button class="btn secondary" id="cv-sample" type="button">Fill a sample first, see how it looks</button>
 <p class="small">Looking for a job to send this CV to? See today's vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>.</p>
 """,
-    ["Type your name, phone number and the post you are applying for — the CV preview builds itself as you type.",
+    ["Type your name, phone number and the post you are applying for, the CV preview builds itself as you type.",
      "Add your experience and education, plus pharma details like territories covered and brands handled if they apply. Pick the Classic or Modern template.",
      "Press Download CV as PDF and send the file with your job application on WhatsApp or email."],
-    "Everything happens inside your browser. As you type, the tool rebuilds the CV preview from your details; when you press download, it draws the same CV into a real PDF file on your own device using an open-source PDF library loaded on demand. No account, no server and no storage are involved — the details you type never leave your phone or computer, and closing this page wipes them. The one exception is the optional MrJobs Weekly tick-box: only if you tick it are your name, email and city sent to MrJobs so the weekly jobs email can reach you.",
-    "Example: Ahmed Khan, applying for Medical Representative, adds 3 years at a pharma company in Faisalabad, a BSc, his territories (Faisalabad and Jhang) and brands handled — and downloads a one-page Classic CV as a clean PDF, ready to attach to a WhatsApp application the same minute.",
-    [("Is the CV maker really free?", "Yes — completely free, no sign-up, no watermark and no limit on downloads. Make as many versions as you like, for example one per post you apply to."),
-     ("Is my personal data saved anywhere?", "No. Your details and photo are processed inside your browser only and are never uploaded or stored. When you close the page, they are gone. Only the optional MrJobs Weekly subscription sends your name, email and city — and only if you tick that box yourself."),
-     ("Should I add a photo to my CV?", "It is optional. Many Pakistani companies, including pharma companies hiring medical representatives, are used to a photo on the CV. If you add one, use a clear, plain-background photo — our Passport Size Photo Maker can prepare one."),
+    "Everything happens inside your browser. As you type, the tool rebuilds the CV preview from your details; when you press download, it draws the same CV into a real PDF file on your own device using an open-source PDF library loaded on demand. No account, no server and no storage are involved, the details you type never leave your phone or computer, and closing this page wipes them. The one exception is the optional MrJobs Weekly tick-box: only if you tick it are your name, email and city sent to MrJobs so the weekly jobs email can reach you.",
+    "Example: Ahmed Khan, applying for Medical Representative, adds 3 years at a pharma company in Faisalabad, a BSc, his territories (Faisalabad and Jhang) and brands handled, and downloads a one-page Classic CV as a clean PDF, ready to attach to a WhatsApp application the same minute.",
+    [("Is the CV maker really free?", "Yes, completely free, no sign-up, no watermark and no limit on downloads. Make as many versions as you like, for example one per post you apply to."),
+     ("Is my personal data saved anywhere?", "No. Your details and photo are processed inside your browser only and are never uploaded or stored. When you close the page, they are gone. Only the optional MrJobs Weekly subscription sends your name, email and city, and only if you tick that box yourself."),
+     ("Should I add a photo to my CV?", "It is optional. Many Pakistani companies, including pharma companies hiring medical representatives, are used to a photo on the CV. If you add one, use a clear, plain-background photo, our Passport Size Photo Maker can prepare one."),
      ("Why is there no Current Salary field?", "Deliberately. Your current salary is your private information and sharing it weakens your position in an interview. This CV carries only your expected salary, and that too only if you choose to write it."),
      ("Which template should I pick?", "Classic is the safe, formal choice for pharma companies and government-style applications. Modern, with its blue sidebar, stands out a little more and suits private-sector and sales roles. Both carry exactly the same details."),
-     ("Can I make a CV on my phone?", "Yes — the form, the live preview and the PDF download all work on a phone. Most people finish in about three minutes.")],
+     ("Can I make a CV on my phone?", "Yes, the form, the live preview and the PDF download all work on a phone. Most people finish in about three minutes.")],
     False,
-    '<p class="note"><strong>Your privacy:</strong> this CV maker runs entirely in your browser — your name, number, photo and work history are never uploaded or saved anywhere. The only exception is the optional MrJobs Weekly tick-box above, which sends your name, email and city to <a href="https://mrjobs.top/">MrJobs</a> only if you tick it.</p>')
+    '<p class="note"><strong>Your privacy:</strong> this CV maker runs entirely in your browser, your name, number, photo and work history are never uploaded or saved anywhere. The only exception is the optional MrJobs Weekly tick-box above, which sends your name, email and city to <a href="https://mrjobs.top/">MrJobs</a> only if you tick it.</p>')
 
 TOOLS["wedding-invitation-maker"] = _tool(
     "wedding-invitation-maker", "cards-invitations", "Wedding Invitation Maker", "💌",
     "Make a digital wedding invitation with opening curtains, music, countdown and WhatsApp RSVP.",
-    "Create a beautiful digital wedding invitation — dawwat-nama — right on your phone. Fill in the names, dates and venue, choose a curtain, door or floral-arch opening, and share a link on WhatsApp: when your guest taps it, the doors open with music, a scratch card reveals the date, a live countdown runs, and they can RSVP back on WhatsApp. The cover carries one couple photo — your own (its background is removed by the same AI as our passport photo tool, then a small copy travels inside the link itself) or a built-in illustrated couple shot that matches your colour theme.",
+    "Create a beautiful digital wedding invitation, dawwat-nama, right on your phone. Fill in the names, dates and venue, choose a curtain, door or floral-arch opening, and share a link on WhatsApp: when your guest taps it, the doors open with music, a scratch card reveals the date, a live countdown runs, and they can RSVP back on WhatsApp. The cover carries one couple photo, your own (its background is removed by the same AI as our passport photo tool, then a small copy travels inside the link itself) or a built-in illustrated couple shot that matches your colour theme.",
     """
 <details class="wstep" open>
-<summary>Qadam 1 — Naam aur khandan</summary>
-<label for="w-groom">Dulha (groom) — name in English</label>
+<summary>Qadam 1, Naam aur khandan</summary>
+<label for="w-groom">Dulha (groom), name in English</label>
 <input id="w-groom" type="text" value="Muhammad Ahmed">
-<label for="w-bride">Dulhan (bride) — name in English</label>
+<label for="w-bride">Dulhan (bride), name in English</label>
 <input id="w-bride" type="text" value="Fatima Noor">
 <label for="w-host">Dawwat kis ki taraf se hai (hosts)</label>
 <input id="w-host" type="text" value="Mr. &amp; Mrs. Muhammad Siddique">
@@ -722,13 +722,13 @@ TOOLS["wedding-invitation-maker"] = _tool(
 </div>
 <label class="wtoggle"><input type="checkbox" id="w-t-story"> 📖 Hamari kahani bhi jorein (optional)</label>
 <div id="w-sec-story" hidden>
-<label for="w-story">Hamari kahani — chand lines mein likhein</label>
+<label for="w-story">Hamari kahani, chand lines mein likhein</label>
 <textarea id="w-story" rows="3" placeholder="masalan: Hum pehli dafa aik dost ki shaadi mein mile thay…"></textarea>
 <p class="small">Ye kahani invitation mein "Our Story" ke naam se aayegi. Khali chhorein to ye hissa nahi aayega.</p>
 </div>
 </details>
 <details class="wstep">
-<summary>Qadam 2 — Program aur jagah</summary>
+<summary>Qadam 2, Program aur jagah</summary>
 <div class="row2">
 <div><label for="w-ev1-n">Event 1</label><input id="w-ev1-n" type="text" value="Mehndi"></div>
 <div><label for="w-ev1-d">Date</label><input id="w-ev1-d" type="date" value="2026-12-18"></div>
@@ -738,7 +738,7 @@ TOOLS["wedding-invitation-maker"] = _tool(
 <div><label for="w-ev1-v">Jagah (khali ho to main venue)</label><input id="w-ev1-v" type="text" value="Royal Palm Marquee, Faisalabad"></div>
 </div>
 <div class="row2">
-<div><label for="w-ev2-n">Event 2 (Barat — main event)</label><input id="w-ev2-n" type="text" value="Barat"></div>
+<div><label for="w-ev2-n">Event 2 (Barat, main event)</label><input id="w-ev2-n" type="text" value="Barat"></div>
 <div><label for="w-ev2-d">Date</label><input id="w-ev2-d" type="date" value="2026-12-19"></div>
 </div>
 <div class="row2">
@@ -776,12 +776,12 @@ TOOLS["wedding-invitation-maker"] = _tool(
 </div>
 </div>
 <button class="btn secondary" id="w-addev" type="button">➕ Aur event jorein</button>
-<p class="small">Barat (event 2) main event hai — scratch card, countdown aur calendar file usi ki date istemal karte hain. Events 3, 4 aur 5 ikhtiyari hain — naam khali chhorein to woh event nahi aayega. Events usi tartib mein aate hain jis mein bhare jayein, to tareekh ke hisaab se bharein.</p>
+<p class="small">Barat (event 2) main event hai, scratch card, countdown aur calendar file usi ki date istemal karte hain. Events 3, 4 aur 5 ikhtiyari hain, naam khali chhorein to woh event nahi aayega. Events usi tartib mein aate hain jis mein bhare jayein, to tareekh ke hisaab se bharein.</p>
 <label for="w-datemode">Tareekh kaise dikhayein (main event)</label>
 <select id="w-datemode">
-<option value="scratch" selected>✨ Scratch card — mehman khud raghar kar tareekh dekhe</option>
-<option value="tiles">🔢 Tiles — din · mahina · saal, teen khano mein</option>
-<option value="both">✨🔢 Dono — tiles bhi, scratch card bhi</option>
+<option value="scratch" selected>✨ Scratch card, mehman khud raghar kar tareekh dekhe</option>
+<option value="tiles">🔢 Tiles, din · mahina · saal, teen khano mein</option>
+<option value="both">✨🔢 Dono, tiles bhi, scratch card bhi</option>
 </select>
 <label for="w-venue">Venue (main jagah)</label>
 <input id="w-venue" type="text" value="The Royal Palm Marquee">
@@ -793,15 +793,15 @@ TOOLS["wedding-invitation-maker"] = _tool(
 </div>
 </details>
 <details class="wstep">
-<summary>Qadam 3 — Andaaz</summary>
-<label>Design chunein — card par tap karein</label>
+<summary>Qadam 3, Andaaz</summary>
+<label>Design chunein, card par tap karein</label>
 <div id="w-stylecards" class="wcards"></div>
 <select id="w-style" hidden>
-<option value="ref" selected>⭐ Sabz Darwaza — PakToolkit Special</option>
-<option value="ref2">⭐ Mehroon Darwaza — PakToolkit Special</option>
-<option value="ref3">⭐ Neela Darwaza — PakToolkit Special</option>
-<option value="lifafa">⭐ Mehroon Lifafa — PakToolkit Special</option>
-<option value="premium">⭐ Premium — Ivory &amp; Gold (viral style)</option>
+<option value="ref" selected>⭐ Sabz Darwaza, PakToolkit Special</option>
+<option value="ref2">⭐ Mehroon Darwaza, PakToolkit Special</option>
+<option value="ref3">⭐ Neela Darwaza, PakToolkit Special</option>
+<option value="lifafa">⭐ Mehroon Lifafa, PakToolkit Special</option>
+<option value="premium">⭐ Premium, Ivory &amp; Gold (viral style)</option>
 <option value="tieback">Bandha Parda</option>
 <option value="curtain">Surkh Parda</option>
 <option value="doors">Sunahre Darwaze</option>
@@ -819,25 +819,25 @@ TOOLS["wedding-invitation-maker"] = _tool(
 <option value="strings" selected>🎻 Taar wali dhun (plucked strings)</option>
 <option value="bells">🔔 Ghanti wali dhun (soft bells)</option>
 <option value="drone">🎶 Tanpura dhun (drone)</option>
-<option value="celebration">🎉 Indian Wedding Celebration — OpenMindAudio (asli geet)</option>
-<option value="mumbai">💃 Mumbai Lights, Bollywood — Djovan (asli geet)</option>
-<option value="mehndi">🌿 Mehndi Whisper, Soft Bollywood — Djovan (asli geet)</option>
-<option value="bhangra">🥁 Bhangra Beat — AAR Music (asli geet)</option>
-<option value="punjabi">⚡ Punjabi Bhangra Energy — Echoes of Lumen (asli geet)</option>
+<option value="celebration">🎉 Indian Wedding Celebration, OpenMindAudio (asli geet)</option>
+<option value="mumbai">💃 Mumbai Lights, Bollywood, Djovan (asli geet)</option>
+<option value="mehndi">🌿 Mehndi Whisper, Soft Bollywood, Djovan (asli geet)</option>
+<option value="bhangra">🥁 Bhangra Beat, AAR Music (asli geet)</option>
+<option value="punjabi">⚡ Punjabi Bhangra Energy, Echoes of Lumen (asli geet)</option>
 <option value="none">Koi dhun nahi (no music)</option>
 </select>
 <p style="font-size:.85em;opacity:.75;margin:.25em 0 0">Asli geet wali dhunein Pixabay Music ke artists ki hain (free license) aur PakToolkit par rakhi hui hain, taake mehman ka link khulte hi geet chal sake.</p>
 <details class="wsub">
-<summary>🎵 Apni MP3 — sirf aap ke preview mein bajegi</summary>
-<p class="small">Mehman ke link mein built-in dhun chalegi — apni MP3 mehman ke link mein nahi ja sakti. Lekin jab aap "Preview — mehman ki nazar se" kholte hain to wahan apni MP3 sun sakte hain.</p>
+<summary>🎵 Apni MP3, sirf aap ke preview mein bajegi</summary>
+<p class="small">Mehman ke link mein built-in dhun chalegi, apni MP3 mehman ke link mein nahi ja sakti. Lekin jab aap "Preview, mehman ki nazar se" kholte hain to wahan apni MP3 sun sakte hain.</p>
 <button class="btn" id="w-mp3btn" type="button">🎵 Apni MP3 chunein</button>
 <input id="w-mp3file" type="file" accept="audio/*" style="display:none">
 <div id="w-mp3name" class="small"></div>
 </details>
 </details>
 <details class="wstep">
-<summary>Qadam 4 — Cover photo</summary>
-<p class="small">Har card mein couple ki Aik hi photo lagti hai — main cover par, jahan se invitation khulta hai. Apni photo ka background AI se remove hoga (wahi engine jo hamare Passport Photo tool mein hai — ~190 MB model pehli dafa download hota hai), phir photo ki chhoti compressed copy link ke andar mehman tak jati hai. Photo kisi server par upload nahi hoti.</p>
+<summary>Qadam 4, Cover photo</summary>
+<p class="small">Har card mein couple ki Aik hi photo lagti hai, main cover par, jahan se invitation khulta hai. Apni photo ka background AI se remove hoga (wahi engine jo hamare Passport Photo tool mein hai, ~190 MB model pehli dafa download hota hai), phir photo ki chhoti compressed copy link ke andar mehman tak jati hai. Photo kisi server par upload nahi hoti.</p>
 <label for="w-photo">Couple ki photo chunein</label>
 <input id="w-photo" type="file" accept="image/*">
 <div id="w-sec-photobg" hidden>
@@ -853,63 +853,63 @@ TOOLS["wedding-invitation-maker"] = _tool(
 <div class="result" id="w-photoresult" role="status" aria-live="polite"></div>
 </div>
 <h3>Ya tayyar couple shot chunein</h3>
-<p class="small">Apni photo istemal nahi karna chahte to template se milta hua aik tayyar couple shot cover par laga dein — jo rang (palette) upar chuna hai, usi ka shot aam taur par sab se acha lagta hai. Agar apni photo tayyar ki hui hai aur yahan koi shot nahi chuna to cover par apni photo lagegi.</p>
+<p class="small">Apni photo istemal nahi karna chahte to template se milta hua aik tayyar couple shot cover par laga dein, jo rang (palette) upar chuna hai, usi ka shot aam taur par sab se acha lagta hai. Agar apni photo tayyar ki hui hai aur yahan koi shot nahi chuna to cover par apni photo lagegi.</p>
 <div id="w-shots"></div>
 </details>
 <details class="wstep" id="w-step-lifafa" hidden>
-<summary>Qadam 5 — Lifafa khaas hisse</summary>
-<p class="small">Ye hisse sirf <b>Mehroon Lifafa</b> style mein nazar aate hain — families wala hissa aur mehmanon ke aam sawalat. Baqi styles mein ye istemal nahi hote.</p>
+<summary>Qadam 5, Lifafa khaas hisse</summary>
+<p class="small">Ye hisse sirf <b>Mehroon Lifafa</b> style mein nazar aate hain, families wala hissa aur mehmanon ke aam sawalat. Baqi styles mein ye istemal nahi hote.</p>
 <div class="row2">
 <div><label for="w-fam-gp">Dulha ke walidain (groom's parents)</label><input id="w-fam-gp" type="text" value="Mr. &amp; Mrs. Muhammad Siddique"></div>
 <div><label for="w-fam-bp">Dulhan ke walidain (bride's parents)</label><input id="w-fam-bp" type="text" value="Mr. &amp; Mrs. Tariq Mehmood"></div>
 </div>
 <div class="row2">
-<div><label for="w-fam-c1n">Rabta 1 — naam / rishta</label><input id="w-fam-c1n" type="text" value="Bilal — dulha ke bhai"></div>
-<div><label for="w-fam-c1p">Rabta 1 — mobile number</label><input id="w-fam-c1p" type="text" value="0300 1234567"></div>
+<div><label for="w-fam-c1n">Rabta 1, naam / rishta</label><input id="w-fam-c1n" type="text" value="Bilal, dulha ke bhai"></div>
+<div><label for="w-fam-c1p">Rabta 1, mobile number</label><input id="w-fam-c1p" type="text" value="0300 1234567"></div>
 </div>
 <div class="row2">
-<div><label for="w-fam-c2n">Rabta 2 — naam / rishta</label><input id="w-fam-c2n" type="text" value="Hassan — dulhan ke bhai"></div>
-<div><label for="w-fam-c2p">Rabta 2 — mobile number</label><input id="w-fam-c2p" type="text" value="0321 7654321"></div>
+<div><label for="w-fam-c2n">Rabta 2, naam / rishta</label><input id="w-fam-c2n" type="text" value="Hassan, dulhan ke bhai"></div>
+<div><label for="w-fam-c2p">Rabta 2, mobile number</label><input id="w-fam-c2p" type="text" value="0321 7654321"></div>
 </div>
-<label for="w-faq-1a">Sawal 1: What should I wear? — jawab</label>
-<input id="w-faq-1a" type="text" value="Whatever makes you feel festive. Mehndi is colourful, the Baraat is formal — shalwar kameez, sherwani, lehenga or a suit are all perfect.">
-<label for="w-faq-2a">Sawal 2: Can I bring my family? — jawab</label>
-<input id="w-faq-2a" type="text" value="Of course — your family is our family. Children are warmly welcome at every gathering.">
-<label for="w-faq-3a">Sawal 3: Where do I park? — jawab</label>
+<label for="w-faq-1a">Sawal 1: What should I wear?, jawab</label>
+<input id="w-faq-1a" type="text" value="Whatever makes you feel festive. Mehndi is colourful, the Baraat is formal, shalwar kameez, sherwani, lehenga or a suit are all perfect.">
+<label for="w-faq-2a">Sawal 2: Can I bring my family?, jawab</label>
+<input id="w-faq-2a" type="text" value="Of course, your family is our family. Children are warmly welcome at every gathering.">
+<label for="w-faq-3a">Sawal 3: Where do I park?, jawab</label>
 <input id="w-faq-3a" type="text" value="Free parking is available at the venue. Just mention the wedding at the gate.">
 </details>
 <button class="btn" id="w-makelink" type="button">💌 Invitation ka link banayein</button>
 <div class="result" id="w-linkresult" role="status" aria-live="polite"></div>""",
-    ["Fill in the couple's names, the hosts, the event dates and the venue — the sample names show you exactly what to type.",
+    ["Fill in the couple's names, the hosts, the event dates and the venue, the sample names show you exactly what to type.",
      "Choose an opening style (curtains, golden doors or a floral arch), a colour theme and a built-in tune, then press the link button.",
-     "Share the link on WhatsApp. Guests tap to open: the doors open with music, they scratch to reveal the date — or tap the date tiles, if you chose that style — watch the live countdown and RSVP back to your WhatsApp number.",
-     "Optionally add the couple's photo as the cover — the AI removes its background — or pick a built-in couple shot that matches your colour theme."],
-    "Everything happens on your device. Your details travel inside the invitation link itself (compressed into the web address), not to any server — PakToolkit never sees your names, dates or photos. The guest's phone rebuilds the invitation from the link. One cover photo can travel inside the link: it is shrunk to a small cover-sized copy and encoded into the link itself, so guests see it on the cover the moment the invitation opens — it is never uploaded anywhere. The music in a guest's link is either one of the soft built-in tunes, generated by the phone itself, or one of the real songs hosted on PakToolkit, which streams when the guest opens the invitation; your own MP3 can be used in your own preview.",
-    "Example: Ahmed and Fatima's invitation opens with red curtains, their names in Nastaleeq, a scratch card revealing 'Saturday, 19 December 2026 — Barat, 7:00 PM', a live countdown, and an RSVP button that messages the host's WhatsApp.",
-    [("Is the wedding invitation maker free?", "Yes — completely free, no sign-up and no watermark. Make as many invitations as you like."),
-     ("How do guests open the invitation?", "You send them a link on WhatsApp. Tapping it opens the invitation in their browser — curtains or doors open with music, and they can scratch to reveal the date, save it to their calendar and RSVP on WhatsApp."),
-     ("Can I use my own song in the invitation?", "In your own preview, yes — pick any MP3 from your phone and it plays when you preview the invitation. In the link you send guests, one of the built-in tunes or the real songs hosted on PakToolkit plays instead, because a song file is far too large to travel inside a link."),
-     ("How does the couple's photo reach my guests?", "Your photo sits on the invitation's cover. A small, cover-sized copy of it is encoded into the invitation link itself, so guests see it as soon as the invitation opens — nothing is uploaded to any server. If you prefer not to use a personal photo, pick one of the built-in illustrated couple shots instead."),
+     "Share the link on WhatsApp. Guests tap to open: the doors open with music, they scratch to reveal the date, or tap the date tiles, if you chose that style, watch the live countdown and RSVP back to your WhatsApp number.",
+     "Optionally add the couple's photo as the cover, the AI removes its background, or pick a built-in couple shot that matches your colour theme."],
+    "Everything happens on your device. Your details travel inside the invitation link itself (compressed into the web address), not to any server, PakToolkit never sees your names, dates or photos. The guest's phone rebuilds the invitation from the link. One cover photo can travel inside the link: it is shrunk to a small cover-sized copy and encoded into the link itself, so guests see it on the cover the moment the invitation opens, it is never uploaded anywhere. The music in a guest's link is either one of the soft built-in tunes, generated by the phone itself, or one of the real songs hosted on PakToolkit, which streams when the guest opens the invitation; your own MP3 can be used in your own preview.",
+    "Example: Ahmed and Fatima's invitation opens with red curtains, their names in Nastaleeq, a scratch card revealing 'Saturday, 19 December 2026, Barat, 7:00 PM', a live countdown, and an RSVP button that messages the host's WhatsApp.",
+    [("Is the wedding invitation maker free?", "Yes, completely free, no sign-up and no watermark. Make as many invitations as you like."),
+     ("How do guests open the invitation?", "You send them a link on WhatsApp. Tapping it opens the invitation in their browser, curtains or doors open with music, and they can scratch to reveal the date, save it to their calendar and RSVP on WhatsApp."),
+     ("Can I use my own song in the invitation?", "In your own preview, yes, pick any MP3 from your phone and it plays when you preview the invitation. In the link you send guests, one of the built-in tunes or the real songs hosted on PakToolkit plays instead, because a song file is far too large to travel inside a link."),
+     ("How does the couple's photo reach my guests?", "Your photo sits on the invitation's cover. A small, cover-sized copy of it is encoded into the invitation link itself, so guests see it as soon as the invitation opens, nothing is uploaded to any server. If you prefer not to use a personal photo, pick one of the built-in illustrated couple shots instead."),
      ("Is my data uploaded anywhere?", "No. The maker runs entirely in your browser. Your details are compressed into the link itself, and your photo is processed on your device by the same on-device AI as our passport photo tool."),
-     ("Can I change the dates or names later?", "Yes — just edit the form and make a new link. Old links keep showing the old details, so send the new link to your guests.")],
+     ("Can I change the dates or names later?", "Yes, just edit the form and make a new link. Old links keep showing the old details, so send the new link to your guests.")],
     False,
-    steps_ur=["دُلہا اور دُلہن کے نام، دعوت دینے والوں (میزبان) کے نام، تقریبات کی تاریخیں اور جگہ لکھیں — نمونے کے طور پر دیے گئے نام آپ کو بالکل بتا دیتے ہیں کہ کیا لکھنا ہے۔",
+    steps_ur=["دُلہا اور دُلہن کے نام، دعوت دینے والوں (میزبان) کے نام، تقریبات کی تاریخیں اور جگہ لکھیں، نمونے کے طور پر دیے گئے نام آپ کو بالکل بتا دیتے ہیں کہ کیا لکھنا ہے۔",
      "کھلنے کا انداز چُنیں (پردے، سنہرے دروازے یا پھولوں کی محراب)، رنگوں کا تھیم اور کوئی سی بِلٹ اِن دھن منتخب کریں، پھر لنک والا بٹن دبائیں۔",
-     "لنک واٹس ایپ پر بھیجیں۔ مہمان ٹیپ کر کے کھولتے ہیں: موسیقی کے ساتھ دروازے کھلتے ہیں، وہ تاریخ ظاہر کرنے کے لیے اسکریچ کرتے ہیں — یا اگر آپ نے وہ انداز چُنا ہو تو تاریخ والی ٹائلوں پر ٹیپ کرتے ہیں — لائیو الٹی گنتی دیکھتے ہیں اور آپ کے واٹس ایپ نمبر پر RSVP بھیج دیتے ہیں۔",
-     "اگر چاہیں تو سرورق (کور) کے طور پر جوڑے کی تصویر لگائیں — AI اس کا پس منظر خود ہٹا دیتا ہے — یا اپنے رنگ تھیم سے ملتی ہوئی کوئی بِلٹ اِن جوڑے والی تصویر چُن لیں۔"])
+     "لنک واٹس ایپ پر بھیجیں۔ مہمان ٹیپ کر کے کھولتے ہیں: موسیقی کے ساتھ دروازے کھلتے ہیں، وہ تاریخ ظاہر کرنے کے لیے اسکریچ کرتے ہیں، یا اگر آپ نے وہ انداز چُنا ہو تو تاریخ والی ٹائلوں پر ٹیپ کرتے ہیں، لائیو الٹی گنتی دیکھتے ہیں اور آپ کے واٹس ایپ نمبر پر RSVP بھیج دیتے ہیں۔",
+     "اگر چاہیں تو سرورق (کور) کے طور پر جوڑے کی تصویر لگائیں، AI اس کا پس منظر خود ہٹا دیتا ہے، یا اپنے رنگ تھیم سے ملتی ہوئی کوئی بِلٹ اِن جوڑے والی تصویر چُن لیں۔"])
 
 TOOLS["ramadan-calendar-maker"] = _tool(
     "ramadan-calendar-maker", "cards-invitations", "Ramadan Calendar Maker", "🌙",
-    "Make a printable Ramadan calendar with your city Sehri & Iftar times and your own shop or name band — free design included.",
-    "Use this Ramadan calendar maker to create a beautiful Ramadan calendar for your city in the style of the printed calendars every Pakistani home and shop knows: a ready design with a band — a patti — in the middle for your own shop, business or family name, phone numbers and address. Pick your city, set the first day of Ramadan, fill your band, and the maker computes all 30 days of Sehri and Iftar times on your device using the University of Islamic Sciences, Karachi method, arranged in the three ashras (Rahmat, Maghfirat, Najaat) with each ashra's dua. Download it as a picture for WhatsApp or print it on A4. All three designs are completely free.",
+    "Make a printable Ramadan calendar with your city Sehri & Iftar times and your own shop or name band, free design included.",
+    "Use this Ramadan calendar maker to create a beautiful Ramadan calendar for your city in the style of the printed calendars every Pakistani home and shop knows: a ready design with a band, a patti, in the middle for your own shop, business or family name, phone numbers and address. Pick your city, set the first day of Ramadan, fill your band, and the maker computes all 30 days of Sehri and Iftar times on your device using the University of Islamic Sciences, Karachi method, arranged in the three ashras (Rahmat, Maghfirat, Najaat) with each ashra's dua. Download it as a picture for WhatsApp or print it on A4. All three designs are completely free.",
     """
-<label for="r-city">Sheher (city) — auqaat is sheher ke honge</label>
+<label for="r-city">Sheher (city), auqaat is sheher ke honge</label>
 <select id="r-city"></select>
 <label for="r-start">Pehla Roza (first day of Ramadan)</label>
 <input id="r-start" type="date" value="2027-02-08">
-<p class="small">Ramadan 1448 ka pehla roza mutawaqqa tor par 8 February 2027 hai. Chaand ke elan ke baad tareekh aik din badalna ho to yahan badal dein — puri table khud dobara ban jayegi.</p>
+<p class="small">Ramadan 1448 ka pehla roza mutawaqqa tor par 8 February 2027 hai. Chaand ke elan ke baad tareekh aik din badalna ho to yahan badal dein, puri table khud dobara ban jayegi.</p>
 <h3>Aap ki patti (your name band)</h3>
-<label for="r-name">Naam — dukaan / business / shakhs</label>
+<label for="r-name">Naam, dukaan / business / shakhs</label>
 <input id="r-name" type="text" value="صدیق برادرز جنرل سٹور">
 <label for="r-svc">Kaam / services ki line (optional)</label>
 <input id="r-svc" type="text" value="کریانہ، روزمرہ اشیاء اور رمضان پیکج کی خصوصی سہولت">
@@ -921,7 +921,7 @@ TOOLS["ramadan-calendar-maker"] = _tool(
 <input id="r-addr" type="text" value="مین بازار، فیصل آباد">
 <h3>Header ki tasveer chunein</h3>
 <div id="r-photos" class="rphotos"></div>
-<p class="small">Tasaveer Wikimedia Commons se, muft license ke saath: Roza-e-Rasool ﷺ — TheHadiRahim (CC0) · Khana Kaaba — Adli Wahid (CC BY-SA 4.0) · Badshahi Masjid — Zapata1000 (CC BY-SA 4.0) · Data Darbar — Guilhem Vellut (CC BY 2.0).</p>
+<p class="small">Tasaveer Wikimedia Commons se, muft license ke saath: Roza-e-Rasool ﷺ, TheHadiRahim (CC0) · Khana Kaaba, Adli Wahid (CC BY-SA 4.0) · Badshahi Masjid, Zapata1000 (CC BY-SA 4.0) · Data Darbar, Guilhem Vellut (CC BY 2.0).</p>
 <h3>Design chunein</h3>
 <div id="r-designs" class="rdesigns"></div>
 <div class="row2">
@@ -929,27 +929,27 @@ TOOLS["ramadan-calendar-maker"] = _tool(
 <button id="r-print" class="btn" type="button">🖨️ Print / PDF</button>
 </div>
 <div id="r-status" class="result" role="status" aria-live="polite"></div>
-<h3>Calendar — live preview</h3>
+<h3>Calendar, live preview</h3>
 <div id="r-sheet"></div>
 """,
-    ["Pick your city and check the first day of Ramadan — 8 February 2027 is the expected date for 1448, and you can shift it by a day after the moon announcement.",
+    ["Pick your city and check the first day of Ramadan, 8 February 2027 is the expected date for 1448, and you can shift it by a day after the moon announcement.",
      "Fill your patti: your shop, business or family name in big letters, an optional line about your work, up to two phone numbers and your area.",
-     "Choose any of the three free designs — green, royal blue or maroon — whichever suits your shop or family.",
-     "Download the calendar as a picture and share it on WhatsApp, or print it on A4 and put it on the wall — just like the press-printed calendars, without the press."],
-    "Everything is computed inside your browser. The maker uses the standard solar calculation behind the University of Islamic Sciences, Karachi method (Fajr at 18 degrees, Iftar at sunset) for the latitude and longitude of your chosen city, so all 30 days update instantly when you change the city or the start date. Your name, numbers and address are typed straight into the design on your own device — nothing is uploaded or stored anywhere.",
+     "Choose any of the three free designs, green, royal blue or maroon, whichever suits your shop or family.",
+     "Download the calendar as a picture and share it on WhatsApp, or print it on A4 and put it on the wall, just like the press-printed calendars, without the press."],
+    "Everything is computed inside your browser. The maker uses the standard solar calculation behind the University of Islamic Sciences, Karachi method (Fajr at 18 degrees, Iftar at sunset) for the latitude and longitude of your chosen city, so all 30 days update instantly when you change the city or the start date. Your name, numbers and address are typed straight into the design on your own device, nothing is uploaded or stored anywhere.",
     "Example: a Faisalabad general store makes a calendar headed 'Siddique Brothers General Store' with its two mobile numbers and 'Main Bazaar, Faisalabad' on the band; the table shows 1 Ramadan on Monday 8 February 2027 with Sehri 5:33 AM and Iftar 5:48 PM, and the shop sends the picture to all its customers on WhatsApp before Ramadan begins.",
-    [("Is the Ramadan calendar maker free?", "Yes — completely free, with no sign-up and no watermark. All three designs (green, royal blue and maroon) and all four header photos are free for everyone."),
-     ("How accurate are the Sehri and Iftar times?", "They are computed with the University of Islamic Sciences, Karachi method — the same basis as most printed Pakistani calendars — for your city's exact location. They match published Faisalabad timetables to the minute. Still, treat your local mosque's announcement as final, especially for the first and last fasts."),
-     ("What if Ramadan starts a day earlier or later?", "Just change the 'Pehla Roza' date — the whole 30-day table, the weekdays and the ashra blocks rebuild instantly around the new start date."),
-     ("I follow Fiqh Jafria. Are these times for me?", "The printed times follow the Hanafi (Karachi) method. For Fiqh Jafria, Sehri ends about 10 minutes earlier and Iftar is about 10 minutes after the shown Maghrib time — the calendar's footer notes this too."),
-     ("Can I put my shop's name and phone number on the calendar?", "That is exactly what the patti (band) is for — your name in big Nastaleeq letters, your work line, two phone numbers and your area, just like the calendars printing presses make. Type them in and the preview updates as you type."),
+    [("Is the Ramadan calendar maker free?", "Yes, completely free, with no sign-up and no watermark. All three designs (green, royal blue and maroon) and all four header photos are free for everyone."),
+     ("How accurate are the Sehri and Iftar times?", "They are computed with the University of Islamic Sciences, Karachi method, the same basis as most printed Pakistani calendars, for your city's exact location. They match published Faisalabad timetables to the minute. Still, treat your local mosque's announcement as final, especially for the first and last fasts."),
+     ("What if Ramadan starts a day earlier or later?", "Just change the 'Pehla Roza' date, the whole 30-day table, the weekdays and the ashra blocks rebuild instantly around the new start date."),
+     ("I follow Fiqh Jafria. Are these times for me?", "The printed times follow the Hanafi (Karachi) method. For Fiqh Jafria, Sehri ends about 10 minutes earlier and Iftar is about 10 minutes after the shown Maghrib time, the calendar's footer notes this too."),
+     ("Can I put my shop's name and phone number on the calendar?", "That is exactly what the patti (band) is for, your name in big Nastaleeq letters, your work line, two phone numbers and your area, just like the calendars printing presses make. Type them in and the preview updates as you type."),
      ("Is my information uploaded anywhere?", "No. The maker runs entirely in your browser; your name, numbers and address never leave your device.")],
     False)
 
 TOOLS["eid-card-maker"] = _tool(
     "eid-card-maker", "cards-invitations", "Eid Card Maker", "💌",
-    "Make a free retro 90s-style Eid card with funny and emotional Urdu shayari and your name on it — download and share on WhatsApp.",
-    "Remember the Eid cards of the 90s — the crescent moon, the glitter, the mosque silhouette and a sher that said exactly what you felt? This Eid card maker brings that card back. Pick one of five free retro designs, choose a ready-made Urdu sher — the genuine card verses of the era, from 'Dabbay mein dabba, dabbay mein cake' to the funny ones and the emotional ones for family and anyone far away in pardes — or write your own message, put your name on the card, and download it as a picture ready to share on WhatsApp. It works for both Eid-ul-Fitr and Eid-ul-Adha, and everything happens on your own device.",
+    "Make a free retro 90s-style Eid card with funny and emotional Urdu shayari and your name on it, download and share on WhatsApp.",
+    "Remember the Eid cards of the 90s, the crescent moon, the glitter, the mosque silhouette and a sher that said exactly what you felt? This Eid card maker brings that card back. Pick one of five free retro designs, choose a ready-made Urdu sher, the genuine card verses of the era, from 'Dabbay mein dabba, dabbay mein cake' to the funny ones and the emotional ones for family and anyone far away in pardes, or write your own message, put your name on the card, and download it as a picture ready to share on WhatsApp. It works for both Eid-ul-Fitr and Eid-ul-Adha, and everything happens on your own device.",
     """
 <div id="e-guest" style="display:none;text-align:center;padding:10px 0 4px">
 <div id="e-cover" style="cursor:pointer;width:min(340px,90%);margin:8px auto 12px;background:#fffdf5;border:2px solid #20242a;border-radius:4px;box-shadow:0 0 0 4px #f3c969,0 0 0 6px #20242a,0 16px 34px rgba(60,40,0,.30);padding:16px 12px 12px">
@@ -989,7 +989,7 @@ TOOLS["eid-card-maker"] = _tool(
 </g>
 </svg>
 <p id="e-guest-from" style="font-weight:600;margin:8px 0 2px"></p>
-<div style="border-top:1px dotted #b9a05a;margin:8px 18px 2px;padding-top:5px;font-size:.78em;letter-spacing:2px;color:#8a6d1f">— TAP TO OPEN —</div>
+<div style="border-top:1px dotted #b9a05a;margin:8px 18px 2px;padding-top:5px;font-size:.78em;letter-spacing:2px;color:#8a6d1f">- TAP TO OPEN -</div>
 </div>
 </div>
 <button class="btn" id="e-open" type="button">✨ Card kholein</button>
@@ -998,7 +998,7 @@ TOOLS["eid-card-maker"] = _tool(
 <a class="btn" href="/eid-card-maker/" style="text-decoration:none">💌 Apna Eid card banayein</a>
 </div>
 </div>
-<label>Design chunein — paanchon FREE hain</label>
+<label>Design chunein, paanchon FREE hain</label>
 <div id="e-designs" class="eid-designs"></div>
 <label for="e-type">Eid ki qisam</label>
 <select id="e-type">
@@ -1008,28 +1008,28 @@ TOOLS["eid-card-maker"] = _tool(
 <label for="e-script">Likhaawat (writing style)</label>
 <select id="e-script">
 <option value="printed" selected>🖨️ Chhapi hui (printed)</option>
-<option value="hand">✍️ Haath ki likhai — Tehreeri (shayari aur naam ke liye)</option>
+<option value="hand">✍️ Haath ki likhai, Tehreeri (shayari aur naam ke liye)</option>
 </select>
 <label for="e-shayari">Shayari / paigham chunein</label>
 <select id="e-shayari">
-<option value="0" selected>⭐ ڈبے میں ڈبہ — asli 90s (dosti)</option>
-<option value="1">⭐ گرم گرم روٹی — asli 90s (bachpan ki dosti)</option>
-<option value="2">⭐ چھوٹی سی چڑیا — asli 90s (ghar ki dawat)</option>
-<option value="3">⭐ دوست غسل خانے میں — asli 90s (mazahiya)</option>
-<option value="4">⭐ کنجوس والا — asli 90s (mazahiya)</option>
-<option value="5">⭐ تیس روزے رکھو — asli 90s (mazahiya)</option>
-<option value="6">✈️ Pardes walon ke liye — jazbati</option>
-<option value="7">🤲 Ammi ke liye — jazbati</option>
+<option value="0" selected>⭐ ڈبے میں ڈبہ، asli 90s (dosti)</option>
+<option value="1">⭐ گرم گرم روٹی، asli 90s (bachpan ki dosti)</option>
+<option value="2">⭐ چھوٹی سی چڑیا، asli 90s (ghar ki dawat)</option>
+<option value="3">⭐ دوست غسل خانے میں، asli 90s (mazahiya)</option>
+<option value="4">⭐ کنجوس والا، asli 90s (mazahiya)</option>
+<option value="5">⭐ تیس روزے رکھو، asli 90s (mazahiya)</option>
+<option value="6">✈️ Pardes walon ke liye, jazbati</option>
+<option value="7">🤲 Ammi ke liye, jazbati</option>
 <option value="custom">✍️ Apna paigham likhein</option>
 </select>
 <div id="e-msg-wrap" style="display:none">
-<label for="e-msg">Apna paigham — har line alag likhein</label>
+<label for="e-msg">Apna paigham, har line alag likhein</label>
 <textarea id="e-msg" rows="3" placeholder="Apna paigham yahan likhein…"></textarea>
 </div>
-<label for="e-dost">Dost — sher kis ke liye hai?</label>
+<label for="e-dost">Dost, sher kis ke liye hai?</label>
 <select id="e-dost">
-<option value="meri" selected>میری دوست — لڑکی کے لیے</option>
-<option value="mera">میرا دوست — لڑکے کے لیے</option>
+<option value="meri" selected>میری دوست، لڑکی کے لیے</option>
+<option value="mera">میرا دوست، لڑکے کے لیے</option>
 </select>
 <div class="row2">
 <div><label for="e-to">Kis ke liye (optional)</label><input id="e-to" type="text" placeholder="masalan: Pyari Ammi"></div>
@@ -1043,36 +1043,36 @@ TOOLS["eid-card-maker"] = _tool(
 <div><button class="btn" id="e-download" type="button">⬇️ Card download karein</button></div>
 <div><button class="btn" id="e-share" type="button">💬 WhatsApp par share karein</button></div>
 </div>
-<div><button class="btn" id="e-link" type="button">🔗 Card ka link banayein — tap se wahi card khulega</button></div>
+<div><button class="btn" id="e-link" type="button">🔗 Card ka link banayein, tap se wahi card khulega</button></div>
 <div class="result" id="e-linkresult" role="status" aria-live="polite" style="display:none"></div>
 <p class="small" id="e-status" role="status" aria-live="polite"></p>
 """,
-    ["Choose your design — five retro designs, all completely free: Chaand Raat Classic, Gulab Wala, Rangeen 90s, Masjid-e-Noor and Vintage Cream.",
+    ["Choose your design, five retro designs, all completely free: Chaand Raat Classic, Gulab Wala, Rangeen 90s, Masjid-e-Noor and Vintage Cream.",
      "Pick Eid-ul-Fitr or Eid-ul-Adha, then choose a ready-made sher (funny or emotional) or write your own message.",
      "Write your name as the sender, and if you like, the name of the person the card is for.",
-     "The card redraws itself as you type — download it as a picture, or tap 'Card ka link banayein': the link carries the card itself, and whoever taps it on WhatsApp finds a little sealed envelope that opens into your very card."],
-    "The card is drawn on a canvas inside your browser — the crescent, stars, mosque, roses and lettering are all drawn by code on your own device, in the style of the printed Eid cards of the 90s. Your names and message never leave your device; there is no upload and no account. The download is a full-size PNG picture (1080 × 1350), the size that looks best on WhatsApp and Facebook.",
-    "Example: Ahmed, working in Dubai, picks the Masjid-e-Noor design, chooses the pardes sher, writes his name at the bottom — and sends the card to his family group in Faisalabad on Chand Raat, exactly like the cards that once travelled by post.",
-    [("Is the Eid card maker really free?", "Yes — all five designs, all the shayari and the full-size download are completely free, with no sign-up and no watermark."),
-     ("What shayari is included?", "The genuine verses from the Eid cards of the 90s — 'Dabbay mein dabba, dabbay mein cake', 'Garam garam roti tori nahi jaati' and the rest of the classics friends once wrote on cards by hand — plus emotional ones for Ammi and for anyone far away in pardes. You can also write your own message in any language."),
+     "The card redraws itself as you type, download it as a picture, or tap 'Card ka link banayein': the link carries the card itself, and whoever taps it on WhatsApp finds a little sealed envelope that opens into your very card."],
+    "The card is drawn on a canvas inside your browser, the crescent, stars, mosque, roses and lettering are all drawn by code on your own device, in the style of the printed Eid cards of the 90s. Your names and message never leave your device; there is no upload and no account. The download is a full-size PNG picture (1080 × 1350), the size that looks best on WhatsApp and Facebook.",
+    "Example: Ahmed, working in Dubai, picks the Masjid-e-Noor design, chooses the pardes sher, writes his name at the bottom, and sends the card to his family group in Faisalabad on Chand Raat, exactly like the cards that once travelled by post.",
+    [("Is the Eid card maker really free?", "Yes, all five designs, all the shayari and the full-size download are completely free, with no sign-up and no watermark."),
+     ("What shayari is included?", "The genuine verses from the Eid cards of the 90s, 'Dabbay mein dabba, dabbay mein cake', 'Garam garam roti tori nahi jaati' and the rest of the classics friends once wrote on cards by hand, plus emotional ones for Ammi and for anyone far away in pardes. You can also write your own message in any language."),
      ("Does it work for both Eids?", "Yes. Choose Eid-ul-Fitr or Eid-ul-Adha at the top and the greeting line on the card changes to match."),
-     ("How do I share the card on WhatsApp?", "Download the card, then attach the picture in WhatsApp — or tap the share button, which sends the card directly on phones that support it."),
-     ("Can I send the card as a link instead of a picture?", "Yes. Tap 'Card ka link banayein' and send the link — your friend taps it and the same card opens for them, sealed in a little envelope, with your name on it. The card's details travel inside the link itself; nothing is uploaded or stored."),
+     ("How do I share the card on WhatsApp?", "Download the card, then attach the picture in WhatsApp, or tap the share button, which sends the card directly on phones that support it."),
+     ("Can I send the card as a link instead of a picture?", "Yes. Tap 'Card ka link banayein' and send the link, your friend taps it and the same card opens for them, sealed in a little envelope, with your name on it. The card's details travel inside the link itself; nothing is uploaded or stored."),
      ("Is my name kept private?", "Yes. The card is made entirely inside your browser; your name and message are never uploaded or stored anywhere.")],
     False)
 
 HOME_FAQS = [
-    ("Are PakToolkit tools really free?", "Yes. Every tool on PakToolkit is free to use, with no sign-up and no account. Open a tool and use it — that is all."),
+    ("Are PakToolkit tools really free?", "Yes. Every tool on PakToolkit is free to use, with no sign-up and no account. Open a tool and use it, that is all."),
     ("Are my files uploaded to your server?", "No. Every tool runs inside your browser on your own device. Your images, PDFs and numbers never leave your device, and we cannot see them."),
     ("Why does PakToolkit focus on Pakistan?", "Global tool sites do not offer a bijli bill calculator with Pakistani tariff slabs, MDCAT aggregate, salary tax 2026-27 or a Marla/Kanal converter. PakToolkit starts with the tools Pakistan actually searches for, plus universal image and PDF tools."),
-    ("Do the calculators give final official figures?", "They give accurate estimates from published rates. For money matters, the official figure — your DISCO bill, FBR assessment or the notified nisab — is always final. Each calculator page explains its basis."),
+    ("Do the calculators give final official figures?", "They give accurate estimates from published rates. For money matters, the official figure, your DISCO bill, FBR assessment or the notified nisab, is always final. Each calculator page explains its basis."),
 ]
 
 TRUST = {
     "about": ("About PakToolkit", [
-        ("What PakToolkit is", "PakToolkit is a free online tools website made for Pakistan, live at paktoolkit.top. It brings together two kinds of tools: Pakistan-specific calculators that global websites simply do not offer — a bijli (electricity) bill calculator using the notified tariff, a salary tax calculator for 2026-27, an MDCAT aggregate calculator, a zakat calculator using the government-notified nisab, and a Marla/Kanal land converter — and universal image and PDF tools (compress to KB, passport-size photo maker, image converter, merge/split PDF, JPG to PDF) that everyone needs."),
+        ("What PakToolkit is", "PakToolkit is a free online tools website made for Pakistan, live at paktoolkit.top. It brings together two kinds of tools: Pakistan-specific calculators that global websites simply do not offer, a bijli (electricity) bill calculator using the notified tariff, a salary tax calculator for 2026-27, an MDCAT aggregate calculator, a zakat calculator using the government-notified nisab, and a Marla/Kanal land converter, and universal image and PDF tools (compress to KB, passport-size photo maker, image converter, merge/split PDF, JPG to PDF) that everyone needs."),
         ("How it works", "Every tool runs 100% inside your browser. There is no server processing your files, no upload, no account and no sign-up. When you compress a photo or merge a PDF on PakToolkit, the work happens on your own phone or computer and your file never travels anywhere."),
-        ("Who runs it", "PakToolkit is an independent Pakistani project, run by the same maker behind mrjobs.top, a free job board for Pakistan. Tool ideas and corrections from visitors directly shape what gets built next — send yours through the Contact page."),
+        ("Who runs it", "PakToolkit is an independent Pakistani project, run by the same maker behind mrjobs.top, a free job board for Pakistan. Tool ideas and corrections from visitors directly shape what gets built next, send yours through the Contact page."),
     ]),
     "contact": ("Contact PakToolkit", [
         ("Get in touch", "For suggestions, corrections (especially if a rate or slab looks out of date), or a new tool you wish existed, write to us at sufyanbarret@gmail.com. We read every message."),
@@ -1083,16 +1083,16 @@ TRUST = {
         ("The short version", "PakToolkit tools run in your browser. We do not upload, receive, store or sell your files or the numbers you enter into calculators. There are no user accounts on PakToolkit."),
         ("Your files and inputs", "Images, PDFs and documents you open in a tool are processed locally on your device by JavaScript in the page. They are never transmitted to us or to any third party by the tools themselves. Closing the tab removes everything."),
         ("What the website itself loads", "PakToolkit pages are static files. PDF tools load open-source libraries (pdf-lib and pdf.js) from a public CDN (jsDelivr) only when you use those tools; those libraries run locally in your browser. Standard web hosting logs (such as IP address and page requested) may be kept by the hosting provider for security and are not used to identify individual tool usage."),
-        ("Cookies and analytics", "PakToolkit uses Google Analytics 4 to understand its traffic; it sets analytics cookies (such as _ga), and we set no advertising cookies. Two small choices are also remembered in your browser's local storage, on your own device only — the full details are in the Cookie Policy."),
+        ("Cookies and analytics", "PakToolkit uses Google Analytics 4 to understand its traffic; it sets analytics cookies (such as _ga), and we set no advertising cookies. Two small choices are also remembered in your browser's local storage, on your own device only, the full details are in the Cookie Policy."),
         ("Changes", "If this policy changes, the new version will be published on this page. Questions about privacy can be sent via the Contact page."),
     ]),
     "cookie-policy": ("Cookie Policy", [
         ("The short version", "PakToolkit uses one analytics service, Google Analytics, which sets cookies so we can understand our traffic and which tools people use. We set no advertising cookies, and we do not sell data. Our tools run entirely in your browser, and nothing you type or open in a tool is uploaded to us."),
         ("Cookies and local storage", "A cookie is a small file a website asks your browser to store and send back on later visits. Local storage is similar storage that stays on your device and is never sent to a server automatically. PakToolkit itself uses local storage for two small things, listed below; the cookies used on this site come from Google Analytics, described in its own section below."),
         ("What we remember on your device", "First, your cookie-banner choice (saved as pt-cookie-consent), so the banner does not keep asking on every page. Second, in the Ramadan Calendar Maker, whether the premium designs were unlocked on this device (saved as r-premium). Both entries live only in your browser on your own device; we cannot see them, and they are never transmitted to us."),
-        ("Analytics cookies — Google Analytics", "We use Google Analytics 4 (measurement ID G-DLES5DCSJN) to count visits and see which tools are used, so we know what to improve. Google Analytics sets cookies (the main one is called _ga) that give your browser a random ID and record general usage statistics — pages visited, approximate location and device type. These cookies never receive anything you type or open in a tool, and we do not use them for advertising. If you prefer not to be counted, you can block or delete cookies for paktoolkit.top in your browser settings, or use Google's Analytics opt-out add-on; the tools will keep working exactly the same."),
+        ("Analytics cookies, Google Analytics", "We use Google Analytics 4 (measurement ID G-DLES5DCSJN) to count visits and see which tools are used, so we know what to improve. Google Analytics sets cookies (the main one is called _ga) that give your browser a random ID and record general usage statistics, pages visited, approximate location and device type. These cookies never receive anything you type or open in a tool, and we do not use them for advertising. If you prefer not to be counted, you can block or delete cookies for paktoolkit.top in your browser settings, or use Google's Analytics opt-out add-on; the tools will keep working exactly the same."),
         ("Third-party resources", "Some pages load fonts from Google Fonts and open-source libraries (such as pdf.js, pdf-lib and GSAP) from public content delivery networks, and the site itself is delivered by our hosting provider, Netlify. Those services necessarily receive your IP address to deliver the files, and Netlify keeps standard server logs (IP address and page requested) for security and delivery. None of them receives anything you enter into a tool, and we do not use them to track or profile you."),
-        ("How to clear this storage", "You can delete cookies and local storage at any time from your browser settings, under site data for paktoolkit.top. Deleting the _ga cookies stops Google Analytics from recognising your browser on later visits. If you clear local storage, the cookie banner will simply ask once more on your next visit, and the Ramadan designs will ask to be unlocked again — nothing else changes."),
+        ("How to clear this storage", "You can delete cookies and local storage at any time from your browser settings, under site data for paktoolkit.top. Deleting the _ga cookies stops Google Analytics from recognising your browser on later visits. If you clear local storage, the cookie banner will simply ask once more on your next visit, and the Ramadan designs will ask to be unlocked again, nothing else changes."),
         ("Changes and questions", "If we change how this site uses cookies or analytics, this page will be updated and the banner will ask for your choice again. Questions about this policy can be sent via the Contact page."),
     ]),
     "terms": ("Terms of Use", [
@@ -1102,8 +1102,8 @@ TRUST = {
         ("Availability", "We aim to keep PakToolkit online and fast, but uninterrupted availability is not guaranteed. Tools may be updated, improved or removed without notice."),
     ]),
     "disclaimer": ("Disclaimer", [
-        ("Estimates, not official figures", "Every calculator on PakToolkit — bijli bill, salary tax, zakat, MDCAT aggregate and the rest — provides an estimate calculated from published rates, slabs and formulas. The official document always wins: your DISCO-issued electricity bill, an FBR assessment, a university merit list or a government notification overrides anything shown here."),
+        ("Estimates, not official figures", "Every calculator on PakToolkit, bijli bill, salary tax, zakat, MDCAT aggregate and the rest, provides an estimate calculated from published rates, slabs and formulas. The official document always wins: your DISCO-issued electricity bill, an FBR assessment, a university merit list or a government notification overrides anything shown here."),
         ("Rates change", "Electricity tariffs, tax slabs and the zakat nisab are revised through official notifications from time to time. We update PakToolkit after such changes and, where a figure can vary, we make it editable on the page itself so you can match your latest official document."),
-        ("No professional advice", "Nothing on PakToolkit is legal, tax, religious or financial advice. For personal decisions — especially zakat and tax — consult a qualified scholar or professional alongside the official sources."),
+        ("No professional advice", "Nothing on PakToolkit is legal, tax, religious or financial advice. For personal decisions, especially zakat and tax, consult a qualified scholar or professional alongside the official sources."),
     ]),
 }

@@ -1,8 +1,8 @@
-/* PakToolkit — Wedding Invitation Maker (loaded only on the wedding tool page).
+/* PakToolkit, Wedding Invitation Maker (loaded only on the wedding tool page).
    Defines initWedding + the guest-invitation renderer; tools.js calls
    initWedding() from its dispatch under a window guard. */
 /* ============ 13. Wedding Invitation Maker ============ */
-/* One page, two faces: the maker form, and — when the URL carries ?d=<data> —
+/* One page, two faces: the maker form, and, when the URL carries ?d=<data> -
    the guest invitation itself, rebuilt entirely from the link (no server).
    Styles: curtain / doors / arch openings × maroon / green / royal palettes.
    All animation is transform/opacity-only (smooth on cheap phones). */
@@ -45,7 +45,7 @@ async function wDecodePayload(s){
 }
 /* Compact v2 payload: positional array + coded enums + day-numbers, so the
    share link stays as short as possible (long links scare guests off).
-   v1 object payloads still decode — old links keep working. */
+   v1 object payloads still decode, old links keep working. */
 var W_STYLES = ["curtain", "doors", "arch", "doors2", "tieback", "ref", "ref2", "ref3", "lifafa", "premium"];
 var W_DATEMODES = ["scratch", "tiles", "both"]; /* how the main-event date is shown */
 var W_PALS_LIST = ["maroon", "green", "royal"];
@@ -71,7 +71,7 @@ function wToCompact(d){
   if (d.fam) a[18] = d.fam;
   if (d.faq) a[19] = d.faq;
   /* Borrowed-ideas fields (2026-11-23): date presentation + Our Story,
-     also appended at the end — old links decode with defaults. */
+     also appended at the end, old links decode with defaults. */
   if (d.datemode && W_DATEMODES.indexOf(d.datemode) > 0) a[20] = W_DATEMODES.indexOf(d.datemode);
   if (d.story) a[21] = d.story;
   return a;
@@ -222,7 +222,7 @@ var W_CSS = `
 @keyframes wfall{to{transform:translateY(108vh) rotate(340deg);opacity:.25}}
 #wguest .sndbtn{position:fixed;right:14px;bottom:14px;z-index:260;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--deep);color:#fff;font-size:1.25rem;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 
-/* ---- sty-ref: the reference-video opening — deep-green botanical doors with a
+/* ---- sty-ref: the reference-video opening, deep-green botanical doors with a
    split TAP TO OPEN plaque, a cream pleated curtain behind them that parts and
    settles as slim side drapes, a cream swag valance and a paper garden hero ---- */
 #wguest.sty-ref .panel{overflow:hidden;z-index:2;background-color:#43563c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cdefs%3E%3ClinearGradient id='bv' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ba377'/%3E%3Cstop offset='.55' stop-color='%23677c55'/%3E%3Cstop offset='1' stop-color='%233e5136'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0 0) scale(1)'%3E%3Cpath d='M26 126 Q38 76 76 28' stroke='%2324351f' stroke-width='3.4' fill='none' transform='translate(1.6 2)'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34) translate(1.7 2)' fill='%2324351f'/%3E%3Cpath d='M26 126 Q38 76 76 28' stroke='%235f7354' stroke-width='3' fill='none'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90)' fill='url(%23bv)'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62)' fill='url(%23bv)'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96)' fill='url(%23bv)'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70)' fill='url(%23bv)'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34)' fill='url(%23bv)'/%3E%3C/g%3E%3Cg transform='translate(86 80) scale(0.8)'%3E%3Cpath d='M26 126 Q38 76 76 28' stroke='%2324351f' stroke-width='3.4' fill='none' transform='translate(1.6 2)'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70) translate(1.7 2)' fill='%2324351f'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34) translate(1.7 2)' fill='%2324351f'/%3E%3Cpath d='M26 126 Q38 76 76 28' stroke='%235f7354' stroke-width='3' fill='none'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34) translate(-1.5 -1.6)' fill='%23b3c49c' opacity='.55'/%3E%3Cellipse cx='42' cy='90' rx='13' ry='6' transform='rotate(-38 42 90)' fill='url(%23bv)'/%3E%3Cellipse cx='56' cy='62' rx='14' ry='6.5' transform='rotate(-38 56 62)' fill='url(%23bv)'/%3E%3Cellipse cx='38' cy='96' rx='12' ry='5.5' transform='rotate(24 38 96)' fill='url(%23bv)'/%3E%3Cellipse cx='54' cy='70' rx='12' ry='5.5' transform='rotate(24 54 70)' fill='url(%23bv)'/%3E%3Cellipse cx='74' cy='34' rx='12' ry='5.5' transform='rotate(-30 74 34)' fill='url(%23bv)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#5d7052,#43563c 55%,#37482f);transition:transform 1.7s cubic-bezier(.7,0,.25,1);box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
@@ -393,7 +393,7 @@ function wRenderGuest(d, opts){
     var cimg = document.createElement("img");
     cimg.className = "coverphoto"; cimg.src = coverSrc; cimg.alt = "Couple photo";
     cimg.onerror = function(){
-      /* A photo that cannot decode must never leave a broken frame —
+      /* A photo that cannot decode must never leave a broken frame -
          fall back to the monogram cover. */
       cimg.remove(); doors.classList.remove("withphoto");
       var mono2 = el("div"); mono2.className = "mono";
@@ -411,7 +411,7 @@ function wRenderGuest(d, opts){
   if (!fam){ var dcn = el("div"); dcn.className = "dcnames"; dcn.textContent = (d.g || "").toUpperCase() + "  ·  " + (d.b || "").toUpperCase(); dcIn.appendChild(dcn); }
   if (d.style !== "ref" && (d.gu || d.bu)){ var dcu = el("div"); dcu.className = "dcunames urdu"; dcu.textContent = (d.gu || d.g) + " ♥ " + (d.bu || d.b); dcIn.appendChild(dcu); }
   var tap = el("button", "💌 Tap to Open"); tap.className = "tap"; dcIn.appendChild(tap);
-  var hint = el("div"); hint.className = "hint"; hint.textContent = "Dawwat-nama kholne ke liye dabayein" + (d.tune && d.tune !== "none" ? " — dhun saath bajegi" : ""); dcIn.appendChild(hint);
+  var hint = el("div"); hint.className = "hint"; hint.textContent = "Dawwat-nama kholne ke liye dabayein" + (d.tune && d.tune !== "none" ? ", dhun saath bajegi" : ""); dcIn.appendChild(hint);
   dc.appendChild(dcIn); doors.appendChild(dc); wrap.appendChild(doors); stage.appendChild(wrap);
   var snd = el("button", "🔊"); snd.className = "sndbtn"; snd.title = "Sound on/off"; stage.appendChild(snd);
   /* ---- invitation body ---- */
@@ -436,7 +436,7 @@ function wRenderGuest(d, opts){
   frame.appendChild(host);
   var gr = el("div"); gr.className = "big"; gr.textContent = d.g || ""; frame.appendChild(gr);
   if (d.gf){ var gf = el("p"); gf.className = "dof"; gf.textContent = d.gf; frame.appendChild(gf); }
-  var weds = el("div"); weds.className = "weds"; weds.textContent = "— ♥ weds ♥ —"; frame.appendChild(weds);
+  var weds = el("div"); weds.className = "weds"; weds.textContent = "- ♥ weds ♥ -"; frame.appendChild(weds);
   var br = el("div"); br.className = "big"; br.textContent = d.b || ""; frame.appendChild(br);
   if (d.bf){ var bf = el("p"); bf.className = "dof"; bf.textContent = d.bf; frame.appendChild(bf); }
   if (d.gu || d.bu){ var un = el("div"); un.className = "unames2 urdu"; un.textContent = (d.gu || d.g) + " ♥ " + (d.bu || d.b); frame.appendChild(un); }
@@ -447,7 +447,7 @@ function wRenderGuest(d, opts){
     frame.insertBefore(fimg, frame.children[1] || null);
   }
   var rule = el("div"); rule.className = "rule"; frame.appendChild(rule);
-  /* Our Story (borrowed idea, Reel 4) — only when the maker filled it in */
+  /* Our Story (borrowed idea, Reel 4), only when the maker filled it in */
   if (d.story){
     var rs = el("div"); rs.className = "rise wstory";
     var sh3 = el("h2", "Our Story"); sh3.className = "sec"; rs.appendChild(sh3);
@@ -462,7 +462,7 @@ function wRenderGuest(d, opts){
       gd.appendChild(fi1); gd.appendChild(fi2);
     }
     frame.appendChild(gd); }
-  /* save the date — scratch card is the primary; date tiles (Reel 2) are
+  /* save the date, scratch card is the primary; date tiles (Reel 2) are
      an alternative or an addition, chosen in the maker */
   var r1 = el("div"); r1.className = "rise";
   var sh = el("h2", "Save the Date"); sh.className = "sec"; r1.appendChild(sh);
@@ -478,7 +478,7 @@ function wRenderGuest(d, opts){
     sbox.appendChild(sdate);
     sc = document.createElement("canvas"); sc.id = "wscratch"; sc.width = 290; sc.height = 96; sbox.appendChild(sc);
     r1.appendChild(sbox);
-    var shint = el("div"); shint.className = "scratchhint"; shint.textContent = "👆 Sunehri hisse ko ungli se raghrein — tareekh zahir hogi"; r1.appendChild(shint);
+    var shint = el("div"); shint.className = "scratchhint"; shint.textContent = "👆 Sunehri hisse ko ungli se raghrein, tareekh zahir hogi"; r1.appendChild(shint);
   }
   var ics = el("button", "📅 Save the Date"); ics.className = "btn goldb"; r1.appendChild(ics);
   frame.appendChild(r1);
@@ -502,7 +502,7 @@ function wRenderGuest(d, opts){
     var ic = el("div", wEventIcon(ev.n)); ic.className = "ic"; row.appendChild(ic);
     var tx = el("div");
     var et = el("div"); et.className = "et"; et.textContent = ev.n;
-    var eu = wEventUrdu(ev.n); if (eu){ var us = el("span", " — " + eu); us.className = "urdu"; et.appendChild(us); }
+    var eu = wEventUrdu(ev.n); if (eu){ var us = el("span", ", " + eu); us.className = "urdu"; et.appendChild(us); }
     tx.appendChild(et);
     var ed = el("div"); ed.className = "ed";
     ed.textContent = wDateLong(ev) + " · " + (ev.t || "") + (ev.vn ? "\n" + ev.vn : "");
@@ -523,7 +523,7 @@ function wRenderGuest(d, opts){
   maps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((d.venue || "") + ", " + (d.addr || ""));
   maps.target = "_blank"; maps.rel = "noopener"; r4.appendChild(maps);
   var rp = el("p"); rp.className = "venue"; rp.style.marginTop = "22px";
-  rp.textContent = "Apni shirkat ki tasdeeq kar dein — ye hamare liye khushi ki baat hogi.";
+  rp.textContent = "Apni shirkat ki tasdeeq kar dein, ye hamare liye khushi ki baat hogi.";
   r4.appendChild(rp);
   if (d.rsvp){
     var wa = el("a", "✅ WhatsApp par RSVP"); wa.className = "btn wa";
@@ -536,7 +536,7 @@ function wRenderGuest(d, opts){
   var brand = el("div"); brand.className = "brand";
   brand.appendChild(document.createTextNode("💌 Ye invitation "));
   var ba = el("a", "PakToolkit"); ba.href = "https://paktoolkit.top/wedding-invitation-maker/"; brand.appendChild(ba);
-  brand.appendChild(document.createTextNode(" se banaya gaya — apna muft banayein"));
+  brand.appendChild(document.createTextNode(" se banaya gaya, apna muft banayein"));
   inv.appendChild(brand); stage.appendChild(inv);
   var wdefs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   wdefs.setAttribute("width", "0"); wdefs.setAttribute("height", "0"); wdefs.style.position = "absolute";
@@ -548,7 +548,7 @@ function wRenderGuest(d, opts){
   if (opts.preview){
     var closeB = el("button", "✕"); closeB.className = "sndbtn";
     closeB.style.left = "14px"; closeB.style.right = "auto"; closeB.style.display = "flex";
-    closeB.title = "Band karein — maker par wapas";
+    closeB.title = "Band karein, maker par wapas";
     closeB.addEventListener("click", function(){
       if (tune && tune.stop) tune.stop();
       if (pvAudio) pvAudio.pause();
@@ -580,7 +580,7 @@ function wRenderGuest(d, opts){
          light dip, the curtain GATHERS toward its edges (folds narrow,
          pleat shading rises), eases back a touch as it settles into the
          frame, and the hero lines rise in stagger. If GSAP is missing,
-         the class/timeout path below runs instead — unchanged. */
+         the class/timeout path below runs instead, unchanged. */
       var heroEls = [];
       frame.childNodes.forEach(function(n){ if (n.nodeType === 1 && !n.classList.contains("rise") && !n.hasAttribute("data-curtain") && !n.classList.contains("ornc")) heroEls.push(n); });
       gsap.set(pl, { transformOrigin: "left center", transformPerspective: 1200 });
@@ -608,7 +608,7 @@ function wRenderGuest(d, opts){
     setTimeout(function(){
       if (d.style === "tieback" || fam){
         /* Tied-back curtains STAY as a frame around the card (like the
-           reference photo) — the wrap becomes click-through instead of
+           reference photo), the wrap becomes click-through instead of
            being removed, and the card gains side room so no text or
            icons ever slide under the drapes. */
         doors.classList.add("settled"); wrap.style.pointerEvents = "none";
@@ -645,7 +645,7 @@ function wRenderGuest(d, opts){
   tick(); setInterval(tick, 1000);
   ics.addEventListener("click", function(){ wDownloadICS(d, mev); });
 }
-/* Date as 3 tiles — day · month · year (Reel 2). Shared by the standard
+/* Date as 3 tiles, day · month · year (Reel 2). Shared by the standard
    renderer and the Lifafa renderer. */
 function wDateTiles(ev){
   var dt = wEventDate(ev);
@@ -712,9 +712,9 @@ function wDownloadICS(d, mev){
   var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PakToolkit//Wedding Invitation//EN", "BEGIN:VEVENT",
     "UID:" + Date.now() + "@paktoolkit.top", "DTSTAMP:" + stamp(new Date()),
     "DTSTART:" + stamp(start), "DTEND:" + stamp(end),
-    "SUMMARY:" + mev.n + " — " + d.g + " weds " + d.b,
+    "SUMMARY:" + mev.n + ", " + d.g + " weds " + d.b,
     "LOCATION:" + (d.venue || "") + "\\, " + (d.addr || ""),
-    "DESCRIPTION:Wedding invitation — " + d.g + " & " + d.b + ". " + mev.n + " " + (mev.t || "") + ".",
+    "DESCRIPTION:Wedding invitation, " + d.g + " & " + d.b + ". " + mev.n + " " + (mev.t || "") + ".",
     "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   var a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -769,7 +769,7 @@ function wDrawCard(x, d, pal, mev){
   wFitFont(x, d.g || "", 62, 34, "italic 700", "Georgia, serif");
   wCT(x, d.g || "", 350, x.font, pal.deep);
   if (d.gf) wCT(x, d.gf, 402, "25px Georgia, serif", "#5a4632");
-  wCT(x, "— ♥ weds ♥ —", 468, "34px Georgia, serif", "#c9a227");
+  wCT(x, "- ♥ weds ♥ -", 468, "34px Georgia, serif", "#c9a227");
   wFitFont(x, d.b || "", 62, 34, "italic 700", "Georgia, serif");
   wCT(x, d.b || "", 556, x.font, pal.deep);
   if (d.bf) wCT(x, d.bf, 608, "25px Georgia, serif", "#5a4632");
@@ -816,7 +816,7 @@ function wDrawFrame(x, d, pal, photo, t, petals){
       wFitFont(x, wDateLong(mev), 44, 30, "700", "Georgia, serif");
       wCT(x, wDateLong(mev), 575, x.font, pal.deep);
       wCT(x, mev.n + " · " + (mev.t || "") + " onwards", 645, "30px Georgia, serif", "#5a4632");
-      wCT(x, "Save the date — aur link mein scratch karke bhi dekhein", 830, "24px Georgia, serif", "#8a6d3b");
+      wCT(x, "Save the date, aur link mein scratch karke bhi dekhein", 830, "24px Georgia, serif", "#8a6d3b");
     }
     x.restore();
   }
@@ -860,7 +860,7 @@ function wDrawFrame(x, d, pal, photo, t, petals){
     wCT(x, "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ", 850, "34px Amiri, serif", pal.deep);
     wCT(x, "شرکت کی تصدیق کے لیے واٹس ایپ پر پیغام بھیجیں", 930, "30px 'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif", "#5a4632");
     x.fillStyle = pal.deep; x.fillRect(0, 1180, 720, 100);
-    wCT(x, "Made with PakToolkit — paktoolkit.top", 1232, "26px Georgia, serif", "#e8cf7a");
+    wCT(x, "Made with PakToolkit, paktoolkit.top", 1232, "26px Georgia, serif", "#e8cf7a");
     x.restore();
   }
   /* petals over scenes 2-5 */
@@ -916,7 +916,7 @@ async function wMakeVideo(){
   out.textContent = ""; out.className = "result"; btn.disabled = true;
   try {
     if (!window.MediaRecorder) throw new Error("norec");
-    status.textContent = "Video ban raha hai — fonts load ho rahe hain…";
+    status.textContent = "Video ban raha hai, fonts load ho rahe hain…";
     wLoadFonts();
     try { await Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 3000); })]); } catch (e) {}
     var d = wReadPayloadFromForm();
@@ -946,7 +946,7 @@ async function wMakeVideo(){
     var doneP = new Promise(function(res){ rec.onstop = res; });
     var petals = [], i;
     for (i = 0; i < 16; i++) petals.push({ x: 20 + Math.random() * 680, off: Math.random() * 1300, sp: 55 + Math.random() * 55, sz: 14 + Math.random() * 13, ch: ["🌸", "🌺", "🤍", "✨"][i % 4] });
-    status.textContent = "Video record ho raha hai (taqreeban 15 second) — ye page khula rakhein…";
+    status.textContent = "Video record ho raha hai (taqreeban 15 second), ye page khula rakhein…";
     rec.start(250);
     if (mp3Audio) { try { await mp3Audio.play(); } catch (e) {} }
     var t0 = performance.now();
@@ -965,11 +965,11 @@ async function wMakeVideo(){
     var blob = new Blob(chunks, { type: mime || "video/webm" });
     var url = URL.createObjectURL(blob);
     out.className = "result show";
-    out.appendChild(el("p", "Video tayyar hai (" + ext.toUpperCase() + ", " + (blob.size / 1048576).toFixed(1) + " MB). Download karke WhatsApp par bhej dein" + (ext === "webm" ? " — agar kisi phone par seedha video na chale to use document ki surat bhej dein." : ".")));
+    out.appendChild(el("p", "Video tayyar hai (" + ext.toUpperCase() + ", " + (blob.size / 1048576).toFixed(1) + " MB). Download karke WhatsApp par bhej dein" + (ext === "webm" ? ", agar kisi phone par seedha video na chale to use document ki surat bhej dein." : ".")));
     out.appendChild(download(url, "wedding-invitation." + ext));
     status.textContent = "Video mukammal ✓";
   } catch (e) {
-    status.textContent = "Video is browser mein nahi ban saka — Chrome mein dobara koshish karein.";
+    status.textContent = "Video is browser mein nahi ban saka, Chrome mein dobara koshish karein.";
   }
   btn.disabled = false;
 }
@@ -989,7 +989,7 @@ async function wMakePoster(){
   wCT(x, "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", 105, "700 40px Amiri, serif", pal.deep);
   wFitFont(x, d.g || "", 54, 32, "italic 700", "Georgia, serif");
   wCT(x, d.g || "", 185, x.font, pal.deep);
-  wCT(x, "— ♥ weds ♥ —", 238, "30px Georgia, serif", "#c9a227");
+  wCT(x, "- ♥ weds ♥ -", 238, "30px Georgia, serif", "#c9a227");
   wFitFont(x, d.b || "", 54, 32, "italic 700", "Georgia, serif");
   wCT(x, d.b || "", 292, x.font, pal.deep);
   if (d.gu || d.bu) wCT(x, (d.gu || d.g) + " ♥ " + (d.bu || d.b), 362, "36px 'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif", "#7c5a17");
@@ -1004,9 +1004,9 @@ async function wMakePoster(){
     wCT(x, "W E D D I N G", 682, "18px Georgia, serif", "#f3e2ac");
   }
   wCT(x, wDateLong(mev), 1010, "700 38px Georgia, serif", pal.deep);
-  wCT(x, mev.n + " · " + (mev.t || "") + " — " + (d.venue || ""), 1068, "27px Georgia, serif", "#5a4632");
+  wCT(x, mev.n + " · " + (mev.t || "") + ", " + (d.venue || ""), 1068, "27px Georgia, serif", "#5a4632");
   x.fillStyle = pal.deep; x.fillRect(0, 1180, 720, 100);
-  wCT(x, "Made with PakToolkit — paktoolkit.top", 1232, "25px Georgia, serif", "#e8cf7a");
+  wCT(x, "Made with PakToolkit, paktoolkit.top", 1232, "25px Georgia, serif", "#e8cf7a");
   var b = await canvasBlob(cv, "image/jpeg", 0.92);
   var url = URL.createObjectURL(b);
   out.className = "result show";
@@ -1125,7 +1125,7 @@ function wTuneStart(kind, extraDest){
   };
   return handle;
 }
-/* Maker-side MP3 (preview + video only — a guest link cannot carry a file) */
+/* Maker-side MP3 (preview + video only, a guest link cannot carry a file) */
 var wMp3 = null; /* {url, name} */
 var wPhotoCanvas = null;
 var wPhotoB64 = null; /* "w."/"j." + base64url of the tiny cover copy that rides in the link fragment */
@@ -1149,7 +1149,7 @@ function wReadPayloadFromForm(){
   var rows = [evRow(1), evRow(2), evRow(3), evRow(4), evRow(5)], evs = [], main = 0;
   rows.forEach(function(r, i){ if (r.n){ if (i === 1) main = evs.length; evs.push(r); } });
   if (!evs.length) evs.push(rows[1]);
-  /* Lifafa extras — families + guest FAQ (other styles simply ignore them) */
+  /* Lifafa extras, families + guest FAQ (other styles simply ignore them) */
   var famArr = [wVal("w-fam-gp"), wVal("w-fam-bp"), wVal("w-fam-c1n"), wPhone(wVal("w-fam-c1p")), wVal("w-fam-c2n"), wPhone(wVal("w-fam-c2p"))];
   var W_FAQ_QS = ["What should I wear?", "Can I bring my family?", "Where do I park?"];
   var faqArr = [];
@@ -1176,12 +1176,12 @@ function initWedding(){
   var hasMaker = !!$("w-makelink");
   var dParam = new URLSearchParams(location.search).get("d");
   if (dParam){
-    wDecodePayload(dParam).then(function(d){ if (Array.isArray(d)) d = wFromCompact(d); wRenderGuest(d, {}); }).catch(function(){ /* bad link — fall through to the maker */ });
+    wDecodePayload(dParam).then(function(d){ if (Array.isArray(d)) d = wFromCompact(d); wRenderGuest(d, {}); }).catch(function(){ /* bad link, fall through to the maker */ });
     if (!hasMaker) return;
   }
   if (!hasMaker) return;
   wLoadFonts();
-  /* Special designs carry their own colour world — keep the maker's Rang
+  /* Special designs carry their own colour world, keep the maker's Rang
      (palette) in step when a Special style is picked; the maker can still
      change it back by hand afterwards. */
   var wPalMatch = { ref: "green", ref2: "maroon", ref3: "royal", lifafa: "maroon" };
@@ -1189,7 +1189,7 @@ function initWedding(){
   $("w-style").addEventListener("change", wMatchPal);
   wMatchPal();
   /* Design picker: visual cards instead of the name dropdown (Mazeen,
-     2026-11-27 — the card-style picker he saw in a competitor's reel).
+     2026-11-27, the card-style picker he saw in a competitor's reel).
      The hidden select stays the single source of truth: a card tap sets
      its value and fires "change", so palette matching, the Lifafa
      fields and the payload all behave exactly as before. */
@@ -1236,7 +1236,7 @@ function initWedding(){
       var built = wBuildGuest();
       var enc = await wEncodePayload(wToCompact(built.d));
       var link = location.origin + location.pathname + "?d=" + enc + (built.photo ? "#p=" + built.photo : "");
-      status.textContent = "Aap ka invitation link tayyar hai — copy karke WhatsApp par bhejein:";
+      status.textContent = "Aap ka invitation link tayyar hai, copy karke WhatsApp par bhejein:";
       var inp = document.createElement("input");
       inp.type = "text"; inp.readOnly = true; inp.value = link; inp.style.width = "100%";
       out.appendChild(inp);
@@ -1248,24 +1248,24 @@ function initWedding(){
       });
       out.appendChild(cp);
       var share = el("a", "💬 WhatsApp par bhejein"); share.className = "btn";
-      share.href = "https://wa.me/?text=" + encodeURIComponent("Assalam-o-Alaikum! " + built.d.g + " & " + built.d.b + " ki shadi ki dawwat hai 💌 Ye mera apna banaya hua digital invitation hai (PakToolkit par) — is link ko khol kar dekhein: " + link);
+      share.href = "https://wa.me/?text=" + encodeURIComponent("Assalam-o-Alaikum! " + built.d.g + " & " + built.d.b + " ki shadi ki dawwat hai 💌 Ye mera apna banaya hua digital invitation hai (PakToolkit par), is link ko khol kar dekhein: " + link);
       share.target = "_blank"; share.rel = "noopener";
       share.style.marginLeft = "8px"; out.appendChild(share);
-      var pv = el("button", "👀 Preview — mehman ki nazar se"); pv.className = "btn"; pv.type = "button";
+      var pv = el("button", "👀 Preview, mehman ki nazar se"); pv.className = "btn"; pv.type = "button";
       pv.style.marginLeft = "8px";
       pv.addEventListener("click", function(){
         var b2 = wBuildGuest();
         wRenderGuest(b2.d, { preview: true, photo: b2.photo ? ("data:image/" + (b2.photo.charAt(0) === "j" ? "jpeg" : "webp") + ";base64," + wB64UrlToStd(b2.photo.slice(2))) : null });
       });
       out.appendChild(pv);
-    } catch (e) { status.textContent = "Link nahi ban saka — dobara koshish karein."; }
+    } catch (e) { status.textContent = "Link nahi ban saka, dobara koshish karein."; }
   });
   $("w-mp3btn").addEventListener("click", function(){ $("w-mp3file").click(); });
   $("w-mp3file").addEventListener("change", function(){
     var f = this.files[0]; if (!f) return;
     if (wMp3) URL.revokeObjectURL(wMp3.url);
     wMp3 = { url: URL.createObjectURL(f), name: f.name };
-    $("w-mp3name").textContent = "🎵 Chosen: " + f.name + " — ye dhun aap ke preview mein chalegi.";
+    $("w-mp3name").textContent = "🎵 Chosen: " + f.name + ", ye dhun aap ke preview mein chalegi.";
   });
   $("w-photogo").addEventListener("click", async function(){
     var status = $("w-photostatus"), out = $("w-photoresult");
@@ -1293,13 +1293,13 @@ function initWedding(){
         var tiny = document.createElement("canvas"); tiny.width = 208; tiny.height = 266;
         tiny.getContext("2d").drawImage(cv, 0, 0, 208, 266);
         /* JPEG on purpose: every browser decodes it. (A WebP copy failed to
-           decode in one test browser — not worth the risk for a cover.)
+           decode in one test browser, not worth the risk for a cover.)
            Kept small so the photo link stays as short as possible. */
         var tb = await canvasBlob(tiny, "image/jpeg", 0.6);
         var tbuf = new Uint8Array(await tb.arrayBuffer());
         wPhotoB64 = "j." + wB64UrlEncode(tbuf);
       } catch (e2) { wPhotoB64 = null; }
-      status.textContent = "Photo tayyar hai ✓ — yehi photo cover par lagegi aur link ke saath mehman tak jayegi.";
+      status.textContent = "Photo tayyar hai ✓, yehi photo cover par lagegi aur link ke saath mehman tak jayegi.";
       out.className = "result show";
       var b = await canvasBlob(cv, "image/jpeg", 0.9);
       var im = document.createElement("img"); im.className = "preview"; im.alt = "Couple photo with new background";
@@ -1339,7 +1339,7 @@ function initWedding(){
     });
   })();
   /* Cleanup layout (2026-11-19, Mazeen-approved plan): 5 collapsible qadam,
-     ikhtiyari hisse band. Sirf dikhawa badla hai — saare khane aur link ka
+     ikhtiyari hisse band. Sirf dikhawa badla hai, saare khane aur link ka
      format bilkul waisa hi hai, purane links chalte rahenge. */
   (function wSteps(){
     var steps = Array.prototype.slice.call(document.querySelectorAll(".wstep"));

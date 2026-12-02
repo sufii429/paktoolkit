@@ -1,8 +1,8 @@
 "use strict";
-/* ============ CONFIG — rates live here, edit in ONE place ============ */
+/* ============ CONFIG, rates live here, edit in ONE place ============ */
 /* Bijli: base tariff per S.R.O. 279(I)/2026 (NEPRA tariff kept unchanged for
    calendar 2026). Progressive slabs, Rs per unit. Rates are also editable
-   in the on-page rates table — that is deliberate, as upper-slab figures
+   in the on-page rates table, that is deliberate, as upper-slab figures
    can vary slightly between DISCO publications. */
 var BIJLI_CONFIG = {
   gstPercent: 18,
@@ -19,7 +19,7 @@ var BIJLI_CONFIG = {
 };
 /* Salary tax: Finance Act 2026 slabs for tax year 2026-27 (verified).
    Section 4AB surcharge: abolished for salaried individuals from tax
-   year 2026-27 — no surcharge is added for any income. */
+   year 2026-27, no surcharge is added for any income. */
 var TAX_CONFIG = {
   slabs: [
     {upTo:600000,    base:0,       rate:0,    over:0},
@@ -37,14 +37,14 @@ var TAX_CONFIG = {
 var ZAKAT_CONFIG = { nisab: 503529, rate: 0.025 };
 var MARLA_SQFT = 272.25; /* 1 Marla = 272.25 sq ft; 1 Kanal = 20 Marla; 1 Acre = 8 Kanal */
 
-/* ============ helpers (no HTML-string injection anywhere — textContent only) ============ */
+/* ============ helpers (no HTML-string injection anywhere, textContent only) ============ */
 function $(id){ return document.getElementById(id); }
 function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
 function fmt(n){ var r = Math.round(n); if (r === 0) r = 0; /* avoid "Rs -0" */ return "Rs " + r.toLocaleString("en-PK"); }
 function fmtN(n, d){ return n.toLocaleString("en-PK",{maximumFractionDigits:(d==null?2:d)}); }
 function el(tag, text){ var e = document.createElement(tag); if(text != null) e.textContent = text; return e; }
 function makeTable(container, headers, rows){
-  /* NOTE: does NOT clear the container — callers clear first, so a headline
+  /* NOTE: does NOT clear the container, callers clear first, so a headline
      appended before the table (e.g. exact age) survives. */
   var t = el("table"), thead = el("thead"), tr = el("tr");
   headers.forEach(function(h){ tr.appendChild(el("th", h)); });
@@ -58,15 +58,15 @@ function makeTable(container, headers, rows){
    its answer, progress or an error into one, screen readers announce it
    politely. The markup carries role="status" already; this net covers any
    region a page builds later. (Modern Web Guidance: one polite live region
-   whose content changes — a region that is merely shown is not announced.) */
+   whose content changes, a region that is merely shown is not announced.) */
 document.addEventListener("DOMContentLoaded", function(){
   document.querySelectorAll(".result, [id$='-status']").forEach(function(n){
     if (!n.hasAttribute("role")) n.setAttribute("role", "status");
     if (!n.hasAttribute("aria-live")) n.setAttribute("aria-live", "polite");
   });
   /* Numeric keyboards (audit fix 2, 2026-11-20): number fields without an
-     explicit inputmode get one — "decimal" when the step allows fractions,
-     otherwise "numeric" — plus an enterkeyhint. Markup carries these
+     explicit inputmode get one, "decimal" when the step allows fractions,
+     otherwise "numeric", plus an enterkeyhint. Markup carries these
      already; this net covers fields built later by page scripts. */
   document.querySelectorAll("input[type='number']").forEach(function(n){
     if (!n.hasAttribute("inputmode")) n.setAttribute("inputmode", (n.step && n.step.indexOf(".") >= 0) ? "decimal" : "numeric");
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 /* Subresource Integrity for CDN libraries (audit fix 3, 2026-11-20):
    sha384 hashes computed from the pinned release files themselves.
-   crossorigin="anonymous" is required — without it the browser fetches
+   crossorigin="anonymous" is required, without it the browser fetches
    no-cors and cannot verify a cross-origin script, so it would block it. */
 var SRI = {
   pdfLib: "sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI",
@@ -165,7 +165,7 @@ function renderBijliRates(){
   var cat = $("b-cat").value, box = $("b-rates"); if (!box) return;
   box.textContent = "";
   var t = el("table"), tb = el("tbody");
-  var hr = el("tr"); hr.appendChild(el("th","Slab (units)")); hr.appendChild(el("th","Rate (Rs/unit — editable)")); tb.appendChild(hr);
+  var hr = el("tr"); hr.appendChild(el("th","Slab (units)")); hr.appendChild(el("th","Rate (Rs/unit, editable)")); tb.appendChild(hr);
   var prev = 0;
   BIJLI_CONFIG.categories[cat].slabs.forEach(function(s, i){
     var tr = el("tr");
@@ -186,7 +186,7 @@ function initBijli(){
     var units = num("b-units"), cat = $("b-cat").value;
     if (!units || units <= 0){
       var out0 = $("b-result"); out0.className = "result show"; out0.textContent = "";
-      out0.appendChild(el("p", "Please enter the units consumed — a number above 0 (read it from your meter or your last bill)."));
+      out0.appendChild(el("p", "Please enter the units consumed, a number above 0 (read it from your meter or your last bill)."));
       return;
     }
     var overrides = BIJLI_CONFIG.categories[cat].slabs.map(function(s, i){ var f = $("b-rate-" + i); return f ? parseFloat(f.value) : s.rate; });
@@ -240,7 +240,7 @@ function initTax(){
     var big = el("div", "Tax per month: " + fmt(r.totalTax / 12)); big.className = "big"; out.appendChild(big);
     makeTable(out, ["Item","Amount"], [
       ["Annual salary", fmt(annual)],["Annual tax (base)", fmt(r.baseTax)],
-      ["Surcharge — Section 4AB (abolished for salaried individuals from tax year 2026-27)", fmt(0)],
+      ["Surcharge, Section 4AB (abolished for salaried individuals from tax year 2026-27)", fmt(0)],
       ["Total annual tax", fmt(r.totalTax)],["Take-home per year", fmt(takeAnnual)],
       ["Take-home per month", fmt(takeAnnual / 12)] ]);
   });
@@ -276,7 +276,7 @@ function initZakat(){
     var nisab = num("z-nisab") || ZAKAT_CONFIG.nisab;
     var r = computeZakat(assets, num("z-liab"), nisab);
     var out = $("z-result"); out.className = "result show"; out.textContent = "";
-    var big = el("div", r.reached ? "Zakat due: " + fmt(r.zakat) : "Nisab not reached — no Zakat due on these assets");
+    var big = el("div", r.reached ? "Zakat due: " + fmt(r.zakat) : "Nisab not reached, no Zakat due on these assets");
     big.className = "big"; out.appendChild(big);
     makeTable(out, ["Item","Amount"], [["Total assets", fmt(assets)],["Liabilities", fmt(num("z-liab"))],
       ["Net zakatable assets", fmt(r.net)],["Nisab used", fmt(nisab)],["Zakat at 2.5%", fmt(r.zakat)] ]);
@@ -297,11 +297,11 @@ function initCompress(){
     if (!f) { status.textContent = "Please choose an image first."; return; }
     var target = (num("c-target") || 200) * 1024;
     if (f.size <= target){
-      /* Already under the target — hand the original back untouched instead
+      /* Already under the target, hand the original back untouched instead
          of re-encoding it smaller for no reason (audit follow-up, 2026-11-10:
          a 9.3 KB photo with a 20 KB target was being squashed to 5 KB). */
       out.className = "result show";
-      out.appendChild(el("p", "Before: " + fmtN(f.size / 1024, 1) + " KB  →  After: " + fmtN(f.size / 1024, 1) + " KB — your image is already under the target, so it is kept exactly as it is (best quality)."));
+      out.appendChild(el("p", "Before: " + fmtN(f.size / 1024, 1) + " KB  →  After: " + fmtN(f.size / 1024, 1) + " KB, your image is already under the target, so it is kept exactly as it is (best quality)."));
       var pv0 = document.createElement("img"); pv0.className = "preview"; pv0.alt = "Compressed image preview";
       pv0.src = URL.createObjectURL(f); out.appendChild(pv0);
       out.appendChild(download(URL.createObjectURL(f), f.name));
@@ -319,7 +319,7 @@ function initCompress(){
         var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
         ctx.drawImage(img, 0, 0, cv.width, cv.height);
         /* Coarse quality sweep, then a short bisection inside the winning
-           bracket — lands much closer to the target than the old 0.07 steps
+           bracket, lands much closer to the target than the old 0.07 steps
            (20 KB target used to come out at 16.5 KB). */
         for (var q = 0.92; q >= 0.05; q -= 0.06){
           var b = await canvasBlob(cv, "image/jpeg", q);
@@ -347,10 +347,10 @@ function initCompress(){
 
 /* ============ 7. Passport Photo ============ */
 /* Background removal: the IMG.LY matting engine (@imgly/background-removal)
-   — a photo-grade segmentation model that keeps hair edges clean, which the
+  , a photo-grade segmentation model that keeps hair edges clean, which the
    lighter MediaPipe selfie model (built for video calls) could not (Mazeen's
    tests, 2026-11-09). The same engine as the Gemini-built maker he reviewed
-   and approved adopting. Runs 100% in the visitor's browser — the photo
+   and approved adopting. Runs 100% in the visitor's browser, the photo
    never leaves the device; the model downloads once from CDN (~40 MB) and
    is cached by the browser. Lazy-loaded via dynamic import on first removal
    only. The finished cut-out is cached per photo, so zoom changes and the
@@ -366,14 +366,14 @@ function loadImgly(){
 }
 function imglyConfig(onProgress){
   return {
-    model: "medium", /* 1.4.5 schema: "small" (44 MB) | "medium" (88 MB). Head-to-head on Mazeen's selfie, 2026-11-09: medium's hair edges are smooth and natural; small's are ragged with a pale fringe — medium stays live on his "whichever works better" instruction. */
+    model: "medium", /* 1.4.5 schema: "small" (44 MB) | "medium" (88 MB). Head-to-head on Mazeen's selfie, 2026-11-09: medium's hair edges are smooth and natural; small's are ragged with a pale fringe, medium stays live on his "whichever works better" instruction. */
     output: { format: "image/png", quality: 1 },
     progress: onProgress
   };
 }
 /* Intent preload (Mazeen's agreed jugaad, 2026-11-09): as soon as the visitor
    picks a photo or chooses a White/Blue background, warm the model in the
-   background with a slim % line, so "Make" feels instant — without forcing
+   background with a slim % line, so "Make" feels instant, without forcing
    an 88 MB download on every casual page view. */
 function warmImgly(onProgress){
   if (imglyWarmPromise) return imglyWarmPromise;
@@ -395,7 +395,7 @@ function imglyRemove(img, fileKey, statusEl){
     }).then(function(blob){
       return removeBackground(blob, imglyConfig(function(key, current, total){
         if (!statusEl) return;
-        if (key.indexOf("fetch") === 0 && total > 0) statusEl.textContent = "Downloading the AI model: " + Math.round(100 * current / total) + "% (first time only — then it stays cached)";
+        if (key.indexOf("fetch") === 0 && total > 0) statusEl.textContent = "Downloading the AI model: " + Math.round(100 * current / total) + "% (first time only, then it stays cached)";
         else statusEl.textContent = "Removing the background…";
       }));
     }).then(function(outBlob){
@@ -408,17 +408,17 @@ function imglyRemove(img, fileKey, statusEl){
           cctx2.drawImage(cut, 0, 0);
           URL.revokeObjectURL(u);
           /* Solidify the matte: the model sometimes leaves broad skin areas
-             (a bare shoulder) at mid alpha — composited they look like a blue
+             (a bare shoulder) at mid alpha, composited they look like a blue
              ghost, and a gentle curve cannot rescue alphas that low. Rule:
              a pixel DEEP inside the person (far from any background pixel)
-             with any real alpha is body — force it solid. Pixels near the
+             with any real alpha is body, force it solid. Pixels near the
              boundary keep a soft lift, so hair edges stay natural; genuine
              gaps (between curls, arm-to-torso) sit at ~0 alpha and stay open. */
           var W2 = cc.width, H2 = cc.height;
           var id = cctx2.getImageData(0, 0, W2, H2), dd = id.data;
           /* Morphological closing (dilate x2, then erode x2): seals thin
              zero-alpha channels the model cuts along wires/cords crossing
-             the body, and thin edge slivers — anything narrower than ~4px.
+             the body, and thin edge slivers, anything narrower than ~4px.
              Wide genuine gaps (between hair curls) and the silhouette's
              large shapes pass through unchanged. */
           var aIn = new Float32Array(W2 * H2), aTmp = new Float32Array(W2 * H2), aPass, pi, pj, pk;
@@ -474,7 +474,7 @@ function imglyRemove(img, fileKey, statusEl){
           /* Enclosed-pocket fill: tiny zero-alpha pockets fully surrounded by
              person (an armpit shadow the model zeroed) would otherwise print
              as blue holes inside the body. Fill ONLY small pockets whose own
-             photo colour is unlike the corner background colour — a genuine
+             photo colour is unlike the corner background colour, a genuine
              see-through gap shows the wall's colour and is left alone. */
           var cR = 0, cG = 0, cB = 0, cN = 0, bx, by2;
           var corners = [[0, 0], [W2 - 12, 0], [0, H2 - 12], [W2 - 12, H2 - 12]];
@@ -610,17 +610,17 @@ function solidifyCutout(cc){
 }
 
 /* ============ 7b. BiRefNet engine (primary) ============ */
-/* BiRefNet-lite (MIT) driven directly through ONNX Runtime Web — the engine
+/* BiRefNet-lite (MIT) driven directly through ONNX Runtime Web, the engine
    hunt's winner (Mazeen's phone tests, 2026-11-09): on his selfie its hair
    edges are clean where the imgly ISNet matte left a pale remnant over the
    crown. The fp32 export is used: the fp16 exports declare a float32 input
    anyway, and on WebGPU the fp16 graph returns a degenerate all-negative
-   mask on his phone's GPU — so execution order is WASM-first until/unless a
+   mask on his phone's GPU, so execution order is WASM-first until/unless a
    WebGPU+fp32 run is proven on real hardware (engine-test page, B2-G).
    A mask sanity check (foreground coverage) guards every run: a degenerate
    mask falls through to the next path, then to the imgly fallback.
    The 512 model's one-time download is ~190 MB; the bytes are kept in
-   Cache Storage (plain HTTP cache proved unreliable — his phone re-downloaded
+   Cache Storage (plain HTTP cache proved unreliable, his phone re-downloaded
    model files repeatedly during testing). Photo never leaves the device. */
 var BIREF_MODEL_URL = "https://huggingface.co/studioludens/birefnet-lite-512/resolve/main/onnx/model.onnx";
 var BIREF_CACHE_NAME = "paktoolkit-biref-v1";
@@ -641,7 +641,7 @@ function birefModelBytes(onProgress){
       var cache = await caches.open(BIREF_CACHE_NAME);
       var hit = await cache.match(BIREF_MODEL_URL);
       if (hit){ if (onProgress) onProgress(1, 1); return new Uint8Array(await hit.arrayBuffer()); }
-    } catch (e) { /* Cache Storage unavailable — plain fetch below */ }
+    } catch (e) { /* Cache Storage unavailable, plain fetch below */ }
     var res = await fetch(BIREF_MODEL_URL);
     if (!res.ok) throw new Error("model download failed (" + res.status + ")");
     var total = +res.headers.get("Content-Length") || 0, got = 0, chunks = [];
@@ -681,7 +681,7 @@ function birefInput(img, size){
 async function birefAlphaCanvas(img, statusEl){
   var ort = await loadOrt();
   var bytes = await birefModelBytes(function(got, total){
-    if (statusEl && total > 1) statusEl.textContent = "Downloading the AI model: " + Math.round(100 * got / total) + "% (first time only — then it stays on your device)";
+    if (statusEl && total > 1) statusEl.textContent = "Downloading the AI model: " + Math.round(100 * got / total) + "% (first time only, then it stays on your device)";
   });
   var size = 512, lastErr = null;
   for (var e = 0; e < BIREF_EPS.length; e++){
@@ -751,11 +751,11 @@ function initPassport(){
     var wantsBg = !$("p-bg") || $("p-bg").value !== "keep";
     if (!hasFile && !wantsBg) return;
     preEl.style.display = "";
-    if (!birefWarmPromise) preEl.textContent = "AI tayyar ho raha hai — model is downloading in the background; set your photo and zoom meanwhile…";
+    if (!birefWarmPromise) preEl.textContent = "AI tayyar ho raha hai, model is downloading in the background; set your photo and zoom meanwhile…";
     warmBiref(function(got, total){
-      if (total > 1 && !smartCutout) preEl.textContent = "AI tayyar ho raha hai — model download: " + Math.round(100 * got / total) + "% (first time only)";
+      if (total > 1 && !smartCutout) preEl.textContent = "AI tayyar ho raha hai, model download: " + Math.round(100 * got / total) + "% (first time only)";
     });
-    birefWarmPromise.then(function(){ if (!smartCutout) preEl.textContent = "AI is ready ✓ — your photo will now process right away."; });
+    birefWarmPromise.then(function(){ if (!smartCutout) preEl.textContent = "AI is ready ✓, your photo will now process right away."; });
   }
   if ($("p-file")) $("p-file").addEventListener("change", warm);
   if ($("p-bg")) $("p-bg").addEventListener("change", warm);
@@ -777,7 +777,7 @@ function initPassport(){
       if (bgMode === "keep"){
         ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, 413, 531);
       } else {
-        status.textContent = "Removing the background with AI — the first time, the model downloads once (about 190 MB, Wi-Fi recommended), then every photo is instant…";
+        status.textContent = "Removing the background with AI, the first time, the model downloads once (about 190 MB, Wi-Fi recommended), then every photo is instant…";
         try {
           var cutout = await removeBgSmart(img, f.name + ":" + f.size + ":" + f.lastModified, status);
           var cw2 = cutout.width / zoom, ch2 = cw2 / ratio;
@@ -796,7 +796,7 @@ function initPassport(){
       passportCanvas = cv;
       cv.className = "preview"; out.appendChild(cv);
       var b = await canvasBlob(cv, "image/jpeg", 0.95);
-      out.appendChild(el("p", "Passport size: 35 × 45 mm (413 × 531 px at 300 DPI)" + (bgMode !== "keep" && !failMsg ? " — background replaced by the AI matting model: clean hair edges, works on busy backgrounds too." : "")));
+      out.appendChild(el("p", "Passport size: 35 × 45 mm (413 × 531 px at 300 DPI)" + (bgMode !== "keep" && !failMsg ? ", background replaced by the AI matting model: clean hair edges, works on busy backgrounds too." : "")));
       out.appendChild(download(URL.createObjectURL(b), "passport-photo.jpg"));
       status.textContent = failMsg; /* keep a removal-failure note visible instead of wiping it */
     } catch(e){ status.textContent = "That file could not be read as an image."; }
@@ -863,7 +863,7 @@ function initMerge(){
       var bytes = await merged.save();
       status.textContent = "Merged " + files.length + " files.";
       out.appendChild(download(URL.createObjectURL(new Blob([bytes], {type: "application/pdf"})), "merged.pdf"));
-    } catch(e){ status.textContent = "Sorry — the PDF library or a file failed to load. Check your connection and that every file is a valid PDF, then try again."; status.className = "err"; }
+    } catch(e){ status.textContent = "Sorry, the PDF library or a file failed to load. Check your connection and that every file is a valid PDF, then try again."; status.className = "err"; }
   });
 }
 
@@ -884,7 +884,7 @@ function initSplit(){
     var f = $("sp-file").files[0], status = $("sp-status"), out = $("sp-result");
     out.textContent = ""; status.textContent = "";
     if (!f) { status.textContent = "Please choose a PDF file first."; return; }
-    status.textContent = "File: " + f.name + " — loading the PDF library…";
+    status.textContent = "File: " + f.name + ", loading the PDF library…";
     try {
       var PDFLib = await loadPdfLib();
       var doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
@@ -896,7 +896,7 @@ function initSplit(){
       var bytes = await nd.save();
       status.textContent = "Extracted " + idx.length + " page(s).";
       out.appendChild(download(URL.createObjectURL(new Blob([bytes], {type: "application/pdf"})), "extracted-pages.pdf"));
-    } catch(e){ status.textContent = "Sorry — the PDF library or file failed to load. Check your connection and that the file is a valid PDF."; status.className = "err"; }
+    } catch(e){ status.textContent = "Sorry, the PDF library or file failed to load. Check your connection and that the file is a valid PDF."; status.className = "err"; }
   });
 }
 
@@ -907,7 +907,7 @@ function initJpgPdf(){
     var files = $("j-files").files, status = $("j-status"), out = $("j-result");
     out.textContent = ""; status.textContent = "";
     if (!files.length) { status.textContent = "Please choose one or more images."; return; }
-    status.textContent = "Images: " + Array.prototype.map.call(files, function(f){ return f.name; }).join(", ") + " — loading the PDF library…";
+    status.textContent = "Images: " + Array.prototype.map.call(files, function(f){ return f.name; }).join(", ") + ", loading the PDF library…";
     try {
       var PDFLib = await loadPdfLib();
       var doc = await PDFLib.PDFDocument.create();
@@ -920,13 +920,13 @@ function initJpgPdf(){
       var bytes = await doc.save();
       status.textContent = "Created a PDF with " + files.length + " page(s).";
       out.appendChild(download(URL.createObjectURL(new Blob([bytes], {type: "application/pdf"})), "images-to-pdf.pdf"));
-    } catch(e){ status.textContent = "Sorry — the PDF library or an image failed to load. JPG and PNG images work best."; status.className = "err"; }
+    } catch(e){ status.textContent = "Sorry, the PDF library or an image failed to load. JPG and PNG images work best."; status.className = "err"; }
   });
   $("pj-go").addEventListener("click", async function(){
     var f = $("pj-file").files[0], status = $("pj-status"), out = $("pj-result");
     out.textContent = ""; status.textContent = "";
     if (!f) { status.textContent = "Please choose a PDF file first."; return; }
-    status.textContent = "File: " + f.name + " — loading the PDF reader…";
+    status.textContent = "File: " + f.name + ", loading the PDF reader…";
     try {
       await loadScript(PDFJS_URL, SRI.pdfJs);
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
@@ -939,7 +939,7 @@ function initJpgPdf(){
         var b = await canvasBlob(cv, "image/jpeg", 0.92);
         out.appendChild(download(URL.createObjectURL(b), "page-" + pno + ".jpg"));
       }
-    } catch(e){ status.textContent = "Sorry — the PDF reader failed to load, or the file is not a valid PDF. Check your connection and try again."; status.className = "err"; }
+    } catch(e){ status.textContent = "Sorry, the PDF reader failed to load, or the file is not a valid PDF. Check your connection and try again."; status.className = "err"; }
   });
 }
 
@@ -1102,7 +1102,7 @@ function initPdfEditor(){
     });
     (state.adds[pno] || []).forEach(function(rec){ ov.appendChild(addSpan(pno, rec)); });
     $("pe-note").textContent = any ? "" :
-      "This page has no selectable text — it looks like a scanned image. OCR editing for scanned pages is not available in this tool yet.";
+      "This page has no selectable text, it looks like a scanned image. OCR editing for scanned pages is not available in this tool yet.";
     updateExportNote();
   }
 
@@ -1119,7 +1119,7 @@ function initPdfEditor(){
     span.style.fontFamily = famCss(rec.fam);
     span.style.fontWeight = rec.bold ? "700" : "400";
     span.style.color = rec.color;
-    span.title = "Your added text — click to edit, clear it to remove";
+    span.title = "Your added text, click to edit, clear it to remove";
     span.addEventListener("mousedown", function(e){ if (state.adding) return; e.preventDefault(); });
     span.addEventListener("click", function(e){
       if (state.adding) return;
@@ -1189,7 +1189,7 @@ function initPdfEditor(){
       await showPage(1);
       status("Click any line of text to edit it, or use + Add text. When you are done, press Download edited PDF.");
     } catch (e) {
-      status("Sorry — that file could not be opened as a PDF. If it is password-protected, remove the password first and try again.", true);
+      status("Sorry, that file could not be opened as a PDF. If it is password-protected, remove the password first and try again.", true);
     }
   });
 
@@ -1236,9 +1236,9 @@ function initPdfEditor(){
       var blob = new Blob([outBytes], { type: "application/pdf" });
       var out = $("pe-result"); out.textContent = "";
       out.appendChild(download(URL.createObjectURL(blob), (state.name || "document") + "-edited.pdf"));
-      status("Done — your edited PDF is ready below. Your original file was not changed.");
+      status("Done, your edited PDF is ready below. Your original file was not changed.");
     } catch (e) {
-      status("Sorry — the edited PDF could not be written. Try a smaller file, or check that the original opens normally.", true);
+      status("Sorry, the edited PDF could not be written. Try a smaller file, or check that the original opens normally.", true);
     }
   }
   window.__peExport = peExport;
@@ -1279,7 +1279,7 @@ function initAge(){
 }
 
 /* ============ 13. WhatsApp Link Maker ============ */
-/* [name, dial code] — Pakistan first (the default), then alphabetical.
+/* [name, dial code], Pakistan first (the default), then alphabetical.
    The select is filled from this list; the page itself carries no options. */
 var WA_COUNTRIES = [
   ["Pakistan", "92"], ["Afghanistan", "93"], ["Albania", "355"], ["Algeria", "213"],
@@ -1310,7 +1310,7 @@ var WA_COUNTRIES = [
 /* Clean a typed number into full international digits for wa.me:
    digits only; a leading 00 is an international call prefix; if the digits
    already start with the selected country code, keep them; otherwise treat
-   the input as a local number — drop its trunk 0(s) and prepend the code. */
+   the input as a local number, drop its trunk 0(s) and prepend the code. */
 function waFullNumber(cc, raw){
   var d = (raw || "").replace(/\D/g, "");
   if (!d) return "";
@@ -1344,7 +1344,7 @@ function initWhatsapp(){
     if (!text || text === paintedFor) return;
     loadQrGen().then(function(){ paintQr(text); }).catch(function(){
       var note = $("wa-qr-note");
-      if (note) note.textContent = "The QR code could not be loaded (check your connection) — the link and buttons above work without it.";
+      if (note) note.textContent = "The QR code could not be loaded (check your connection), the link and buttons above work without it.";
     });
   }
   function currentLink(){
@@ -1359,8 +1359,8 @@ function initWhatsapp(){
     if (!link) {
       out.className = "result";
       hint.textContent = $("wa-num").value.trim()
-        ? "That number looks too short or too long — check the country and the number."
-        : "Pick your country and type the number — your link and QR code appear here instantly. Spaces, dashes and a starting 0 are cleaned automatically.";
+        ? "That number looks too short or too long, check the country and the number."
+        : "Pick your country and type the number, your link and QR code appear here instantly. Spaces, dashes and a starting 0 are cleaned automatically.";
       return;
     }
     hint.textContent = "";
@@ -1374,12 +1374,12 @@ function initWhatsapp(){
   $("wa-copy").addEventListener("click", function(){
     var link = currentLink(); if (!link) return;
     var note = $("wa-note");
-    function done(){ note.textContent = "Link copied — paste it in your Instagram bio, Facebook page, website or anywhere else."; }
+    function done(){ note.textContent = "Link copied, paste it in your Instagram bio, Facebook page, website or anywhere else."; }
     function fallback(){
       var t = document.createElement("textarea");
       t.value = link; document.body.appendChild(t); t.select();
       try { document.execCommand("copy"); done(); }
-      catch (e) { note.textContent = "Copy did not work here — long-press the link above to copy it."; }
+      catch (e) { note.textContent = "Copy did not work here, long-press the link above to copy it."; }
       document.body.removeChild(t);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, fallback);
@@ -1425,7 +1425,7 @@ function initInvoice(){
   function cur(){ return INV_CUR[$("inv-cur").value] || INV_CUR.PKR; }
   function money(v){ var c = cur(); return c.sym + v.toLocaleString(c.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function prettyDate(v){
-    if (!v) return "—";
+    if (!v) return "-";
     var p = v.split("-"); if (p.length !== 3) return v;
     var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
@@ -1464,7 +1464,7 @@ function initInvoice(){
       var amt = qty * rate; sub += amt;
       row.querySelector(".inv-amt").textContent = money(amt);
       var tr = el("tr");
-      tr.appendChild(el("td", desc || "—"));
+      tr.appendChild(el("td", desc || "-"));
       var qTd = el("td", qty % 1 === 0 ? String(qty) : fmtN(qty, 2)); qTd.className = "num";
       var rTd = el("td", money(rate)); rTd.className = "num";
       var aTd = el("td", money(amt)); aTd.className = "num";
@@ -1487,7 +1487,7 @@ function initInvoice(){
     $("inv-p-words").textContent = invWords(whole) + " " + cur().name + (frac ? " and " + invWords(frac) + " " + cur().sub : "") + " Only";
     $("inv-p-from").textContent = $("inv-from").value.trim() || "Your Business Name";
     $("inv-p-to").textContent = $("inv-to").value.trim() || "Client Name";
-    $("inv-p-no").textContent = $("inv-no").value.trim() || "—";
+    $("inv-p-no").textContent = $("inv-no").value.trim() || "-";
     $("inv-p-issue").textContent = prettyDate($("inv-issue").value);
     $("inv-p-due").textContent = prettyDate($("inv-due").value);
     var notes = $("inv-notes").value.trim();
@@ -1542,11 +1542,11 @@ function initEmailSig(){
   });
   $("es-copy").addEventListener("click", function(){
     var html = $("es-html").value, note = $("es-note");
-    function done(){ note.textContent = "Signature HTML copied — paste it into your email app's signature settings."; }
+    function done(){ note.textContent = "Signature HTML copied, paste it into your email app's signature settings."; }
     function fallback(){
       $("es-html").select();
       try { document.execCommand("copy"); done(); }
-      catch (e) { note.textContent = "Copy did not work here — select the HTML box above and copy it by hand."; }
+      catch (e) { note.textContent = "Copy did not work here, select the HTML box above and copy it by hand."; }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(html).then(done, fallback);
     else fallback();
@@ -1560,12 +1560,12 @@ function buildUtmLink(base, p){
   var raw = (base || "").trim();
   if (!raw) return { ok: false, error: "Pehle apna link likhein." };
   var u;
-  try { u = new URL(raw); } catch (e) { return { ok: false, error: "Ye link theek nahi lagta — poora link likhein, masalan https://example.com/page" }; }
+  try { u = new URL(raw); } catch (e) { return { ok: false, error: "Ye link theek nahi lagta, poora link likhein, masalan https://example.com/page" }; }
   if (u.protocol !== "http:" && u.protocol !== "https:")
     return { ok: false, error: "Sirf http ya https wala link chalta hai." };
-  if (!p.source) return { ok: false, error: "utm_source khali hai — batayein visit kahan se aayega (masalan facebook)." };
-  if (!p.medium) return { ok: false, error: "utm_medium khali hai — channel batayein (masalan social)." };
-  if (!p.campaign) return { ok: false, error: "utm_campaign khali hai — campaign ka naam likhein (masalan eid-offer)." };
+  if (!p.source) return { ok: false, error: "utm_source khali hai, batayein visit kahan se aayega (masalan facebook)." };
+  if (!p.medium) return { ok: false, error: "utm_medium khali hai, channel batayein (masalan social)." };
+  if (!p.campaign) return { ok: false, error: "utm_campaign khali hai, campaign ka naam likhein (masalan eid-offer)." };
   u.searchParams.set("utm_source", p.source);
   u.searchParams.set("utm_medium", p.medium);
   u.searchParams.set("utm_campaign", p.campaign);
@@ -1601,12 +1601,12 @@ function initCampaignLink(){
   $("cb-copy").addEventListener("click", function(){
     if (!lastUrl) return;
     var note = $("cb-note");
-    function done(){ note.textContent = "Tagged link copied — share karein jahan chahen."; }
+    function done(){ note.textContent = "Tagged link copied, share karein jahan chahen."; }
     function fallback(){
       var t = document.createElement("textarea");
       t.value = lastUrl; document.body.appendChild(t); t.select();
       try { document.execCommand("copy"); done(); }
-      catch (e) { note.textContent = "Copy nahi ho saka — upar wala link lambi press karke copy karein."; }
+      catch (e) { note.textContent = "Copy nahi ho saka, upar wala link lambi press karke copy karein."; }
       document.body.removeChild(t);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastUrl).then(done, fallback);
@@ -1702,7 +1702,7 @@ function initMeetingOverlap(){
     out.textContent = "";
     if (chosen.length < 2){
       out.className = "result show";
-      out.appendChild(el("p", "Kam az kam do sheher chunein — overlap do ya zyada zones ke darmiyan nikalta hai."));
+      out.appendChild(el("p", "Kam az kam do sheher chunein, overlap do ya zyada zones ke darmiyan nikalta hai."));
       return;
     }
     var r = mtCompute(chosen, dateEl.value);
@@ -1767,9 +1767,9 @@ function initCV(){
   function addExp(v){
     v = v || {};
     var row = el("div"); row.className = "cv-row";
-    row.appendChild(mkInput("cv-exp-role", "Role — e.g. Medical Representative", v.role));
-    row.appendChild(mkInput("cv-exp-co", "Company — e.g. ABC Pharmaceuticals", v.co));
-    row.appendChild(mkInput("cv-exp-dur", "Duration — e.g. Jan 2022 – Present", v.dur));
+    row.appendChild(mkInput("cv-exp-role", "Role, e.g. Medical Representative", v.role));
+    row.appendChild(mkInput("cv-exp-co", "Company, e.g. ABC Pharmaceuticals", v.co));
+    row.appendChild(mkInput("cv-exp-dur", "Duration, e.g. Jan 2022 – Present", v.dur));
     row.appendChild(mkInput("cv-exp-det", "One line about the work (optional)", v.det));
     var del = el("button", "✕ Remove"); del.type = "button"; del.className = "cv-del";
     del.addEventListener("click", function(){ row.remove(); refreshDel(); update(); });
@@ -1778,9 +1778,9 @@ function initCV(){
   function addEdu(v){
     v = v || {};
     var row = el("div"); row.className = "cv-row";
-    row.appendChild(mkInput("cv-edu-deg", "Degree — e.g. BSc, Pharm-D, MBA", v.deg));
-    row.appendChild(mkInput("cv-edu-inst", "Institute — e.g. University of the Punjab", v.inst));
-    row.appendChild(mkInput("cv-edu-year", "Year — e.g. 2021", v.year));
+    row.appendChild(mkInput("cv-edu-deg", "Degree, e.g. BSc, Pharm-D, MBA", v.deg));
+    row.appendChild(mkInput("cv-edu-inst", "Institute, e.g. University of the Punjab", v.inst));
+    row.appendChild(mkInput("cv-edu-year", "Year, e.g. 2021", v.year));
     var del = el("button", "✕ Remove"); del.type = "button"; del.className = "cv-del";
     del.addEventListener("click", function(){ row.remove(); refreshDel(); update(); });
     row.appendChild(del); eduBox.appendChild(row); refreshDel();
@@ -1842,11 +1842,11 @@ function initCV(){
     if (modern && d.summary){ var sm = sec(main, "Profile"); sm.appendChild(el("p", d.summary)); }
     if (d.exp.length){
       var s1 = sec(main, "Experience");
-      d.exp.forEach(function(e){ entry(s1, [e.role, e.co].filter(Boolean).join(" — ") || "Role — Company", e.dur, e.det); });
+      d.exp.forEach(function(e){ entry(s1, [e.role, e.co].filter(Boolean).join(", ") || "Role, Company", e.dur, e.det); });
     }
     if (d.edu.length){
       var s2 = sec(main, "Education");
-      d.edu.forEach(function(e){ entry(s2, [e.deg, e.inst].filter(Boolean).join(" — ") || "Degree — Institute", e.year, ""); });
+      d.edu.forEach(function(e){ entry(s2, [e.deg, e.inst].filter(Boolean).join(", ") || "Degree, Institute", e.year, ""); });
     }
     if (!modern){
       if (d.skills.length){ var s3 = sec(main, "Skills"); s3.appendChild(el("p", d.skills.join("  ·  "))); }
@@ -1910,7 +1910,7 @@ function initCV(){
   }
   async function makePdf(){
     var note = $("cv-note"), d = data();
-    if (!d.name){ note.textContent = "Pehle apna naam likhein — CV par sab se pehle naam hi aata hai."; $("cv-name").focus(); return; }
+    if (!d.name){ note.textContent = "Pehle apna naam likhein, CV par sab se pehle naam hi aata hai."; $("cv-name").focus(); return; }
     note.textContent = "PDF ban raha hai…";
     try {
       var PDFLib = await loadPdfLib();
@@ -2022,22 +2022,22 @@ function initCV(){
       var a = el("a"); a.href = URL.createObjectURL(blob);
       a.download = (d.name || "CV").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") + "-CV.pdf";
       document.body.appendChild(a); a.click(); a.remove();
-      note.textContent = "Your CV PDF is downloading. Send it with your application — and see today's jobs on MrJobs (link below the form).";
+      note.textContent = "Your CV PDF is downloading. Send it with your application, and see today's jobs on MrJobs (link below the form).";
       subscribeNl(d, note);
     } catch (e) {
-      note.textContent = "PDF nahi ban saka — apna internet check karke dobara koshish karein (the PDF library loads online the first time).";
+      note.textContent = "PDF nahi ban saka, apna internet check karke dobara koshish karein (the PDF library loads online the first time).";
     }
   }
   function subscribeNl(d, note){
     if (!$("cv-newsletter") || !$("cv-newsletter").checked) return;
-    if (!d.email){ note.textContent += " Newsletter ke liye email bhi likhna tha — is dafa sirf CV download hua hai."; return; }
+    if (!d.email){ note.textContent += " Newsletter ke liye email bhi likhna tha, is dafa sirf CV download hua hai."; return; }
     fetch("https://formsubmit.co/ajax/mrjobs.top@gmail.com", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ name: d.name, email: d.email, area: d.city || "-", _subject: "New MrJobs Weekly subscriber", _template: "table" })
     }).then(function(r){
-      note.textContent += r.ok ? " Aap MrJobs Weekly mein subscribe bhi ho gaye hain — har haftay nayi jobs email par milengi." : " (Newsletter subscribe nahi ho saka — mrjobs.top par ja kar subscribe kar lein.)";
+      note.textContent += r.ok ? " Aap MrJobs Weekly mein subscribe bhi ho gaye hain, har haftay nayi jobs email par milengi." : " (Newsletter subscribe nahi ho saka, mrjobs.top par ja kar subscribe kar lein.)";
     }).catch(function(){
-      note.textContent += " (Newsletter subscribe nahi ho saka — mrjobs.top par ja kar subscribe kar lein.)";
+      note.textContent += " (Newsletter subscribe nahi ho saka, mrjobs.top par ja kar subscribe kar lein.)";
     });
   }
   /* ---------- wiring ---------- */
@@ -2077,7 +2077,7 @@ function initCV(){
     addExp({ role: "Trainee Medical Representative", co: "XYZ Labs", dur: "Jun 2021 – Dec 2021", det: "Completed product and selling-skills training; supported senior team in Faisalabad city." });
     addEdu({ deg: "BSc (Zoology, Botany, Chemistry)", inst: "Government College University, Faisalabad", year: "2021" });
     update();
-    $("cv-note").textContent = "Yeh aik sample hai — apni maloomat se badal lein, CV khud update hota jayega.";
+    $("cv-note").textContent = "Yeh aik sample hai, apni maloomat se badal lein, CV khud update hota jayega.";
   });
   addExp(); addEdu(); update();
 }
