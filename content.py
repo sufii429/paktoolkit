@@ -18,12 +18,12 @@ CATEGORIES = {
     "pdf-tools": {
         "name": "PDF Tools",
         "icon": "📄",
-        "intro": "Merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
-        "tools": ["merge-pdf", "split-pdf", "jpg-to-pdf"],
+        "intro": "Edit, merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
+        "tools": ["pdf-editor", "merge-pdf", "split-pdf", "jpg-to-pdf"],
         "body": [
             "Your documents never leave your device. Most PDF websites work by uploading your file to their server, doing the job there and sending the result back — which means a copy of your document sits on a stranger's computer. PakToolkit is built the other way round: the PDF libraries (pdf-lib and pdf.js) load into your browser and do all the work on your own phone or computer. A bank statement, a CNIC scan, a degree or a signed contract is never transmitted to us, never stored anywhere, and cannot be seen by anyone else. Close the tab and everything is gone.",
-            "Which tool do you need? Use Merge PDF when a job portal, university or embassy asks for one single file — combine your CNIC, degrees and experience letters into a single upload instead of fighting with separate attachments. Use Split PDF when you only need a few pages out of a long document — two pages of a bank statement, or one certificate out of a combined scan. Use JPG to PDF when your documents exist as photos: photograph each page with your phone, turn the pictures into one clean PDF, and send or upload that instead of loose images.",
-            "All three tools are free, with no sign-up, no watermark and no page-count limit. The only limit is your device's memory: ordinary application documents of a few megabytes merge, split and convert in seconds, even on an older phone.",
+            "Which tool do you need? Use the PDF Editor when the words themselves need changing — fix a name, a date or an amount in a text PDF without re-making the whole document. Use Merge PDF when a job portal, university or embassy asks for one single file — combine your CNIC, degrees and experience letters into a single upload instead of fighting with separate attachments. Use Split PDF when you only need a few pages out of a long document — two pages of a bank statement, or one certificate out of a combined scan. Use JPG to PDF when your documents exist as photos: photograph each page with your phone, turn the pictures into one clean PDF, and send or upload that instead of loose images.",
+            "All of these tools are free, with no sign-up, no watermark and no page-count limit. The only limit is your device's memory: ordinary application documents of a few megabytes merge, split and convert in seconds, even on an older phone.",
         ],
         "faqs": [
             ("Are my PDF files uploaded to your server?", "No. There is no upload at all — the tools run as JavaScript inside your browser, on your device. Your PDFs are never sent to PakToolkit or anywhere else."),
@@ -290,6 +290,41 @@ TOOLS["image-converter"] = _tool(
      ("Is there a file size limit?", "There is no server limit because nothing is uploaded. Very large images (50 MP+) may be slow on older phones."),
      ("Are my images uploaded?", "No. Conversion happens in your browser; your files never leave your device.")],
     False)
+
+TOOLS["pdf-editor"] = _tool(
+    "pdf-editor", "pdf-tools", "PDF Editor", "\u270f\ufe0f",
+    "Click any text in a PDF and change it — privately, in your browser.",
+    "Edit PDF online free — click the text inside your PDF and change it in place: fix a name, a date or an amount without re-making the whole document. This free PDF editor works on text-based PDFs, matches the original font size and colour as closely as possible, and also lets you add new text anywhere on the page. Like every PakToolkit tool, it runs 100% in your browser — your document is never uploaded to a server, and nothing is saved anywhere.",
+    """
+<label for="pe-file">Choose a PDF file</label>
+<input id="pe-file" type="file" accept="application/pdf">
+<div id="pe-bar" class="pe-bar" hidden>
+<button class="btn" id="pe-prev" type="button">&larr; Prev</button>
+<span id="pe-pageno"></span>
+<button class="btn" id="pe-next" type="button">Next &rarr;</button>
+<button class="btn" id="pe-add" type="button">+ Add text</button>
+<label>Font <select id="pe-font"><option value="helv">Helvetica (sans)</option><option value="times">Times (serif)</option><option value="courier">Courier (mono)</option></select></label>
+<label>Size <input id="pe-size" type="number" value="14" min="6" max="96" style="width:64px"></label>
+<label>Colour <input id="pe-color" type="color" value="#000000"></label>
+<label><input type="checkbox" id="pe-bold"> Bold</label>
+</div>
+<div id="pe-wrap" class="pe-wrap" hidden><canvas id="pe-canvas"></canvas><div id="pe-overlay" class="pe-overlay"></div></div>
+<p id="pe-note" class="small"></p>
+<button class="btn" id="pe-export" type="button" hidden>Download edited PDF</button>
+<p id="pe-status"></p>
+<div id="pe-result"></div>
+""",
+    ["Choose the PDF you want to edit — it opens right here on the page; nothing is uploaded.",
+     "Click any line of text to change it. Use + Add text, then click anywhere on the page, to write something new.",
+     "Move between pages with Prev / Next, make all your changes, then press Download edited PDF."],
+    "When you open a PDF, an open-source reader (PDF.js) loads in your browser and reads the page: every line of real text, its position, its font name and size. The colour of each line is sampled from the rendered page. When you change a line, the editor covers the old text with a patch in the page's own background colour and writes your new text over it at the same size, in the closest matching standard font (the Helvetica, Times or Courier family) and the sampled colour, using the pdf-lib library. Added text is written the same way, with the font, size and colour you picked. Everything happens on your device — the file never leaves it.",
+    "Example: an application form PDF prints your name as 'Mohammad Sufyan' when it should be 'Muhammad Sufyan' — click the name, correct it, and download the fixed PDF.",
+    [("Is my PDF uploaded to a server?", "No. The editor runs entirely in your browser — your file never leaves your device, and nothing you type is stored or sent anywhere."),
+     ("Will the edited text look exactly like the original font?", "Very close, but not identical. The editor reads the original font's name, size and colour and writes the new text in the closest matching standard font at the same size and colour. On most documents the change is hard to spot, but it is a close match — not the document's original embedded font."),
+     ("Can I edit a scanned PDF?", "Not yet. A scanned page is a photograph — it has no real text inside to click. This editor works on PDFs with selectable text, and it will tell you when a page has no text. OCR editing for scanned PDFs is planned for this tool."),
+     ("Can I add new text, or only change existing text?", "Both. Click existing text to change it, or press + Add text and click anywhere on the page to place new text with your choice of font, size and colour.")],
+    "Edits are written into a new PDF — your original file is never changed. Edited passages use the closest standard font, so check the downloaded result before using it for official purposes. Very large PDFs can be slow on phones.",
+)
 
 TOOLS["merge-pdf"] = _tool(
     "merge-pdf", "pdf-tools", "Merge PDF", "📎",

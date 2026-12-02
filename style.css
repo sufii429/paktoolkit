@@ -254,3 +254,16 @@ details.wsub summary{font-size:.95rem}
 .reqtable{width:100%;border-collapse:collapse;margin:10px 0 14px;background:var(--card)}
 .reqtable th,.reqtable td{border:2.5px solid var(--ink);padding:9px 11px;text-align:left;font-size:.94rem;vertical-align:top}
 .reqtable th{font-family:Archivo,Inter,sans-serif;font-weight:800;width:42%}
+
+/* PDF Editor */
+.pe-wrap{position:relative;margin:12px 0;border:2.5px solid var(--ink);background:#fff;overflow:auto;line-height:0}
+.pe-wrap canvas{display:block}
+.pe-overlay{position:absolute;inset:0}
+.pe-item{position:absolute;color:transparent;cursor:text;white-space:pre;padding:0 1px;border:1px dashed transparent;font-style:normal}
+.pe-item:hover{border-color:var(--green);background:rgba(11,81,54,.10)}
+.pe-item.pe-edited{border-color:#B3261E;background:rgba(245,168,0,.20)}
+.pe-item.pe-editing{border:2px solid var(--ink);z-index:6;outline:none;min-width:34px}
+.pe-item.pe-added{background:rgba(255,255,255,.78);border:1px dashed var(--green)}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.pe-bar label{display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:600}
+.pe-bar .pe-add-on{background:var(--marigold)}

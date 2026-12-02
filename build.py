@@ -189,9 +189,10 @@ def faq_html(faqs):
     return "\n".join(parts)
 
 TOPICAL = {
+    "pdf-editor": ["merge-pdf", "jpg-to-pdf", "split-pdf", "image-compressor-to-kb"],
     "image-compressor-to-kb": ["passport-size-photo-maker", "merge-pdf", "jpg-to-pdf"],
-    "merge-pdf": ["jpg-to-pdf", "split-pdf", "image-compressor-to-kb"],
-    "jpg-to-pdf": ["merge-pdf", "split-pdf", "image-compressor-to-kb"],
+    "merge-pdf": ["pdf-editor", "jpg-to-pdf", "split-pdf", "image-compressor-to-kb"],
+    "jpg-to-pdf": ["pdf-editor", "merge-pdf", "split-pdf", "image-compressor-to-kb"],
     "split-pdf": ["merge-pdf", "jpg-to-pdf"],
     "passport-size-photo-maker": ["image-compressor-to-kb", "cv-maker", "image-converter"],
     "cv-maker": ["passport-size-photo-maker", "image-compressor-to-kb"],

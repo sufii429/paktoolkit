@@ -99,6 +99,13 @@ function loadPdfLib(){
   if (window.PDFLib) return Promise.resolve(window.PDFLib);
   return loadScript(PDFLIB_URL, SRI.pdfLib).then(function(){ return window.PDFLib; });
 }
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return loadScript(PDFJS_URL, SRI.pdfJs).then(function(){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    return window.pdfjsLib;
+  });
+}
 var QRGEN_URL = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
 function loadQrGen(){
   if (window.qrcode) return Promise.resolve(window.qrcode);
@@ -934,6 +941,308 @@ function initJpgPdf(){
       }
     } catch(e){ status.textContent = "Sorry — the PDF reader failed to load, or the file is not a valid PDF. Check your connection and try again."; status.className = "err"; }
   });
+}
+
+
+/* ============ 11B. PDF Editor (text PDFs; OCR for scans comes later) ============ */
+function peMapFont(fontName){
+  var n = (fontName || "").toLowerCase(), fam = "helv";
+  if (n.indexOf("times") >= 0 || n.indexOf("serif") >= 0 || n.indexOf("georgia") >= 0 ||
+      n.indexOf("garamond") >= 0 || n.indexOf("roman") >= 0) fam = "times";
+  else if (n.indexOf("courier") >= 0 || n.indexOf("mono") >= 0) fam = "courier";
+  return { fam: fam, bold: n.indexOf("bold") >= 0, italic: n.indexOf("italic") >= 0 || n.indexOf("oblique") >= 0 };
+}
+function peHexToRgb01(hex){
+  var h = (hex || "#000000").replace("#", "");
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var v = parseInt(h, 16);
+  return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+}
+function peRgbToHex(r, g, b){
+  function p(x){ var t = Math.max(0, Math.min(255, Math.round(x))).toString(16); return t.length < 2 ? "0" + t : t; }
+  return "#" + p(r) + p(g) + p(b);
+}
+/* Sample the rendered page around a text line: the most common colour in the
+   box is the background; the average of the pixels far from it is the ink. */
+function peSampleColours(ctx, vp, rec, scale, dpr){
+  try {
+    var x0 = Math.max(0, Math.floor(rec.x * scale * dpr));
+    var w = Math.max(2, Math.floor((rec.width || rec.size * 4) * scale * dpr));
+    var baseY = (vp.height - rec.y * scale) * dpr;
+    var y0 = Math.max(0, Math.floor(baseY - rec.size * 1.05 * scale * dpr));
+    var h = Math.max(2, Math.floor(rec.size * 1.35 * scale * dpr));
+    if (x0 + w > ctx.canvas.width) w = ctx.canvas.width - x0;
+    if (y0 + h > ctx.canvas.height) h = ctx.canvas.height - y0;
+    if (w < 1 || h < 1) return;
+    var data = ctx.getImageData(x0, y0, w, h).data, buckets = {}, i, r, g, b, key;
+    for (i = 0; i < data.length; i += 16) {
+      r = data[i]; g = data[i + 1]; b = data[i + 2];
+      key = (r >> 5) + "," + (g >> 5) + "," + (b >> 5);
+      if (!buckets[key]) buckets[key] = { n: 0, r: 0, g: 0, b: 0 };
+      buckets[key].n++; buckets[key].r += r; buckets[key].g += g; buckets[key].b += b;
+    }
+    var bg = null;
+    for (key in buckets) if (!bg || buckets[key].n > bg.n) bg = buckets[key];
+    if (!bg) return;
+    var bgr = bg.r / bg.n, bgg = bg.g / bg.n, bgb = bg.b / bg.n;
+    rec.bg = peRgbToHex(bgr, bgg, bgb);
+    var fgPx = [];
+    for (i = 0; i < data.length; i += 4) {
+      r = data[i]; g = data[i + 1]; b = data[i + 2];
+      var d = Math.abs(r - bgr) + Math.abs(g - bgg) + Math.abs(b - bgb);
+      if (d > 90) fgPx.push([d, r, g, b]);
+    }
+    if (fgPx.length) {
+      fgPx.sort(function(a, b2){ return b2[0] - a[0]; });
+      var take = Math.max(1, Math.floor(fgPx.length * 0.3)), fr = 0, fg2 = 0, fb = 0;
+      for (i = 0; i < take; i++) { fr += fgPx[i][1]; fg2 += fgPx[i][2]; fb += fgPx[i][3]; }
+      rec.color = peRgbToHex(fr / take, fg2 / take, fb / take);
+    }
+  } catch (e) { /* sampling is best-effort; defaults apply */ }
+}
+
+function initPdfEditor(){
+  if (!$("pe-file")) return;
+  var state = { bytes: null, name: "", pdf: null, pageNo: 1, items: {}, edits: {}, adds: {}, vp: null, scale: 1, adding: false };
+  window.__peState = state;
+
+  function status(msg, isErr){
+    var st = $("pe-status"); st.textContent = msg || ""; st.className = isErr ? "err" : "";
+  }
+  function famCss(fam){ return fam === "times" ? "Georgia, 'Times New Roman', serif" : fam === "courier" ? "'Courier New', monospace" : "Helvetica, Arial, sans-serif"; }
+
+  async function showPage(pno){
+    state.pageNo = pno;
+    $("pe-pageno").textContent = "Page " + pno + " of " + state.pdf.numPages;
+    $("pe-prev").disabled = pno <= 1;
+    $("pe-next").disabled = pno >= state.pdf.numPages;
+    var page = await state.pdf.getPage(pno);
+    var base = page.getViewport({ scale: 1 });
+    var wrapW = Math.min(($("pe-wrap").parentElement.clientWidth || 860), 920);
+    var scale = wrapW / base.width, vp = page.getViewport({ scale: scale });
+    state.vp = vp; state.scale = scale;
+    var cv = $("pe-canvas"), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.floor(vp.width * dpr); cv.height = Math.floor(vp.height * dpr);
+    cv.style.width = vp.width + "px"; cv.style.height = vp.height + "px";
+    var ctx = cv.getContext("2d");
+    await page.render({ canvasContext: ctx, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined }).promise;
+    if (!state.items[pno]) {
+      var tc = await page.getTextContent(), items = [];
+      tc.items.forEach(function(it){
+        if (!it.str || !it.str.trim()) { items.push(null); return; }
+        var rec = { str: it.str, x: it.transform[4], y: it.transform[5],
+                    size: Math.hypot(it.transform[2], it.transform[3]),
+                    width: it.width || 0, fontName: it.fontName || "", color: "#000000", bg: "#ffffff" };
+        peSampleColours(ctx, vp, rec, scale, dpr);
+        items.push(rec);
+      });
+      state.items[pno] = items;
+    }
+    buildOverlay(pno);
+  }
+
+  function startEdit(span, get, set){
+    if (span.dataset.editing) return;
+    span.dataset.editing = "1";
+    span.contentEditable = "true";
+    span.classList.add("pe-editing");
+    var before = get();
+    span.focus();
+    try { var r = document.createRange(); r.selectNodeContents(span); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+    function commit(restore){
+      delete span.dataset.editing;
+      span.contentEditable = "false";
+      span.classList.remove("pe-editing");
+      set(restore ? before : span.textContent);
+    }
+    span.onblur = function(){ commit(false); };
+    span.onkeydown = function(e){
+      if (e.key === "Enter") { e.preventDefault(); span.blur(); }
+      else if (e.key === "Escape") { span.textContent = before; span.blur(); }
+      e.stopPropagation();
+    };
+  }
+
+  function buildOverlay(pno){
+    var ov = $("pe-overlay"), vp = state.vp, scale = state.scale;
+    ov.textContent = "";
+    var items = state.items[pno] || [], any = false;
+    items.forEach(function(rec, idx){
+      if (!rec) return;
+      any = true;
+      var key = pno + ":" + idx;
+      var span = el("span");
+      span.className = "pe-item";
+      span.textContent = (key in state.edits) ? state.edits[key] : rec.str;
+      if (key in state.edits) span.classList.add("pe-edited");
+      var fs = rec.size * scale;
+      span.style.left = (rec.x * scale) + "px";
+      span.style.top = (vp.height - rec.y * scale - fs * 1.04) + "px";
+      span.style.fontSize = fs + "px";
+      span.style.lineHeight = fs + "px";
+      span.style.minWidth = Math.max(10, (rec.width || 0) * scale) + "px";
+      span.style.fontFamily = famCss(peMapFont(rec.fontName).fam);
+      span.title = "Click to edit this text";
+      span.addEventListener("mousedown", function(e){ if (state.adding) return; e.preventDefault(); });
+      span.addEventListener("click", function(e){
+        if (state.adding) return;
+        e.stopPropagation();
+        span.style.color = rec.color; span.style.background = rec.bg;
+        startEdit(span,
+          function(){ return (key in state.edits) ? state.edits[key] : rec.str; },
+          function(v){
+            span.style.color = ""; span.style.background = "";
+            if (v !== rec.str) { state.edits[key] = v; span.classList.add("pe-edited"); }
+            else { delete state.edits[key]; span.classList.remove("pe-edited"); }
+            span.textContent = v;
+            updateExportNote();
+          });
+      });
+      ov.appendChild(span);
+    });
+    (state.adds[pno] || []).forEach(function(rec){ ov.appendChild(addSpan(pno, rec)); });
+    $("pe-note").textContent = any ? "" :
+      "This page has no selectable text — it looks like a scanned image. OCR editing for scanned pages is not available in this tool yet.";
+    updateExportNote();
+  }
+
+  function addSpan(pno, rec){
+    var vp = state.vp, scale = state.scale;
+    var span = el("span");
+    span.className = "pe-item pe-added";
+    span.textContent = rec.str;
+    var fs = rec.size * scale;
+    span.style.left = (rec.x * scale) + "px";
+    span.style.top = (vp.height - rec.y * scale - fs * 1.04) + "px";
+    span.style.fontSize = fs + "px";
+    span.style.lineHeight = fs + "px";
+    span.style.fontFamily = famCss(rec.fam);
+    span.style.fontWeight = rec.bold ? "700" : "400";
+    span.style.color = rec.color;
+    span.title = "Your added text — click to edit, clear it to remove";
+    span.addEventListener("mousedown", function(e){ if (state.adding) return; e.preventDefault(); });
+    span.addEventListener("click", function(e){
+      if (state.adding) return;
+      e.stopPropagation();
+      startEdit(span,
+        function(){ return rec.str; },
+        function(v){
+          rec.str = v; span.textContent = v;
+          if (!v) { var arr = state.adds[pno]; arr.splice(arr.indexOf(rec), 1); span.remove(); }
+          updateExportNote();
+        });
+    });
+    return span;
+  }
+
+  function updateExportNote(){
+    var n = Object.keys(state.edits).length, m = 0, p;
+    for (p in state.adds) m += state.adds[p].length;
+    $("pe-export").textContent = (n + m) > 0 ?
+      "Download edited PDF (" + (n + m) + " change" + ((n + m) > 1 ? "s" : "") + ")" : "Download edited PDF";
+  }
+
+  $("pe-overlay").addEventListener("click", function(e){
+    if (!state.adding || e.target !== $("pe-overlay")) return;
+    var rect = $("pe-overlay").getBoundingClientRect();
+    var pt = state.vp.convertToPdfPoint(e.clientX - rect.left, e.clientY - rect.top);
+    var rec = { x: pt[0], y: pt[1], size: Math.max(6, parseFloat($("pe-size").value) || 14),
+                fam: $("pe-font").value, bold: $("pe-bold").checked, color: $("pe-color").value, str: "" };
+    if (!state.adds[state.pageNo]) state.adds[state.pageNo] = [];
+    state.adds[state.pageNo].push(rec);
+    var span = addSpan(state.pageNo, rec);
+    $("pe-overlay").appendChild(span);
+    setAdding(false);
+    span.style.color = rec.color;
+    startEdit(span,
+      function(){ return ""; },
+      function(v){
+        rec.str = v; span.textContent = v;
+        if (!v) { var arr = state.adds[state.pageNo]; arr.splice(arr.indexOf(rec), 1); span.remove(); }
+        updateExportNote();
+      });
+  });
+
+  function setAdding(on){
+    state.adding = on;
+    $("pe-add").classList.toggle("pe-add-on", on);
+    $("pe-overlay").style.cursor = on ? "crosshair" : "";
+    if (on) status("Click anywhere on the page to place your new text.");
+  }
+  $("pe-add").addEventListener("click", function(){ setAdding(!state.adding); });
+
+  $("pe-prev").addEventListener("click", function(){ if (state.pageNo > 1) showPage(state.pageNo - 1); });
+  $("pe-next").addEventListener("click", function(){ if (state.pageNo < state.pdf.numPages) showPage(state.pageNo + 1); });
+
+  $("pe-file").addEventListener("change", async function(){
+    var f = this.files[0];
+    if (!f) return;
+    status("Loading " + f.name + " …");
+    try {
+      await loadPdfJs();
+      state.bytes = await f.arrayBuffer();
+      state.name = f.name.replace(/\.pdf$/i, "");
+      state.pdf = await window.pdfjsLib.getDocument({ data: state.bytes.slice(0) }).promise;
+      state.items = {}; state.edits = {}; state.adds = {};
+      $("pe-bar").hidden = false; $("pe-wrap").hidden = false; $("pe-export").hidden = false;
+      $("pe-result").textContent = "";
+      await showPage(1);
+      status("Click any line of text to edit it, or use + Add text. When you are done, press Download edited PDF.");
+    } catch (e) {
+      status("Sorry — that file could not be opened as a PDF. If it is password-protected, remove the password first and try again.", true);
+    }
+  });
+
+  async function peExport(){
+    status("Preparing your edited PDF…");
+    try {
+      var PDFLib = await loadPdfLib();
+      var doc = await PDFLib.PDFDocument.load(state.bytes.slice(0));
+      var cache = {};
+      async function fontFor(fam, bold, italic){
+        var key = fam + (bold ? "b" : "") + (italic ? "i" : "");
+        if (!cache[key]) {
+          var names = { helv: ["Helvetica", "HelveticaBold", "HelveticaOblique", "HelveticaBoldOblique"],
+                        times: ["TimesRoman", "TimesRomanBold", "TimesRomanItalic", "TimesRomanBoldItalic"],
+                        courier: ["Courier", "CourierBold", "CourierOblique", "CourierBoldOblique"] };
+          cache[key] = await doc.embedFont(PDFLib.StandardFonts[names[fam][(bold ? 1 : 0) + (italic ? 2 : 0)]]);
+        }
+        return cache[key];
+      }
+      function rgb(hex){ var c = peHexToRgb01(hex); return PDFLib.rgb(c[0], c[1], c[2]); }
+      var key, parts, pno, idx, rec, pg, font, w, p, i;
+      for (key in state.edits) {
+        parts = key.split(":"); pno = +parts[0]; idx = +parts[1];
+        rec = (state.items[pno] || [])[idx];
+        if (!rec) continue;
+        pg = doc.getPage(pno - 1);
+        var mf = peMapFont(rec.fontName);
+        font = await fontFor(mf.fam, mf.bold, mf.italic);
+        w = rec.width;
+        if (!w || w < 1) w = font.widthOfTextAtSize(rec.str, rec.size);
+        pg.drawRectangle({ x: rec.x - 1.5, y: rec.y - rec.size * 0.30, width: w + 3, height: rec.size * 1.34, color: rgb(rec.bg || "#ffffff") });
+        if (state.edits[key]) pg.drawText(state.edits[key], { x: rec.x, y: rec.y, size: rec.size, font: font, color: rgb(rec.color || "#000000") });
+      }
+      for (p in state.adds) {
+        pg = doc.getPage(+p - 1);
+        for (i = 0; i < state.adds[p].length; i++) {
+          rec = state.adds[p][i];
+          if (!rec.str) continue;
+          font = await fontFor(rec.fam, rec.bold, false);
+          pg.drawText(rec.str, { x: rec.x, y: rec.y, size: rec.size, font: font, color: rgb(rec.color) });
+        }
+      }
+      var outBytes = await doc.save();
+      var blob = new Blob([outBytes], { type: "application/pdf" });
+      var out = $("pe-result"); out.textContent = "";
+      out.appendChild(download(URL.createObjectURL(blob), (state.name || "document") + "-edited.pdf"));
+      status("Done — your edited PDF is ready below. Your original file was not changed.");
+    } catch (e) {
+      status("Sorry — the edited PDF could not be written. Try a smaller file, or check that the original opens normally.", true);
+    }
+  }
+  window.__peExport = peExport;
+  $("pe-export").addEventListener("click", peExport);
 }
 
 /* ============ 12. Age & Date Difference ============ */
@@ -1776,7 +2085,7 @@ function initCV(){
 document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
-  initMerge(); initSplit(); initJpgPdf(); initAge();
+  initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge();
   initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
