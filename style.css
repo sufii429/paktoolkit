@@ -280,3 +280,5 @@ details.wsub summary{font-size:.95rem}
 .zv-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .zv-row .btn{width:auto;margin-top:10px}
 .zv-meta{color:var(--muted);font-weight:600;font-size:.92rem}
+
+.zv-mic-label{text-align:center;font-weight:800;font-size:1.05rem;margin:2px 0 0;color:var(--ink)}

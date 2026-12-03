@@ -30,6 +30,7 @@
       langSel = document.getElementById('zv-lang'), cont = document.getElementById('zv-cont'),
       count = document.getElementById('zv-count'), undoBtn = document.getElementById('zv-undo');
   var lastDeleted = '';
+  var micLabel = document.getElementById('zv-mic-label');
   function upd(){ var t = ta.value.trim(); count.textContent = (t ? t.split(/\s+/).length : 0) + ' alfaaz · ' + ta.value.length + ' haroof'; }
   function save(){ try{ localStorage.setItem('zubanai-text', ta.value); }catch(e){} upd(); }
   try{ ta.value = localStorage.getItem('zubanai-text') || ''; }catch(e){}
@@ -49,11 +50,11 @@
     };
     rec.onend = function(){
       if(wantOn && cont.checked){ try{ rec.start(); }catch(e){} return; }
-      listening = false; mic.textContent = '🎙 Bolna Shuru Karein';
-      status.textContent = 'Ruk gaya. Dobara dabane se phir shuru hoga.';
+      listening = false; mic.textContent = '🎙'; micLabel.textContent = 'Start';
+      status.textContent = 'Ruk gaya. Start dabane se phir shuru hoga.';
     };
     rec.onerror = function(ev){
-      if(ev.error === 'not-allowed'){ wantOn = false; listening = false; mic.textContent = '🎙 Bolna Shuru Karein';
+      if(ev.error === 'not-allowed'){ wantOn = false; listening = false; mic.textContent = '🎙'; micLabel.textContent = 'Start';
         status.textContent = 'Mic ki ijazat nahi mili — browser ke address bar se mic allow karein.'; }
     };
   }
@@ -62,7 +63,7 @@
     if(listening){ wantOn = false; rec.stop(); return; }
     rec.lang = langSel.value; wantOn = true; listening = true;
     try{ rec.start(); }catch(e){}
-    mic.textContent = '⏹ Rokain'; status.textContent = 'Sun raha hai…';
+    mic.textContent = '⏹'; micLabel.textContent = 'Stop'; status.textContent = 'Sun raha hai… rokne ke liye Stop dabayein.';
   });
   document.getElementById('zv-copy').addEventListener('click', function(){
     navigator.clipboard.writeText(ta.value).then(function(){ status.textContent = 'Copy ho gaya.'; });
