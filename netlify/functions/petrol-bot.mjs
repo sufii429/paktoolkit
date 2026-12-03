@@ -12,8 +12,8 @@ export const config = { schedule: "5 3 * * 1-5" };
 
 const RAW_JSON = "https://raw.githubusercontent.com/sufii429/paktoolkit/main/petrol.json";
 const API = "https://api.github.com/repos/sufii429/paktoolkit/contents/";
-const SOURCES = ["Dawn", "The Express Tribune", "Business Recorder", "Arab News PK"];
-const UA = { "User-Agent": "Mozilla/5.0 (compatible; PakToolkitPetrolBot/1.0)" };
+const SOURCES = ["Dawn", "The Express Tribune", "Business Recorder", "Arab News PK", "Pakistan Today"];
+const UA = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36" };
 
 function pktToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(new Date());
@@ -45,13 +45,13 @@ export function extractPrices(text) {
     }
     return modeNum(out);
   };
-  const NUM = "([\\d,]+\\.\\d{2})";
-  const petrol = grab(new RegExp("petrol[^0-9]{0,100}?Rs\\.?\\s*" + NUM, "gi"))
-              ?? grab(new RegExp("Rs\\.?\\s*" + NUM + "[^0-9]{0,60}?petrol", "gi"));
-  const hsd = grab(new RegExp("(?:high speed diesel|HSD|diesel)[^0-9]{0,100}?Rs\\.?\\s*" + NUM, "gi"))
-           ?? grab(new RegExp("Rs\\.?\\s*" + NUM + "[^0-9]{0,60}?(?:diesel|HSD)", "gi"));
-  const sko = grab(new RegExp("(?:kerosene|SKO)[^0-9]{0,100}?Rs\\.?\\s*" + NUM, "gi"));
-  const ldo = grab(new RegExp("(?:light diesel|LDO)[^0-9]{0,100}?Rs\\.?\\s*" + NUM, "gi"));
+  const NUM = "([\\d,]+\\.\\d{2}|[\\d,]{3,})";
+  const petrol = grab(new RegExp("petrol[^.]{0,110}?Rs\\.?\\s*" + NUM, "gi"))
+              ?? grab(new RegExp("Rs\\.?\\s*" + NUM + "[^.]{0,60}?petrol", "gi"));
+  const hsd = grab(new RegExp("(?:high speed diesel|high-speed diesel|HSD|diesel)[^.]{0,110}?Rs\\.?\\s*" + NUM, "gi"))
+           ?? grab(new RegExp("Rs\\.?\\s*" + NUM + "[^.]{0,60}?(?:diesel|HSD)", "gi"));
+  const sko = grab(new RegExp("(?:kerosene|SKO)[^.]{0,110}?Rs\\.?\\s*" + NUM, "gi"));
+  const ldo = grab(new RegExp("(?:light diesel|LDO)[^.]{0,110}?Rs\\.?\\s*" + NUM, "gi"));
   if (petrol === null || hsd === null) return null;
   return { petrol, hsd, sko, ldo };
 }
@@ -65,7 +65,7 @@ export function parseRss(xml) {
       const mm = it.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)</" + tag + ">"));
       return mm ? mm[1].replace(/<!\[CDATA\[|\]\]>/g, "").trim() : "";
     };
-    items.push({ title: pick("title"), link: pick("link"), source: pick("source"), date: new Date(pick("pubDate")) });
+    items.push({ title: pick("title"), link: pick("link").replace(/&amp;/g, "&"), source: pick("source"), date: new Date(pick("pubDate")) });
   }
   return items;
 }
@@ -85,13 +85,30 @@ export default async () => {
     const current = JSON.parse((await getText(RAW_JSON)).text);
     const queries = ["petrol price pakistan", "petroleum prices OGRA increase"];
     const seen = new Map();
+    const HOST_SOURCE = { "dawn.com": "Dawn", "tribune.com.pk": "The Express Tribune",
+                          "brecorder.com": "Business Recorder", "arabnews.pk": "Arab News PK",
+                          "pakistantoday.com.pk": "Pakistan Today", "profit.pakistantoday.com.pk": "Pakistan Today" };
+    const consider = (it) => {
+      if (!SOURCES.includes(it.source)) return;
+      if (!/petrol|petroleum|fuel/i.test(it.title)) return;
+      if (Date.now() - it.date.getTime() > 30 * 3600 * 1000) return;
+      if (!seen.has(it.link)) seen.set(it.link, it);
+    };
     for (const q of queries) {
       const xml = (await getText("https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=en-PK&gl=PK&ceid=PK:en")).text;
-      for (const it of parseRss(xml)) {
-        if (!SOURCES.includes(it.source)) continue;
-        if (!/petrol|petroleum|fuel/i.test(it.title)) continue;
-        if (Date.now() - it.date.getTime() > 20 * 3600 * 1000) continue;
-        if (!seen.has(it.link)) seen.set(it.link, it);
+      for (const it of parseRss(xml)) consider(it);
+      // Bing News RSS: links carry the real publisher URL, and its headlines
+      // appear within the hour, long before Google News resolves its links.
+      const bxml = (await getText("https://www.bing.com/news/search?q=" + encodeURIComponent(q) + "&format=rss")).text;
+      for (const it of parseRss(bxml)) {
+        const m = it.link.match(/[?&]url=([^&]+)/);
+        if (m) {
+          try {
+            it.link = decodeURIComponent(m[1]);
+            it.source = HOST_SOURCE[new URL(it.link).hostname.replace(/^www\./, "")] || "";
+          } catch (e) { it.source = ""; }
+        }
+        consider(it);
       }
     }
     const candidates = [];
