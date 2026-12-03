@@ -155,7 +155,8 @@ TABS = [("home", "/", "🏠", "Home"), ("calc", "/pakistan-calculators/", "🧮"
         ("image", "/image-tools/", "🖼️", "Image"), ("pdf", "/pdf-tools/", "📄", "PDF"),
         ("about", "/about/", "👤", "About")]
 TAB_FOR_CAT = {"pakistan-calculators": "calc", "everyday-calculators": "calc",
-               "image-tools": "image", "pdf-tools": "pdf", "cards-invitations": ""}
+               "image-tools": "image", "pdf-tools": "pdf", "cards-invitations": "",
+               "urdu-ai-tools": "", "ai-prompts": ""}
 
 def tabbar(active):
     links = "".join(
@@ -239,7 +240,7 @@ def tool_page(path, row):
                          f"<ol dir=\"rtl\" lang=\"ur\" style=\"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.4;text-align:right\">{items_ur}</ol>")
     rel_cards = "\n".join(card(s) for s in related(slug))
     disclaimer = '<p class="note">Disclaimer: figures from this calculator are estimates based on published rates. The official figure, from your DISCO bill, FBR or the relevant authority, is always final. See our <a href="/disclaimer/">Disclaimer</a>.</p>' if t["disclaimer"] else ""
-    privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else '<p class="privacy">🔒 Your numbers never leave your device, everything is calculated in your browser.</p>'
+    privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else ('<p class="privacy">🔒 Everything runs in your browser, your voice and text are never uploaded to us.</p>' if t["cat"] in ("urdu-ai-tools", "ai-prompts") else '<p class="privacy">🔒 Your numbers never leave your device, everything is calculated in your browser.</p>')
     body = f"""{head(row, path)}
 <body>
 {HEADER}
@@ -399,6 +400,7 @@ def main():
         built.append(row["url"])
     copy_asset(os.path.join(HERE, "style.css"), os.path.join(DIST, "assets", "style.css"))
     copy_asset(os.path.join(HERE, "tools.js"), os.path.join(DIST, "assets", "tools.js"))
+    copy_asset(os.path.join(HERE, "zuban.js"), os.path.join(DIST, "assets", "zuban.js"))
     copy_asset(os.path.join(HERE, "wedding.js"), os.path.join(DIST, "assets", "wedding.js"))
     copy_asset(os.path.join(HERE, "lifafa.js"), os.path.join(DIST, "assets", "lifafa.js"))
     copy_asset(os.path.join(HERE, "premium.js"), os.path.join(DIST, "assets", "premium.js"))
@@ -430,6 +432,14 @@ def main():
                     os.makedirs(os.path.dirname(_brandmap[_name]), exist_ok=True)
                     with open(_brandmap[_name], "wb") as _out:
                         _out.write(_b64.b64decode(_data))
+    _pj = os.path.join(HERE, "assets-src", "prompts-b64", "prompts.json")
+    if os.path.exists(_pj):
+        with open(_pj, encoding="utf-8") as _fh:
+            for _name, _data in json.load(_fh).items():
+                _out = os.path.join(DIST, "assets", "prompts", _name)
+                os.makedirs(os.path.dirname(_out), exist_ok=True)
+                with open(_out, "wb") as _of:
+                    _of.write(_b64.b64decode(_data))
     shutil.copy(os.path.join(HERE, "robots.txt"), os.path.join(DIST, "robots.txt"))
     # engine-test.html and imgly-test.html stay in the repo as dormant diagnostics (not copied to dist).
     # Engine comparison concluded 2026-11-09: BiRefNet-lite 512 (WASM + fp32) won and is integrated in tools.js.
