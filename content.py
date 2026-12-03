@@ -6,8 +6,8 @@ CATEGORIES = {
     "pakistan-calculators": {
         "name": "Pakistan Calculators",
         "icon": "🧮",
-        "intro": "These calculators are built only for Pakistan: the bijli bill calculator Pakistan users search for every month, salary tax for 2026-27, the MDCAT aggregate formula, zakat with the government-notified nisab, and the Marla/Kanal land converter. Every figure is calculated on your own phone or computer, nothing is sent anywhere.",
-        "tools": ["bijli-bill-calculator", "marla-kanal-converter", "salary-tax-calculator-pakistan", "mdcat-aggregate-calculator", "zakat-calculator"],
+        "intro": "These calculators are built only for Pakistan: the daily petrol prices with OGRA rates, the bijli bill calculator Pakistan users search for every month, salary tax for 2026-27, the MDCAT aggregate formula, zakat with the government-notified nisab, and the Marla/Kanal land converter. Every figure is calculated on your own phone or computer, nothing is sent anywhere.",
+        "tools": ["petrol-prices", "bijli-bill-calculator", "marla-kanal-converter", "salary-tax-calculator-pakistan", "mdcat-aggregate-calculator", "zakat-calculator"],
     },
     "image-tools": {
         "name": "Image Tools",
@@ -51,6 +51,49 @@ def _tool(slug, cat, name, icon, blurb, intro, ui, steps, works, example, faqs, 
                 steps_ur=steps_ur)
 
 TOOLS = {}
+
+TOOLS["petrol-prices"] = _tool(
+    "petrol-prices", "pakistan-calculators", "Petrol Prices", "\u26fd",
+    "Today's petrol, diesel, kerosene and light diesel prices in Pakistan, with a fuel cost calculator.",
+    "Petrol price in Pakistan today: the cards below show the latest OGRA rates for petrol, high speed diesel (HSD), kerosene (SKO) and light diesel oil (LDO), with the change from the previous price and the date they took effect. OGRA now revises petroleum prices on working days, so this page is checked and updated daily. Below the prices you will find a fuel cost calculator and a monthly fuel estimate for your daily travel.",
+    """
+<div id="fp-cards" class="fp-cards">
+<div class="fp-card"><div class="fp-name">Petrol</div><div class="fp-price">Rs 312.00</div><div class="fp-diff fp-up">+ Rs 2.00</div></div>
+<div class="fp-card"><div class="fp-name">Diesel (HSD)</div><div class="fp-price">Rs 340.00</div><div class="fp-diff">No change</div></div>
+<div class="fp-card"><div class="fp-name">Kerosene (SKO)</div><div class="fp-price">Rs 257.67</div><div class="fp-diff"></div></div>
+<div class="fp-card"><div class="fp-name">Light Diesel (LDO)</div><div class="fp-price">Rs 207.27</div><div class="fp-diff"></div></div>
+</div>
+<p id="fp-meta" class="small">Effective 3 Dec 2026 · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre</p>
+<h3>Fuel cost calculator</h3>
+<label for="fp-type">Fuel type</label>
+<select id="fp-type"><option value="petrol">Petrol</option><option value="hsd">Diesel (HSD)</option><option value="sko">Kerosene (SKO)</option><option value="ldo">Light Diesel (LDO)</option></select>
+<label for="fp-litres">Litres</label>
+<input id="fp-litres" type="number" value="10" min="0" step="any" inputmode="decimal">
+<button class="btn" id="fp-go" type="button">Calculate cost</button>
+<div id="fp-cost" class="result"></div>
+<h3>Monthly fuel estimate</h3>
+<label for="fp-km">Daily distance (km)</label>
+<input id="fp-km" type="number" value="30" min="0" step="any" inputmode="decimal">
+<label for="fp-avg">Vehicle average (km per litre)</label>
+<input id="fp-avg" type="number" value="12" min="0" step="any" inputmode="decimal">
+<label for="fp-days">Travel days per month</label>
+<input id="fp-days" type="number" value="26" min="0" max="31">
+<button class="btn" id="fp-mgo" type="button">Estimate monthly cost</button>
+<div id="fp-month" class="result"></div>
+<h3>Price history</h3>
+<div id="fp-history"><table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr><tr><td>3 Dec 2026</td><td>312.00</td><td>340.00</td><td>257.67</td><td>207.27</td></tr></table></div>
+""",
+    ["Check the four price cards at the top: they always show the latest verified OGRA rates with their effective date.",
+     "Use the fuel cost calculator to see what any number of litres will cost at today's rate.",
+     "Use the monthly estimate to budget your fuel: enter your daily distance, your vehicle's average and your travel days."],
+    "Petroleum prices in Pakistan are determined by OGRA (the Oil and Gas Regulatory Authority) and, under the current system, revised on working days. This page follows a strict rule before any price is changed: the new rates must agree across two independent, reputable sources. If they do not agree, the page keeps the last verified prices with their date rather than risk showing a wrong number. An older price with its date is always better than a fresh guess.",
+    "Example: filling 12 litres of petrol at Rs 312.00 per litre costs Rs 3,744.",
+    [("What is the petrol price in Pakistan today?", "The cards at the top of this page show it, along with diesel, kerosene and light diesel rates. The effective date under the cards tells you exactly which day the prices belong to."),
+     ("Who sets fuel prices in Pakistan?", "OGRA (the Oil and Gas Regulatory Authority) works out petroleum prices, and the government notifies them. Prices are currently revised on working days and take effect from midnight."),
+     ("Why does this page sometimes show an earlier date?", "Because a new price is only published here after two reputable sources agree on it. If they disagree, or the announcement has not been verified yet, the last verified prices stay up with their date. We never guess a fuel price."),
+     ("How is the monthly fuel estimate calculated?", "Your daily distance multiplied by your travel days gives the monthly distance. Dividing by your vehicle's average (km per litre) gives the litres needed, and multiplying by today's price gives the estimated monthly cost.")],
+    "Prices are per litre and apply at the pump across Pakistan, apart from small freight differences some remote areas may add. Always confirm the rate displayed at the pump.",
+)
 
 TOOLS["bijli-bill-calculator"] = _tool(
     "bijli-bill-calculator", "pakistan-calculators", "Bijli Bill Calculator", "💡",

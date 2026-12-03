@@ -282,3 +282,13 @@ details.wsub summary{font-size:.95rem}
 .zv-meta{color:var(--muted);font-weight:600;font-size:.92rem}
 
 .zv-mic-label{text-align:center;font-weight:800;font-size:1.05rem;margin:2px 0 0;color:var(--ink)}
+
+/* Petrol prices */
+.petrol-strip{display:block;background:var(--marigold);color:var(--ink);font-family:Archivo,Inter,sans-serif;font-weight:800;text-align:center;padding:9px 12px;border:2.5px solid var(--ink);margin:0 0 14px;text-decoration:none;font-size:.95rem}
+.fp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.fp-card{border:2.5px solid var(--ink);background:var(--card);padding:12px}
+.fp-name{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:.9rem}
+.fp-price{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1.7rem;margin:4px 0}
+.fp-diff{font-weight:700;font-size:.85rem;min-height:1em}
+.fp-up{color:#B3261E}
+.fp-down{color:var(--green)}

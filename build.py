@@ -305,6 +305,7 @@ def home_page(path, row):
 <body>
 {HEADER}
 <main class="wrap">
+<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">Petrol Rs 312.00 · Diesel (HSD) Rs 340.00 · Updated 3 Dec 2026 · See all fuel prices</a>
 <div class="hero">
 <h1>{esc(row['h1'])}</h1>
 <p>Free online tools made for Pakistan, bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
@@ -400,6 +401,7 @@ def main():
         built.append(row["url"])
     copy_asset(os.path.join(HERE, "style.css"), os.path.join(DIST, "assets", "style.css"))
     copy_asset(os.path.join(HERE, "tools.js"), os.path.join(DIST, "assets", "tools.js"))
+    copy_asset(os.path.join(HERE, "petrol.json"), os.path.join(DIST, "assets", "petrol.json"))
     copy_asset(os.path.join(HERE, "zuban.js"), os.path.join(DIST, "assets", "zuban.js"))
     copy_asset(os.path.join(HERE, "wedding.js"), os.path.join(DIST, "assets", "wedding.js"))
     copy_asset(os.path.join(HERE, "lifafa.js"), os.path.join(DIST, "assets", "lifafa.js"))

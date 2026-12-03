@@ -944,6 +944,78 @@ function initJpgPdf(){
 }
 
 
+
+/* ============ Petrol Prices (data file updated daily; page reads it live) ============ */
+var PETROL_SEED = { effective: "2026-12-03", updated: "2026-12-03", source: "OGRA",
+  prices: { petrol: 312.00, hsd: 340.00, sko: 257.67, ldo: 207.27 },
+  prev: { petrol: 310.00, hsd: 340.00, sko: null, ldo: null },
+  history: [ { date: "2026-12-03", petrol: 312.00, hsd: 340.00, sko: 257.67, ldo: 207.27 } ] };
+var PETROL_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function petrolDate(iso){
+  var p = (iso || "").split("-");
+  if (p.length !== 3) return iso || "";
+  return (+p[2]) + " " + PETROL_MONTHS[(+p[1]) - 1] + " " + p[0];
+}
+function petrolRs(n){ return "Rs " + (+n).toFixed(2); }
+function fetchPetrol(){
+  function ok(r){ if (!r.ok) throw new Error("bad"); return r.json(); }
+  return fetch("https://raw.githubusercontent.com/sufii429/paktoolkit/main/petrol.json", { cache: "no-store" })
+    .then(ok)
+    .catch(function(){ return fetch("/assets/petrol.json", { cache: "no-store" }).then(ok); })
+    .catch(function(){ return PETROL_SEED; });
+}
+function initPetrolStrip(){
+  var strip = $("petrol-strip");
+  if (!strip) return;
+  fetchPetrol().then(function(d){
+    strip.textContent = "Petrol " + petrolRs(d.prices.petrol) + " · Diesel (HSD) " + petrolRs(d.prices.hsd) +
+      " · Updated " + petrolDate(d.effective) + " · See all fuel prices";
+  });
+}
+function initPetrol(){
+  if (!$("fp-cards")) return;
+  var data = PETROL_SEED;
+  function diffHtml(key){
+    var prev = data.prev ? data.prev[key] : null, cur = data.prices[key];
+    if (prev === null || prev === undefined) return '<div class="fp-diff"></div>';
+    var diff = Math.round((cur - prev) * 100) / 100;
+    if (diff === 0) return '<div class="fp-diff">No change</div>';
+    if (diff > 0) return '<div class="fp-diff fp-up">+ ' + petrolRs(diff) + '</div>';
+    return '<div class="fp-diff fp-down">- ' + petrolRs(-diff) + '</div>';
+  }
+  function render(){
+    var names = [["petrol", "Petrol"], ["hsd", "Diesel (HSD)"], ["sko", "Kerosene (SKO)"], ["ldo", "Light Diesel (LDO)"]];
+    $("fp-cards").innerHTML = names.map(function(n){
+      return '<div class="fp-card"><div class="fp-name">' + n[1] + '</div><div class="fp-price">' +
+        petrolRs(data.prices[n[0]]) + '</div>' + diffHtml(n[0]) + '</div>';
+    }).join("");
+    $("fp-meta").textContent = "Effective " + petrolDate(data.effective) +
+      " · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre";
+    var rows = (data.history || []).map(function(h){
+      return "<tr><td>" + petrolDate(h.date) + "</td><td>" + (+h.petrol).toFixed(2) + "</td><td>" +
+        (+h.hsd).toFixed(2) + "</td><td>" + (+h.sko).toFixed(2) + "</td><td>" + (+h.ldo).toFixed(2) + "</td></tr>";
+    }).join("");
+    $("fp-history").innerHTML = '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + "</table>";
+  }
+  render();
+  fetchPetrol().then(function(d){ data = d; render(); });
+  $("fp-go").addEventListener("click", function(){
+    var litres = parseFloat($("fp-litres").value) || 0, price = data.prices[$("fp-type").value];
+    var out = $("fp-cost"); out.className = "result show";
+    out.textContent = litres + " litres at " + petrolRs(price) + " per litre = Rs " +
+      (litres * price).toLocaleString("en-PK", { maximumFractionDigits: 2 });
+  });
+  $("fp-mgo").addEventListener("click", function(){
+    var km = parseFloat($("fp-km").value) || 0, avg = parseFloat($("fp-avg").value) || 0,
+        days = parseFloat($("fp-days").value) || 0, price = data.prices[$("fp-type").value];
+    var out = $("fp-month"); out.className = "result show";
+    if (!avg) { out.textContent = "Please enter your vehicle's average (km per litre)."; return; }
+    var litres = km * days / avg;
+    out.textContent = "About " + litres.toFixed(1) + " litres a month, costing about Rs " +
+      (litres * price).toLocaleString("en-PK", { maximumFractionDigits: 0 }) + " at today's price.";
+  });
+}
+
 /* ============ 11B. PDF Editor (text PDFs; OCR for scans comes later) ============ */
 function peMapFont(fontName){
   var n = (fontName || "").toLowerCase(), fam = "helv";
@@ -2085,7 +2157,7 @@ function initCV(){
 document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
-  initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge();
+  initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge(); initPetrolStrip(); initPetrol();
   initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
