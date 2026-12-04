@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-04T09:22:37.932Z",
-  "outcome": "no-candidates",
-  "detail": " unresolved-link:Dawn unresolved-link:Business Recorder unresolved-link:Pakistan Today candidates=[]"
+  "lastRun": "2026-12-04T09:33:58.171Z",
+  "outcome": "updated",
+  "detail": " fetch-fail:Dawn no-prices:The Express Tribune unresolved-link:Dawn unresolved-link:Business Recorder {\"petrol\":311,\"hsd\":342,\"sko\":257.67,\"ldo\":207.27} via PSO + Dawn (headline)"
 }
