@@ -17,6 +17,7 @@ export const config = { schedule: "5 3 * * 1-5" };
 const RAW_JSON = "https://raw.githubusercontent.com/sufii429/paktoolkit/main/petrol.json";
 const API = "https://api.github.com/repos/sufii429/paktoolkit/contents/";
 const PSO_URL = "https://psopk.com/en/fuels/fuel-prices";
+const SHELL_URL = "https://www.shell.com.pk/shell-stations/shell-station-price-board.model.json";
 const SOURCES = ["Dawn", "The Express Tribune", "Business Recorder", "Arab News PK", "Pakistan Today"];
 const FEEDS = [
   { url: "https://www.dawn.com/feeds/home/", source: "Dawn" },
@@ -85,6 +86,22 @@ export function extractPso(text) {
   const sko = grab(/\bSKO\s*Rs\.?\s*([\d,]+\.?\d*)\s*\/\s*Ltr/i);
   if (petrol === null || hsd === null || sko === null || ldo === null) return null;
   return { petrol, hsd, sko, ldo };
+}
+// Shell Pakistan's price board is a JS page, but its AEM model JSON carries
+// the board as an HTML table: Super (petrol) and Diesel rows only.
+export function extractShell(text) {
+  let flat = text;
+  try { flat = JSON.stringify(JSON.parse(text)).replace(/\\r|\\n/g, " "); } catch (e) { /* use raw */ }
+  const grab = (re) => {
+    const m = flat.match(re);
+    if (!m) return null;
+    const v = parseFloat(m[1]);
+    return v >= 100 && v <= 500 ? v : null;
+  };
+  const petrol = grab(/Super<\/td>\s*<td>([\d.]+)<\/td>/i);
+  const hsd = grab(/Diesel<\/td>\s*<td>([\d.]+)<\/td>/i);
+  if (petrol === null || hsd === null) return null;
+  return { petrol, hsd, sko: null, ldo: null };
 }
 // Dawn-style headlines state the changes ("Govt reduces petrol price by
 // Re1 per litre, raises diesel price by Rs2 per litre"). Applied to the
@@ -182,6 +199,11 @@ export default async () => {
     }
     // --- news candidates: headline derivations + article extractions ---
     const candidates = [];
+    try {
+      const shell = extractShell((await getText(SHELL_URL)).text);
+      if (shell) candidates.push({ source: "Shell Pakistan", prices: shell, via: "price-board" });
+      else detail += " shell-no-prices";
+    } catch (e) { detail += " shell-fail:" + e.message; }
     for (const it of seen.values()) {
       const derived = deriveFromHeadline(it.title, current.prices);
       if (derived) candidates.push({ source: it.source, prices: derived, via: "headline" });

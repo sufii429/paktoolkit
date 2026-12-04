@@ -3,7 +3,7 @@
 Reads seo-meta.csv (verbatim titles/meta/H1/schema per URL) + content.py,
 renders all 22 launch pages into dist/. Run: python3 build.py
 Source files live alongside this script; dist/ is pure output."""
-import csv, json, os, shutil, html
+import csv, json, os, re, shutil, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
@@ -240,6 +240,12 @@ def tool_page(path, row):
                          f"<ol dir=\"rtl\" lang=\"ur\" style=\"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.4;text-align:right\">{items_ur}</ol>")
     rel_cards = "\n".join(card(s) for s in related(slug))
     disclaimer = '<p class="note">Disclaimer: figures from this calculator are estimates based on published rates. The official figure, from your DISCO bill, FBR or the relevant authority, is always final. See our <a href="/disclaimer/">Disclaimer</a>.</p>' if t["disclaimer"] else ""
+    ui_html = t["ui"]
+    if slug == "petrol-prices" and PETROL:
+        ui_html = petrol_dynamic(ui_html)
+        _p = PETROL["prices"]["petrol"]
+        example = re.sub(r"at Rs [\d,.]+ per litre costs Rs [\d,.]+",
+                         f"at {_rs(_p)} per litre costs Rs {12 * _p:,.0f}", example)
     privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else ('<p class="privacy">🔒 Everything runs in your browser, your voice and text are never uploaded to us.</p>' if t["cat"] in ("urdu-ai-tools", "ai-prompts") else '<p class="privacy">🔒 Your numbers never leave your device, everything is calculated in your browser.</p>')
     body = f"""{head(row, path)}
 <body>
@@ -250,7 +256,7 @@ def tool_page(path, row):
 <p>{esc(t['intro'])}</p>
 <section class="toolbox">
 {privacy}
-{t['ui']}
+{ui_html}
 </section>
 <h2>How to use</h2>
 <ol>{steps}</ol>
@@ -295,7 +301,60 @@ def category_page(path, row):
 
 STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools, always on top of the homepage.
 
+# Petrol prices: petrol.json is the single source of truth (the bot updates
+# it after two-source verification). The baked HTML below is generated from
+# it at build time, so crawlers see the same current prices as visitors.
+try:
+    with open(os.path.join(HERE, "petrol.json"), encoding="utf-8") as _pf:
+        PETROL = json.load(_pf)
+except Exception:
+    PETROL = None
+
+def _rs(v):
+    return f"Rs {v:,.2f}"
+
+def _dstr(iso):
+    import datetime as _dt
+    y, m, d = (int(x) for x in iso.split("-"))
+    return _dt.date(y, m, d).strftime("%d %b %Y").lstrip("0")
+
+def _fp_diff(key):
+    if not PETROL or not PETROL.get("prev"):
+        return '<div class="fp-diff"></div>'
+    prev = PETROL["prev"].get(key)
+    if prev is None:
+        return '<div class="fp-diff"></div>'
+    diff = round(PETROL["prices"][key] - prev, 2)
+    if diff == 0:
+        return '<div class="fp-diff">No change</div>'
+    if diff > 0:
+        return f'<div class="fp-diff fp-up">+ {_rs(diff)}</div>'
+    return f'<div class="fp-diff fp-down">- {_rs(-diff)}</div>'
+
+def petrol_dynamic(ui):
+    if not PETROL:
+        return ui
+    names = [("petrol", "Petrol"), ("hsd", "Diesel (HSD)"), ("sko", "Kerosene (SKO)"), ("ldo", "Light Diesel (LDO)")]
+    cards = "\n".join(
+        f'<div class="fp-card"><div class="fp-name">{n}</div><div class="fp-price">{_rs(PETROL["prices"][k])}</div>{_fp_diff(k)}</div>'
+        for k, n in names)
+    ui = re.sub(r'(<div id="fp-cards" class="fp-cards">)[\s\S]*?(</div>\s*<p id="fp-meta")',
+                lambda m: m.group(1) + "\n" + cards + "\n" + m.group(2), ui)
+    ui = re.sub(r'(<p id="fp-meta"[^>]*>)[^<]*',
+                lambda m: m.group(1) + f'Effective {_dstr(PETROL["effective"])} · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre', ui)
+    rows = "".join(
+        f'<tr><td>{_dstr(h["date"])}</td><td>{h["petrol"]:.2f}</td><td>{h["hsd"]:.2f}</td><td>{h["sko"]:.2f}</td><td>{h["ldo"]:.2f}</td></tr>'
+        for h in PETROL.get("history", []))
+    ui = re.sub(r'(<div id="fp-history">)<table[\s\S]*?</table>',
+                lambda m: m.group(1) + '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + '</table>', ui)
+    return ui
+
 def home_page(path, row):
+    if PETROL:
+        strip = (f'<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">Petrol {_rs(PETROL["prices"]["petrol"])}'
+                 f' · Diesel (HSD) {_rs(PETROL["prices"]["hsd"])} · Updated {_dstr(PETROL["effective"])} · See all fuel prices</a>')
+    else:
+        strip = '<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">See today\'s fuel prices</a>'
     star_cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS and s != "wedding-invitation-maker")  # wedding gets the teal feature panel below
     sections = [f'<section class="cat-section star-section"><h2>Star Tools</h2><div class="grid">{star_cards}</div></section>']
     for cslug, cat in CATEGORIES.items():
@@ -305,7 +364,7 @@ def home_page(path, row):
 <body>
 {HEADER}
 <main class="wrap">
-<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">Petrol Rs 312.00 · Diesel (HSD) Rs 340.00 · Updated 3 Dec 2026 · See all fuel prices</a>
+{strip}
 <div class="hero">
 <h1>{esc(row['h1'])}</h1>
 <p>Free online tools made for Pakistan, bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
