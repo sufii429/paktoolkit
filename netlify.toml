@@ -10,3 +10,5 @@
 
 [functions]
   directory = "netlify/functions"
+
+# env vars configured 2026-12-04 (redeploy trigger)
