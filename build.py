@@ -362,6 +362,20 @@ def category_page(path, row):
 
 STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools, always on top of the homepage.
 
+# "Most Used" (Jellykit Phase 1, Mazeen's decision 5 Dec 2026): GA4-verified
+# top tool pages, last 30 days (5 Nov - 4 Dec 2026, 75 views). Homepage (42),
+# About (4) and the PARKed PDF Editor (5) were excluded, only tool pages kept.
+# Order is Mazeen's: CV Maker, PDF Tools, Urdu Voice Typing, AI Prompts,
+# Image Tools, Petrol Prices. Update monthly from GA4, never from guesses.
+MOST_USED = [
+    ("cv-maker", "CV Maker", "Fill a simple form and download a clean, ready-to-send CV as a PDF, free, in about 3 minutes."),
+    ("pdf-tools", "PDF Tools", "Edit, merge, split and convert PDFs without uploading them anywhere."),
+    ("urdu-voice-typing", "Urdu Voice Typing", "Speak Urdu and get written Urdu text, free, in your browser."),
+    ("ai-prompts", "AI Prompts", "Tested AI prompts, each one actually run on Gemini before publishing."),
+    ("image-tools", "Image Tools", "Compress images, make passport-size photos and convert JPG, PNG and WebP, free, in your browser."),
+    ("petrol-prices", "Petrol Prices", "Today's petrol, diesel, kerosene and light diesel prices in Pakistan, with a fuel cost calculator."),
+]
+
 # Petrol prices: petrol.json is the single source of truth (the bot updates
 # it after two-source verification). The baked HTML below is generated from
 # it at build time, so crawlers see the same current prices as visitors.
@@ -417,6 +431,10 @@ def home_page(path, row):
     else:
         strip = '<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">See today\'s fuel prices</a>'
     star_cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS and s != "wedding-invitation-maker")  # wedding gets the teal feature panel below
+    most_cards = "\n".join(
+        f'<a class="card tool-card" data-search="{esc(n + " " + b)}" href="/{s}/"><h3>{esc(n)}</h3><p>{esc(b)}</p></a>'
+        for s, n, b in MOST_USED)
+    most_section = f'<section class="cat-section"><h2>Most Used</h2><div class="grid">{most_cards}</div></section>'
     sections = [f'<section class="cat-section star-section"><h2>Star Tools</h2><div class="grid">{star_cards}</div></section>']
     for cslug, cat in CATEGORIES.items():
         cards = "\n".join(card(s) for s in cat["tools"])
@@ -431,6 +449,7 @@ def home_page(path, row):
 <p>Free online tools made for Pakistan, bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
 <input class="searchbox" id="toolSearch" type="search" placeholder="Search tools… try “bijli”, “pdf” or “zakat”" aria-label="Search tools">
 </div>
+{most_section}
 <section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
 <section class="wedding-panel"><h2 class="wedding-title">{esc(TOOLS["wedding-invitation-maker"]["name"])}</h2><p>{esc(TOOLS["wedding-invitation-maker"]["blurb"])}</p><a class="wedding-link" href="/wedding-invitation-maker/">{esc(TOOLS["wedding-invitation-maker"]["name"])}</a></section>
 <section class="ramadan-panel"><h2 class="ramadan-title">Ramadan Calendar 1448 AH</h2><p>Ramadan 1448 AH arrives in February 2027. Make your printable Ramadan calendar now with sehri and iftar times for your city, plus your own name band.</p><a class="ramadan-link" href="/ramadan-calendar-maker/">Make your Ramadan calendar</a></section>
