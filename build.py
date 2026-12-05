@@ -148,6 +148,7 @@ HEADER = """<header class="site"><div class="wrap header-in">
 <a href="/image-tools/">Image Tools</a>
 <a href="/pdf-tools/">PDF Tools</a>
 <a href="/everyday-calculators/">Everyday</a>
+<a href="/urdu-ai-tools/">Urdu AI Tools</a>
 <a href="/about/">About</a>
 </nav></div></header>"""
 
@@ -169,7 +170,7 @@ def footer(active="", extra=""):
 <p><strong>PakToolkit</strong>, free online tools for Pakistan. Every tool runs in your browser; your files never leave your device.</p>
 <p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a></p>
 <p>Our other projects: <a href="https://mrjobs.top/">MrJobs, Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha, Urdu Film Reviews</a></p>
-<p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Everyday Calculators</a> <a href="/cards-invitations/">Cards &amp; Invitations</a></p>
+<p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Everyday Calculators</a> <a href="/cards-invitations/">Cards &amp; Invitations</a> <a href="/urdu-ai-tools/">Urdu AI Tools</a> <a href="/ai-prompts/">AI Prompts</a></p>
 </div></footer>
 """ + tabbar(active) + """
 <script src="/assets/tools.js" defer></script>
@@ -227,6 +228,53 @@ CROSS_NOTES = {
     "image-compressor-to-kb": '<p class="note">Making a photo or document small enough for an online job application? If the form also needs the photo itself in passport size, start with our <a href="/passport-size-photo-maker/">passport size photo maker</a>. When everything is ready, see today\'s vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>, our sister project for job seekers.</p>',
 }
 
+# Body links from the internal-link naqsha (Hissa 2, PakToolkit, 2026-12-05).
+# Each note sits in the tool page body, after "How it works", with the exact
+# anchors from the naqsha. Hub pages get their links from HUB_LINKS.
+BODY_LINKS = {
+    # Item 1: AI cluster children -> urdu-ai-tools hub
+    "urdu-voice-typing": '<p class="note">Prefer speaking to typing? This is one of our <a href="/urdu-ai-tools/">Urdu AI tools</a>, alongside AI prompt packs for cards and photos.</p>',
+    "80s-lollywood-photo-prompt": '<p class="note">Love this look? See all our <a href="/urdu-ai-tools/">Urdu AI tools</a> for more photo and card prompts.</p>',
+    "90s-lollywood-poster-prompt": '<p class="note">More retro looks live in our <a href="/urdu-ai-tools/">Urdu AI tools</a> collection, photo and card prompts included.</p>',
+    "70s-studio-portrait-prompt": '<p class="note">See the full <a href="/urdu-ai-tools/">Urdu AI tools</a> collection for more studio and film-style prompts.</p>',
+    "vhs-photo-prompt": '<p class="note">More retro photo prompts are in our <a href="/urdu-ai-tools/">Urdu AI tools</a> collection.</p>',
+    "classic-film-scene-prompt": '<p class="note">Browse all our <a href="/urdu-ai-tools/">Urdu AI tools</a> for more film and photo prompts.</p>',
+    "baraat-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. See the full collection for more wedding card prompts.</p>',
+    "walima-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. See the full collection for more wedding card prompts.</p>',
+    "save-the-date-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. See the full collection for more wedding card prompts.</p>',
+    # Items 2-4: image triangle
+    "passport-size-photo-maker": '<p class="note">Need it smaller for an upload? <a href="/image-compressor-to-kb/">Compress your photo to 20 KB</a> for online forms, or <a href="/image-converter/">convert your photo to JPG or PNG</a> first.</p>',
+    "image-compressor-to-kb": '<p class="note">Need the photo itself in passport size? <a href="/passport-size-photo-maker/">Make a passport size photo online</a> first, then compress it here.</p>',
+    "image-converter": '<p class="note">Need it in passport size? Use our <a href="/passport-size-photo-maker/">passport size photo maker</a> first, then convert it here.</p>',
+    # Items 5-8: money cluster
+    "bijli-bill-calculator": "<p class=\"note\">Fuel is the other monthly bill: check <a href=\"/petrol-prices/\">today's petrol price in Pakistan</a> alongside your bijli estimate.</p>",
+    "salary-tax-calculator-pakistan": "<p class=\"note\">Planning the month? Check the <a href=\"/petrol-prices/\">petrol price in Pakistan today</a>, and <a href=\"/zakat-calculator/\">calculate your zakat</a> if the year has turned.</p>",
+    "zakat-calculator": '<p class="note">Zakat done? Check your <a href="/salary-tax-calculator-pakistan/">salary tax calculator 2026-27</a> to see what the year costs in tax too.</p>',
+    "petrol-prices": '<p class="note">Fuel is only one monthly cost: <a href="/bijli-bill-calculator/">estimate your bijli bill</a> for the same month.</p>',
+    # Items 10, 12: seasonal cluster
+    "eid-card-maker": '<p class="note">Before Eid, plan the month with our <a href="/ramadan-calendar-maker/">Ramadan calendar with sehri and iftar times</a>.</p>',
+    "ramadan-calendar-maker": '<p class="note">When Ramadan ends, <a href="/eid-card-maker/">make an Eid card with your name</a> to share with family.</p>',
+    "wedding-invitation-maker": '<p class="note">Making cards for the whole wedding? Try our <a href="/nikah-card-prompt/">Nikah card</a> and <a href="/mehndi-card-prompt/">Mehndi card</a> prompts to design matching cards with AI.</p>',
+    "nikah-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. Turn the card into a full invitation with our <a href="/wedding-invitation-maker/">wedding invitation maker</a>.</p>',
+    "mehndi-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. Turn the card into a full invitation with our <a href="/wedding-invitation-maker/">wedding invitation maker</a>.</p>',
+    # Item 13: PDF cluster, every page links the other three
+    "merge-pdf": '<p class="note">Also need to <a href="/split-pdf/">split a PDF</a>, <a href="/jpg-to-pdf/">convert JPG to PDF</a> or <a href="/pdf-editor/">edit PDF text online</a>? All of them run in your browser, free.</p>',
+    "split-pdf": '<p class="note">Also need to <a href="/merge-pdf/">merge PDF files</a>, <a href="/jpg-to-pdf/">convert JPG to PDF</a> or <a href="/pdf-editor/">edit PDF text online</a>? All of them run in your browser, free.</p>',
+    "jpg-to-pdf": '<p class="note">Also need to <a href="/merge-pdf/">merge PDF files</a>, <a href="/split-pdf/">split a PDF</a> or <a href="/pdf-editor/">edit PDF text online</a>? All of them run in your browser, free.</p>',
+    "pdf-editor": '<p class="note">Also need to <a href="/merge-pdf/">merge PDF files</a>, <a href="/split-pdf/">split a PDF</a> or <a href="/jpg-to-pdf/">convert JPG to PDF</a>? All of them run in your browser, free.</p>',
+    # Items 14-15: job cluster
+    "cv-maker": '<p class="note">Finish the application with a <a href="/email-signature-maker/">professional email signature</a> to match your CV.</p>',
+    "email-signature-maker": '<p class="note">Sending the CV with it? <a href="/cv-maker/">Make a professional CV</a> first, then add this signature.</p>',
+    "invoice-maker": '<p class="note">Freelancing? Keep a <a href="/cv-maker/">free CV maker</a> ready for the next client or job application.</p>',
+}
+
+HUB_LINKS = {
+    # Item 11: cards-invitations hub -> ramadan + eid
+    "cards-invitations": '<p class="note">Planning for Ramadan? Make a <a href="/ramadan-calendar-maker/">Ramadan calendar with sehri and iftar times</a> for your city. For Eid, <a href="/eid-card-maker/">make an Eid card with your name</a> and share it on WhatsApp.</p>',
+    # Item 1 fallback: ai-prompts hub -> urdu-ai-tools hub
+    "ai-prompts": '<p class="note">These prompts are part of our <a href="/urdu-ai-tools/">Urdu AI tools</a> collection, which also includes Urdu voice typing: speak in Urdu and get text, free, in your browser.</p>',
+}
+
 def tool_page(path, row):
     slug = path.strip("/")
     t = TOOLS[slug]
@@ -266,6 +314,7 @@ def tool_page(path, row):
 <p><strong>Worked example:</strong> {esc(example)}</p>
 {CROSS_NOTES.get(slug, '')}
 {INT_NOTES.get(slug, '')}
+{BODY_LINKS.get(slug, '')}
 {t['extra']}
 <h2>Frequently asked questions</h2>
 {faq_html(t['faqs'])}
@@ -296,6 +345,7 @@ def category_page(path, row):
 <div class="grid">{cards}</div>
 <p class="small">Every tool on PakToolkit is free, needs no sign-up, and runs in your browser, your files never leave your device.</p>
 {body_html}
+{HUB_LINKS.get(slug, '')}
 </main>
 {footer(TAB_FOR_CAT[slug])}"""
 
@@ -372,6 +422,7 @@ def home_page(path, row):
 </div>
 <section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
 <section class="wedding-panel"><h2 class="wedding-title">{esc(TOOLS["wedding-invitation-maker"]["name"])}</h2><p>{esc(TOOLS["wedding-invitation-maker"]["blurb"])}</p><a class="wedding-link" href="/wedding-invitation-maker/">{esc(TOOLS["wedding-invitation-maker"]["name"])}</a></section>
+<section class="ramadan-panel"><h2 class="ramadan-title">Ramadan Calendar 1448 AH</h2><p>Ramadan 1448 AH arrives in February 2027. Make your printable Ramadan calendar now with sehri and iftar times for your city, plus your own name band.</p><a class="ramadan-link" href="/ramadan-calendar-maker/">Make your Ramadan calendar</a></section>
 {''.join(sections)}
 <section class="panel-block">
 <h2>Why PakToolkit</h2>
