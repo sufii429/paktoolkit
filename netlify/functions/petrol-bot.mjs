@@ -1,6 +1,10 @@
 // PakToolkit petrol price bot (Netlify scheduled function), v2.
-// Runs Mon-Fri 08:05 PKT. Primary source: PSO's own fuel-prices page, which
-// publishes the OGRA-notified prices (all four fuels, absolute values).
+// Runs Mon-Sat 08:05 PKT. Saturday run exists so a Friday-night OGRA
+// announcement (effective Saturday) is recorded the next morning —
+// Mon-Fri only missed it on 5 Dec 2026 and the site + WhatsApp digest
+// showed stale prices all weekend. Primary source: PSO's own
+// fuel-prices page, which publishes the OGRA-notified prices
+// (all four fuels, absolute values).
 // Cross-check: reputable news coverage of the OGRA announcement (publisher
 // feeds + Bing/Google News discovery; Dawn headlines state the changes and
 // can confirm PSO's absolutes against the current file). petrol.json is
@@ -12,7 +16,7 @@
 // Env vars (Netlify UI):
 //   GITHUB_TOKEN       fine-grained PAT, sufii429/paktoolkit, Contents RW
 //   PETROL_BOT_WRITE   "1" arms price writes; anything else = watch mode
-export const config = { schedule: "5 3 * * 1-5" };
+export const config = { schedule: "5 3 * * 1-6" };
 
 const RAW_JSON = "https://raw.githubusercontent.com/sufii429/paktoolkit/main/petrol.json";
 const API = "https://api.github.com/repos/sufii429/paktoolkit/contents/";
