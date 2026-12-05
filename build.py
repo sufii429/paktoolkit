@@ -150,20 +150,24 @@ HEADER = """<header class="site"><div class="wrap header-in">
 <a href="/everyday-calculators/">Everyday</a>
 <a href="/urdu-ai-tools/">Urdu AI Tools</a>
 <a href="/about/">About</a>
+<button class="nav-search" type="button" data-open-search aria-label="Search tools">🔍 Search <span class="search-kbd">Ctrl K</span></button>
 </nav></div></header>"""
 
 TABS = [("home", "/", "🏠", "Home"), ("calc", "/pakistan-calculators/", "🧮", "Calc"),
         ("image", "/image-tools/", "🖼️", "Image"), ("pdf", "/pdf-tools/", "📄", "PDF"),
-        ("about", "/about/", "👤", "About")]
+        ("about", "/about/", "👤", "About"), ("search", "#search", "🔍", "Search")]
 TAB_FOR_CAT = {"pakistan-calculators": "calc", "everyday-calculators": "calc",
                "image-tools": "image", "pdf-tools": "pdf", "cards-invitations": "",
                "urdu-ai-tools": "", "ai-prompts": ""}
 
 def tabbar(active):
-    links = "".join(
-        f'<a href="{href}"{" class=\"on\"" if key == active else ""}><span class="ic">{icon}</span>{label}</a>'
-        for key, href, icon, label in TABS)
-    return f'<nav class="tabbar">{links}</nav>'
+    parts = []
+    for key, href, icon, label in TABS:
+        if key == "search":
+            parts.append(f'<a href="#search" data-open-search><span class="ic">{icon}</span>{label}</a>')
+        else:
+            parts.append(f'<a href="{href}"{" class=\"on\"" if key == active else ""}><span class="ic">{icon}</span>{label}</a>')
+    return f'<nav class="tabbar">{"".join(parts)}</nav>'
 
 def footer(active="", extra=""):
     return """<footer class="site"><div class="wrap">
@@ -177,6 +181,13 @@ def footer(active="", extra=""):
 """ + extra + """
 <div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic, no advertising cookies, and nothing you enter in a tool ever leaves your device. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
 <script>(function(){try{var k="pt-cookie-consent";if(!localStorage.getItem(k)){var b=document.getElementById("cookiebar");if(b){b.hidden=false;document.getElementById("cookieok").addEventListener("click",function(){try{localStorage.setItem(k,"1");}catch(e){}b.hidden=true;});}}}catch(e){}})();</script>
+<div class="search-palette" id="search-palette" hidden role="dialog" aria-label="Search tools">
+<div class="search-box">
+<input id="search-input" type="search" placeholder="Search tools, try 'passport' or 'zakat'" aria-label="Search tools" autocomplete="off">
+<div id="search-results" role="listbox" aria-label="Results"></div>
+<p class="search-hint">Up and down to move, Enter to open, Esc to close</p>
+</div>
+</div>
 </body></html>"""
 
 def card(slug):
@@ -509,6 +520,21 @@ def main():
         with open(out, "w", encoding="utf-8") as f:
             f.write(content)
         built.append(row["url"])
+    # Ctrl+K search index (Phase 1): one entry per built page, title + one-line
+    # description, so a new page joins search automatically at build time.
+    _index = []
+    for _path, _row in META.items():
+        _index.append({
+            "u": _path,
+            "t": _row["h1"],
+            "d": _row["meta_description"],
+            "k": _row["title"].replace(" | PakToolkit", "") + " " + _path.strip("/").replace("-", " "),
+        })
+    with open(os.path.join(DIST, "assets", "search-index.json"), "w", encoding="utf-8") as _f:
+        json.dump(_index, _f, ensure_ascii=False)
+    print(f"Search index: {len(_index)} pages")
+    if len(_index) != len(built):
+        raise SystemExit(f"Search index mismatch: {len(_index)} entries vs {len(built)} pages")
     copy_asset(os.path.join(HERE, "style.css"), os.path.join(DIST, "assets", "style.css"))
     copy_asset(os.path.join(HERE, "tools.js"), os.path.join(DIST, "assets", "tools.js"))
     copy_asset(os.path.join(HERE, "petrol.json"), os.path.join(DIST, "assets", "petrol.json"))

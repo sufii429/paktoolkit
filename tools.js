@@ -2154,11 +2154,79 @@ function initCV(){
   addExp(); addEdu(); update();
 }
 
+/* Ctrl+K search (Phase 1, 2026-12-05): build-time index at /assets/search-index.json */
+var SEARCH_INDEX = null, SEARCH_SEL = -1;
+function sEsc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function searchRank(q, idx) {
+  q = (q || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  if (!q) return [];
+  var words = q.split(" "), out = [];
+  for (var i = 0; i < idx.length; i++) {
+    var it = idx[i], hay = (it.t + " " + it.d + " " + it.k).toLowerCase(), score = 0, ok = true;
+    for (var w = 0; w < words.length; w++) {
+      if (hay.indexOf(words[w]) < 0) { ok = false; break; }
+      if (it.t.toLowerCase().indexOf(words[w]) === 0) score += 30;
+      else if (it.t.toLowerCase().indexOf(words[w]) > 0) score += 20;
+      else if (it.k.toLowerCase().indexOf(words[w]) >= 0) score += 12;
+      else score += 6;
+    }
+    if (ok) out.push({ it: it, score: score });
+  }
+  out.sort(function(a, b){ return b.score - a.score; });
+  return out.slice(0, 8).map(function(x){ return x.it; });
+}
+function initSearch() {
+  var pal = $("search-palette"), input = $("search-input"), box = $("search-results");
+  if (!pal || !input || !box) return;
+  window.PTSearch = { rank: searchRank };
+  function loadIndex(cb) {
+    if (SEARCH_INDEX) { cb(); return; }
+    fetch("/assets/search-index.json").then(function(r){ return r.json(); }).then(function(j){
+      SEARCH_INDEX = j; cb();
+    }).catch(function(){ box.innerHTML = '<p class="search-none">Search is unavailable right now. Try the homepage list instead.</p>'; });
+  }
+  function render() {
+    if (!SEARCH_INDEX) { box.innerHTML = '<p class="search-none">Loading search...</p>'; return; }
+    var res = searchRank(input.value, SEARCH_INDEX);
+    SEARCH_SEL = res.length ? 0 : -1;
+    if (!input.value.trim()) { box.innerHTML = '<p class="search-none">Type a tool name, try "passport", "zakat" or "pdf".</p>'; return; }
+    if (!res.length) { box.innerHTML = '<p class="search-none">No tool matches that. Try a shorter word.</p>'; return; }
+    box.innerHTML = res.map(function(it, i){
+      return '<a class="search-hit' + (i === SEARCH_SEL ? ' sel' : '') + '" href="' + it.u + '"><span class="search-hit-t">' + sEsc(it.t) + '</span><span class="search-hit-d">' + sEsc(it.d) + '</span></a>';
+    }).join("");
+  }
+  function openPal(){ pal.hidden = false; input.value = ""; render(); loadIndex(render); setTimeout(function(){ input.focus(); }, 0); }
+  function closePal(){ pal.hidden = true; }
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
+    if (pal.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closePal(); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      var hits = box.querySelectorAll(".search-hit");
+      if (!hits.length) return;
+      SEARCH_SEL = e.key === "ArrowDown" ? (SEARCH_SEL + 1) % hits.length : (SEARCH_SEL - 1 + hits.length) % hits.length;
+      for (var i = 0; i < hits.length; i++) hits[i].classList.toggle("sel", i === SEARCH_SEL);
+      return;
+    }
+    if (e.key === "Enter") {
+      var hits2 = box.querySelectorAll(".search-hit");
+      if (hits2.length) { e.preventDefault(); window.location.href = hits2[Math.max(0, SEARCH_SEL)].getAttribute("href"); }
+    }
+  });
+  input.addEventListener("input", render);
+  pal.addEventListener("click", function(e){ if (e.target === pal) closePal(); });
+  var triggers = document.querySelectorAll("[data-open-search]");
+  for (var t = 0; t < triggers.length; t++) {
+    triggers[t].addEventListener("click", function(e){ e.preventDefault(); openPal(); });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
   initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge(); initPetrolStrip(); initPetrol();
-  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV();
+  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
   if (window.initEid) initEid();

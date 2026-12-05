@@ -14,6 +14,10 @@ header.site{background:var(--green);position:sticky;top:0;z-index:20;border-bott
 nav.mainnav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 nav.mainnav a{text-decoration:none;color:#fff;padding:8px 12px;border:1.5px solid rgba(255,255,255,.9);border-radius:0;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:.92rem}
 nav.mainnav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.nav-search{font:inherit;cursor:pointer;background:transparent;color:#fff;padding:8px 12px;border:1.5px solid rgba(255,255,255,.9);border-radius:0;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem}
+.nav-search:hover{background:rgba(255,255,255,.16)}
+.search-kbd{font-size:.72rem;border:1px solid rgba(255,255,255,.7);padding:1px 5px}
+@media(max-width:700px){.nav-search{flex:none;white-space:nowrap;background:#fff;border:2px solid var(--ink);min-height:40px;padding:8px 14px;color:var(--ink)}.nav-search:hover{background:#fff}.search-kbd{display:none}}
 .hero{background:var(--green);border:3px solid var(--ink);border-radius:0;padding:38px 30px 34px;margin:20px 0 6px;color:#fff;box-shadow:none}
 .hero h1{font-size:2.1rem;margin:0 0 14px;line-height:1.05;color:#fff;font-weight:900;letter-spacing:-.02em;display:inline-block;border-bottom:7px solid var(--marigold);padding-bottom:10px}
 .hero p{color:#fff;max-width:640px;margin:0 0 18px}
@@ -98,7 +102,7 @@ canvas.preview, img.preview{max-width:100%;border:1px solid var(--line);border-r
   .result .big{font-size:1.8rem}
   .result table{text-align:left;border-radius:0;overflow:hidden}
   /* bottom tab bar */
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:2.5px solid var(--ink);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:2.5px solid var(--ink);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:#7d9184;text-decoration:none;padding:3px 0}
   .tabbar a .ic{font-size:1.28rem;line-height:1.25}
   .tabbar a.on{color:var(--green-dark)}
@@ -195,6 +199,17 @@ details.wsub summary{font-size:.95rem}
 .wedding-title{font-size:1.65rem;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff}
 .wedding-panel p{font-size:.95rem;line-height:1.6;color:#E6F2F2;max-width:38ch;margin:10px 0 0}
 .wedding-link{display:inline-block;color:#fff;font-weight:700;font-size:.95rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:6px 0;margin-top:12px;min-height:44px}
+.search-palette{position:fixed;inset:0;z-index:60;background:rgba(20,20,20,.45);display:flex;align-items:flex-start;justify-content:center;padding:12vh 14px 14px}
+.search-palette[hidden]{display:none}
+.search-box{width:100%;max-width:560px;background:var(--paper);border:2.5px solid var(--ink)}
+.search-box input{width:100%;border:0;border-bottom:2.5px solid var(--ink);background:var(--paper);font:inherit;font-size:1.05rem;font-weight:700;padding:14px 16px;outline:none;color:var(--ink)}
+.search-hit{display:block;padding:10px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid #E7E2D8}
+.search-hit-t{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-size:1rem}
+.search-hit-d{display:block;font-size:.86rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.search-hit.sel{background:var(--marigold)}
+.search-hit.sel .search-hit-d{color:var(--ink)}
+.search-none{padding:14px 16px;color:var(--muted);font-size:.92rem;margin:0}
+.search-hint{padding:8px 16px;margin:0;font-size:.78rem;color:var(--muted);border-top:1px solid #E7E2D8}
 .ramadan-panel{background:var(--green);border:3px solid var(--ink);padding:20px;margin:0 0 14px;color:#fff}
 .ramadan-title{font-size:1.65rem;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0;color:#fff}
 .ramadan-panel p{font-size:.95rem;line-height:1.6;color:#EAF4EC;max-width:38ch;margin:10px 0 0}
