@@ -86,11 +86,21 @@ def schema_for(path, row, extra=None):
             out.append(ld({"@context": "https://schema.org", "@type": "HowTo", "name": "How to use " + tool["name"],
                            "step": [{"@type": "HowToStep", "position": i + 1, "text": s} for i, s in enumerate(tool["steps"])]}))
     if "ItemList" in types:
-        cat = CATEGORIES[path.strip("/")]
-        items = []
-        for i, slug in enumerate(cat["tools"], 1):
-            items.append({"@type": "ListItem", "position": i, "name": TOOLS[slug]["name"], "url": BASE + "/" + slug + "/"})
-        out.append(ld({"@context": "https://schema.org", "@type": "ItemList", "name": row["h1"], "itemListElement": items}))
+        if path == "/tools/":
+            # Directory page: the ItemList is every tool, category by category.
+            items = []
+            pos = 1
+            for _cslug, _cat in CATEGORIES.items():
+                for _slug in _cat["tools"]:
+                    items.append({"@type": "ListItem", "position": pos, "name": TOOLS[_slug]["name"], "url": BASE + "/" + _slug + "/"})
+                    pos += 1
+            out.append(ld({"@context": "https://schema.org", "@type": "ItemList", "name": row["h1"], "itemListElement": items}))
+        else:
+            cat = CATEGORIES[path.strip("/")]
+            items = []
+            for i, slug in enumerate(cat["tools"], 1):
+                items.append({"@type": "ListItem", "position": i, "name": TOOLS[slug]["name"], "url": BASE + "/" + slug + "/"})
+            out.append(ld({"@context": "https://schema.org", "@type": "ItemList", "name": row["h1"], "itemListElement": items}))
     if "BreadcrumbList" in types and "WebApplication" not in types:
         name = row["h1"]
         out.append(ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -150,6 +160,7 @@ HEADER = """<header class="site"><div class="wrap header-in">
 <a href="/everyday-calculators/">Everyday</a>
 <a href="/urdu-ai-tools/">Urdu AI Tools</a>
 <a href="/about/">About</a>
+<a href="/tools/">All Tools</a>
 <button class="nav-search" type="button" data-open-search aria-label="Search tools">🔍 Search <span class="search-kbd">Ctrl K</span></button>
 </nav></div></header>"""
 
@@ -424,6 +435,45 @@ def petrol_dynamic(ui):
                 lambda m: m.group(1) + '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + '</table>', ui)
     return ui
 
+def dir_card(path):
+    # Directory card: same wording as the search index (h1 + meta description),
+    # so the palette and the directory never disagree.
+    r = META[path]
+    return f'<a class="card tool-card" data-search="{esc(r["h1"] + " " + r["meta_description"])}" href="{path}"><h3>{esc(r["h1"])}</h3><p>{esc(r["meta_description"])}</p></a>'
+
+def directory_page(path, row):
+    # Every page except this one, grouped by its real category. A new tool
+    # joins automatically: it is in META and in its category's tool list.
+    seen = set()
+    sections = []
+    for cslug, cat in CATEGORIES.items():
+        cards = "\n".join(dir_card("/" + s + "/") for s in cat["tools"])
+        seen.update("/" + s + "/" for s in cat["tools"])
+        seen.add("/" + cslug + "/")
+        sections.append(f'<section class="cat-section"><h2><a href="/{cslug}/">{esc(cat["name"])}</a> ({len(cat["tools"])})</h2><div class="grid">{cards}</div></section>')
+    more = ["/"] + ["/" + k + "/" for k in TRUST]
+    more_cards = "\n".join(dir_card(p) for p in more)
+    seen.update(more)
+    sections.append(f'<section class="cat-section"><h2>More Pages ({len(more)})</h2><div class="grid">{more_cards}</div></section>')
+    missing = set(META.keys()) - seen - {"/tools/"}
+    extra = seen - set(META.keys())
+    if missing or extra:
+        raise SystemExit(f"Directory incomplete: missing={sorted(missing)} extra={sorted(extra)}")
+    total = len(seen)
+    return f"""{head(row, path)}
+<body>
+{HEADER}
+<main class="wrap">
+<div class="hero">
+<h1>{esc(row['h1'])}</h1>
+<p>{esc(row['meta_description'])}</p>
+<p>All {total} pages on PakToolkit, grouped by category. New tools join this list automatically.</p>
+<button class="btn-primary" type="button" data-open-search>Search tools (Ctrl+K)</button>
+</div>
+{''.join(sections)}
+</main>
+{footer('tools')}"""
+
 def home_page(path, row):
     if PETROL:
         strip = (f'<a class="petrol-strip" id="petrol-strip" href="/petrol-prices/">Petrol {_rs(PETROL["prices"]["petrol"])}'
@@ -533,6 +583,8 @@ def main():
             content, out = tool_page(path, row), os.path.join(DIST, path.strip("/"), "index.html")
         elif path.strip("/") in TRUST:
             content, out = trust_page(path, row), os.path.join(DIST, path.strip("/"), "index.html")
+        elif path == "/tools/":
+            content, out = directory_page(path, row), os.path.join(DIST, "tools", "index.html")
         else:
             raise SystemExit("No renderer for " + path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
