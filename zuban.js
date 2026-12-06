@@ -37,7 +37,7 @@
   upd(); ta.addEventListener('input', save);
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, wantOn = false, listening = false;
-  if(!SR){ status.textContent = 'Is browser mein voice typing nahi chalti — Chrome istemal karein.'; mic.disabled = true; }
+  if(!SR){ status.textContent = 'Is browser mein voice typing nahi chalti, Chrome istemal karein.'; mic.disabled = true; }
   else{
     rec = new SR(); rec.interimResults = true; rec.continuous = true;
     rec.onresult = function(ev){
@@ -55,7 +55,7 @@
     };
     rec.onerror = function(ev){
       if(ev.error === 'not-allowed'){ wantOn = false; listening = false; mic.textContent = '🎙'; micLabel.textContent = 'Start';
-        status.textContent = 'Mic ki ijazat nahi mili — browser ke address bar se mic allow karein.'; }
+        status.textContent = 'Mic ki ijazat nahi mili, browser ke address bar se mic allow karein.'; }
     };
   }
   mic.addEventListener('click', function(){
@@ -70,7 +70,7 @@
   });
   document.getElementById('zv-clear').addEventListener('click', function(){
     lastDeleted = ta.value; ta.value = ''; save(); undoBtn.style.display = '';
-    status.textContent = 'Saaf ho gaya — wapis lane ke liye Undo dabayein.';
+    status.textContent = 'Saaf ho gaya, wapis lane ke liye Undo dabayein.';
   });
   undoBtn.addEventListener('click', function(){ ta.value = lastDeleted; lastDeleted = ''; save(); undoBtn.style.display = 'none'; });
   document.getElementById('zv-share').addEventListener('click', function(){
