@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-04T09:33:58.171Z",
-  "outcome": "updated",
-  "detail": " fetch-fail:Dawn no-prices:The Express Tribune unresolved-link:Dawn unresolved-link:Business Recorder {\"petrol\":311,\"hsd\":342,\"sko\":257.67,\"ldo\":207.27} via PSO + Dawn (headline)"
+  "lastRun": "2026-12-07T03:05:20.100Z",
+  "outcome": "no-change",
+  "detail": " prices unchanged, confirmed by PSO + Shell Pakistan (price-board)"
 }
