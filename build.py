@@ -270,7 +270,7 @@ BODY_LINKS = {
     "image-converter": '<p class="note">Need it in passport size? Use our <a href="/passport-size-photo-maker/">passport size photo maker</a> first, then convert it here.</p>',
     # Items 5-8: money cluster
     "bijli-bill-calculator": "<p class=\"note\">Fuel is the other monthly bill: check <a href=\"/petrol-prices/\">today's petrol price in Pakistan</a> alongside your bijli estimate.</p>",
-    "salary-tax-calculator-pakistan": "<p class=\"note\">Planning the month? Check the <a href=\"/petrol-prices/\">petrol price in Pakistan today</a>, and <a href=\"/zakat-calculator/\">calculate your zakat</a> if the year has turned.</p>",
+    "salary-tax-calculator-pakistan": "<p class=\"note\">Planning the month? Check the <a href=\"/petrol-prices/\">petrol price in Pakistan today</a>, and <a href=\"/zakat-calculator/\">calculate your zakat</a> if the year has turned. Need the IBAN of your salary account? <a href=\"/iban-generator/\">Generate your Pakistani IBAN</a> from the account number.</p>",
     "zakat-calculator": '<p class="note">Zakat done? Check your <a href="/salary-tax-calculator-pakistan/">salary tax calculator 2026-27</a> to see what the year costs in tax too.</p>',
     "petrol-prices": '<p class="note">Fuel is only one monthly cost: <a href="/bijli-bill-calculator/">estimate your bijli bill</a> for the same month.</p>',
     # Items 10, 12: seasonal cluster

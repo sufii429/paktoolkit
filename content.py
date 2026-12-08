@@ -7,7 +7,7 @@ CATEGORIES = {
         "name": "Pakistan Calculators",
         "icon": "🧮",
         "intro": "These calculators are built only for Pakistan: the daily petrol prices with OGRA rates, the bijli bill calculator Pakistan users search for every month, salary tax for 2026-27, the MDCAT aggregate formula, zakat with the government-notified nisab, and the Marla/Kanal land converter. Every figure is calculated on your own phone or computer, nothing is sent anywhere.",
-        "tools": ["petrol-prices", "bijli-bill-calculator", "marla-kanal-converter", "salary-tax-calculator-pakistan", "mdcat-aggregate-calculator", "zakat-calculator"],
+        "tools": ["petrol-prices", "bijli-bill-calculator", "marla-kanal-converter", "salary-tax-calculator-pakistan", "mdcat-aggregate-calculator", "zakat-calculator", "iban-generator"],
     },
     "image-tools": {
         "name": "Image Tools",
@@ -165,6 +165,39 @@ TOOLS["marla-kanal-converter"] = _tool(
 <tr><td>10 Marla</td><td>10</td><td>2,722.5</td></tr>
 <tr><td>1 Kanal</td><td>20</td><td>5,445</td></tr>
 <tr><td>1 Acre</td><td>160</td><td>43,560</td></tr></table>""")
+
+TOOLS["iban-generator"] = _tool(
+    "iban-generator", "pakistan-calculators", "IBAN Generator", "🏦",
+    "Generate a Pakistani IBAN from your bank account number, and validate any PK IBAN, free, in your browser.",
+    "This IBAN generator Pakistan bank customers can use builds the full 24-character IBAN from your account number: pick your bank, type the account number, and get the IBAN with its check digits worked out for you. On the same page there is an IBAN validator: paste any Pakistani IBAN and it tells you whether the IBAN is genuinely valid and which bank it belongs to. Your account number never leaves your device, everything is calculated in your browser and nothing is sent or saved anywhere.",
+    """
+<label for="ib-bank">Select your bank</label>
+<select id="ib-bank"><option value="">Select your bank</option></select>
+<label for="ib-account">Account number</label>
+<input id="ib-account" type="text" inputmode="numeric" autocomplete="off" placeholder="Your account number (up to 16 digits)">
+<p class="small">Type the full account number exactly as your bank shows it, including any branch code at the start. Shorter numbers are padded with zeros at the start automatically, the way IBANs are built.</p>
+<button class="btn" id="ib-go" type="button">Generate IBAN</button>
+<button class="btn" id="ib-clear" type="button">Clear</button>
+<div class="result" id="ib-result" role="status" aria-live="polite"></div>
+<h3>IBAN validator: check an IBAN</h3>
+<label for="ib-check-input">IBAN to check</label>
+<input id="ib-check-input" type="text" autocomplete="off" placeholder="PK36 .... .... .... .... .... ....">
+<button class="btn" id="ib-check-go" type="button">Validate IBAN</button>
+<div class="result" id="ib-check-result" role="status" aria-live="polite"></div>
+""",
+    ["Pick your bank from the list and type your full account number, then press Generate IBAN.",
+     "Copy the IBAN and use it wherever a bank, employer or payment service asks for your IBAN.",
+     "To check an IBAN someone sent you, paste it in the validator on this page and press Validate IBAN."],
+    "A Pakistani IBAN has 24 characters: PK for Pakistan, 2 check digits, a 4-letter bank code (the first four letters of the bank's SWIFT code) and a 16-digit account number. The check digits come from the MOD-97 calculation in the State Bank of Pakistan's IBAN standard: the bank code and the padded account number are converted to a long number, and the check digits are chosen so that the whole IBAN, rearranged, divides by 97 with remainder 1. The validator runs that same MOD-97 test, which is why a single wrong digit anywhere makes an IBAN fail. One caution: a few banks build the 16 digits from a branch code plus a shorter account number in their own way, so if your bank prints your IBAN in its app or on your statement, prefer that one. This generator follows the standard rule, and the disclaimer below applies.",
+    "Example: a Meezan Bank account number 12345678901234 becomes the IBAN PK02 MEZN 0012 3456 7890 1234.",
+    [("What is an IBAN?", "IBAN is the International Bank Account Number, a standard format for a bank account used for transfers in Pakistan and abroad. In Pakistan it is always 24 characters and starts with PK."),
+     ("Is it safe to type my account number here?", "Yes. The calculation runs entirely in your browser, on your own device. Your account number is never sent to PakToolkit or anywhere else, and nothing you type is saved. Close the tab and it is gone."),
+     ("Which banks does the generator cover?", "25 Pakistani banks and wallets, including Meezan, HBL, UBL, MCB, Allied, Bank Alfalah, National Bank, BankIslami, Dubai Islamic and Easypaisa Bank. The validator checks any Pakistani IBAN, not just these, and names the bank for every bank code we know."),
+     ("My generated IBAN looks different from the one in my bank app. Why?", "Some banks build the 16 digits from a branch code plus your account number in their own format, which can differ from the standard padding this generator uses. Always prefer the IBAN your bank itself gives you for important payments, and use this tool as a quick check."),
+     ("What does the validator actually check?", "It checks the length and format, runs the MOD-97 check-digit test that every real IBAN must pass, and reads the 4-letter bank code to name the bank and show the account number inside the IBAN.")],
+    False,
+    """<h3>Disclaimer</h3>
+<p class="note">This is an independent tool and is not affiliated with any bank. IBANs are generated with the standard State Bank of Pakistan format and the MOD-97 check, but always verify the IBAN with your bank, or in your bank's own app, before relying on it for an important payment.</p>""")
 
 TOOLS["salary-tax-calculator-pakistan"] = _tool(
     "salary-tax-calculator-pakistan", "pakistan-calculators", "Salary Tax Calculator 2026-27", "🧾",

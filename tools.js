@@ -2154,6 +2154,117 @@ function initCV(){
   addExp(); addEdu(); update();
 }
 
+/* ============ 22. IBAN Generator + Validator ============ */
+/* Ported from Mazeen's Ibangen project (2026-12-08), with three bank-code
+   corrections verified against SBP/SWIFT sources the same day: UBL is UNIL
+   (not UBLB), Allied Bank is ABPA (not ABPL), NBP is NBPA (not NBPK).
+   Check digits use the standard formula (98 - mod 97); the original's
+   (98 - r) % 97 produced 01 instead of 98 whenever the remainder was 0. */
+var IBAN_BANKS = [
+  ["ABPA", "Allied Bank"], ["AIIN", "Al Baraka Bank"], ["ASCM", "Askari Bank"],
+  ["BAHL", "Bank AL Habib"], ["ALFH", "Bank Alfalah"], ["BKIP", "BankIslami"],
+  ["SUMB", "Bank Makramah (formerly Summit Bank)"], ["KHYB", "Bank of Khyber"],
+  ["BPUN", "Bank of Punjab"], ["DUIB", "Dubai Islamic Bank"], ["TMFB", "Easypaisa Bank"],
+  ["FAYS", "Faysal Bank"], ["HABB", "Habib Bank (HBL)"], ["MPBL", "Habib Metropolitan Bank"],
+  ["JSBL", "JS Bank"], ["MUCB", "MCB Bank"], ["MCIB", "MCB Islamic Bank"],
+  ["MEZN", "Meezan Bank"], ["NBPA", "National Bank of Pakistan"], ["SAMB", "Samba Bank"],
+  ["SAUD", "Silkbank"], ["SIND", "Sindh Bank"], ["SONE", "Soneri Bank"],
+  ["SCBL", "Standard Chartered Bank"], ["UNIL", "United Bank (UBL)"]
+];
+var IBAN_EXTRA_BANKS = {
+  "JCMA": "Mobilink Microfinance Bank (JazzCash)", "WMBL": "Mobilink Microfinance Bank (JazzCash)",
+  "CITI": "Citibank", "DEUT": "Deutsche Bank", "BKCH": "Bank of China", "ICBK": "ICBC Pakistan",
+  "ZTBL": "Zarai Taraqiati Bank", "NRSP": "NRSP Bank", "KHBL": "Khushhali Microfinance Bank",
+  "FMFB": "HBL Microfinance Bank", "SADA": "SadaPay", "FWOM": "First Women Bank"
+};
+function ibanBankName(code){
+  for (var i = 0; i < IBAN_BANKS.length; i++) if (IBAN_BANKS[i][0] === code) return IBAN_BANKS[i][1];
+  return IBAN_EXTRA_BANKS[code] || null;
+}
+function ibanNumeric(s){
+  var out = "";
+  for (var i = 0; i < s.length; i++){
+    var c = s.charAt(i);
+    out += (c >= "A" && c <= "Z") ? String(c.charCodeAt(0) - 55) : c;
+  }
+  return out;
+}
+function ibanMod97(numStr){
+  var r = 0;
+  for (var i = 0; i < numStr.length; i++) r = (r * 10 + (numStr.charCodeAt(i) - 48)) % 97;
+  return r;
+}
+function ibanFormat(iban){
+  var parts = [];
+  for (var i = 0; i < iban.length; i += 4) parts.push(iban.substr(i, 4));
+  return parts.join(" ");
+}
+function ibanGenerate(code, account){
+  var bban = code + ("0000000000000000" + account).slice(-16);
+  var check = 98 - ibanMod97(ibanNumeric(bban + "PK00"));
+  return "PK" + (check < 10 ? "0" + check : String(check)) + bban;
+}
+function ibanValidate(raw){
+  var iban = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!iban) return { ok: false, msg: "Please paste an IBAN first." };
+  if (iban.substr(0, 2) !== "PK") return { ok: false, msg: "This validator checks Pakistani IBANs, which start with PK." };
+  if (iban.length !== 24) return { ok: false, msg: "A Pakistani IBAN has 24 characters. This one has " + iban.length + "." };
+  if (!/^[0-9]{2}$/.test(iban.substr(2, 2)) || !/^[A-Z]{4}$/.test(iban.substr(4, 4)) || !/^[0-9]{16}$/.test(iban.substr(8))) {
+    return { ok: false, msg: "The format is not a Pakistani IBAN: PK, 2 check digits, a 4-letter bank code and a 16-digit account number." };
+  }
+  var checkNum = parseInt(iban.substr(2, 2), 10);
+  if (checkNum < 2 || checkNum > 98) {
+    return { ok: false, msg: "The check digits after PK are outside the valid range (02 to 98), so this IBAN is not valid." };
+  }
+  if (ibanMod97(ibanNumeric(iban.substr(4) + iban.substr(0, 4))) !== 1) {
+    return { ok: false, msg: "The check digits do not match, so this IBAN is not valid. A digit or letter is wrong somewhere." };
+  }
+  var code = iban.substr(4, 4);
+  return { ok: true, iban: iban, bank: ibanBankName(code), code: code, account: iban.substr(8) };
+}
+function initIBAN(){
+  var sel = $("ib-bank"); if (!sel) return;
+  IBAN_BANKS.forEach(function(b){
+    var o = el("option", b[1]); o.value = b[0]; sel.appendChild(o);
+  });
+  var acct = $("ib-account"), out = $("ib-result");
+  acct.addEventListener("input", function(){
+    var v = acct.value.replace(/\D/g, "");
+    if (v !== acct.value) acct.value = v;
+  });
+  function showError(msg){ out.className = "result show"; out.textContent = ""; out.appendChild(el("p", msg)); }
+  $("ib-go").addEventListener("click", function(){
+    var code = sel.value, a = acct.value.trim();
+    if (!code) { showError("Please select your bank first."); return; }
+    if (!a) { showError("Please enter your account number."); return; }
+    if (a.length > 16) { showError("Account numbers here can be up to 16 digits. This one has " + a.length + "."); return; }
+    var iban = ibanGenerate(code, a);
+    out.className = "result show"; out.textContent = "";
+    out.appendChild(el("p", "Your IBAN (" + ibanBankName(code) + "):"));
+    var p2 = el("p"); p2.appendChild(el("strong", ibanFormat(iban))); out.appendChild(p2);
+    var copyBtn = el("button", "Copy IBAN"); copyBtn.type = "button"; copyBtn.className = "btn";
+    copyBtn.addEventListener("click", function(){
+      function done(){ copyBtn.textContent = "Copied"; setTimeout(function(){ copyBtn.textContent = "Copy IBAN"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(iban).then(done, function(){ copyBtn.textContent = "Copy failed, select the IBAN above and copy it"; });
+      else copyBtn.textContent = "Copy is not available here, select the IBAN above and copy it";
+    });
+    out.appendChild(copyBtn);
+  });
+  $("ib-clear").addEventListener("click", function(){
+    sel.value = ""; acct.value = ""; out.className = "result"; out.textContent = "";
+  });
+  var vin = $("ib-check-input"), vout = $("ib-check-result");
+  $("ib-check-go").addEventListener("click", function(){
+    var r = ibanValidate(vin.value);
+    vout.className = "result show"; vout.textContent = "";
+    if (!r.ok) { vout.appendChild(el("p", r.msg)); return; }
+    vout.appendChild(el("p", "Valid IBAN"));
+    var p = el("p"); p.appendChild(el("strong", ibanFormat(r.iban))); vout.appendChild(p);
+    vout.appendChild(el("p", r.bank ? ("Bank: " + r.bank + " (" + r.code + ")") : ("Bank code " + r.code + " is not in our list, but the IBAN itself is valid.")));
+    vout.appendChild(el("p", "Account number: " + r.account));
+  });
+}
+
 /* Ctrl+K search (Phase 1, 2026-12-05): build-time index at /assets/search-index.json */
 var SEARCH_INDEX = null, SEARCH_SEL = -1;
 function sEsc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -2226,7 +2337,7 @@ document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
   initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge(); initPetrolStrip(); initPetrol();
-  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch();
+  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch(); initIBAN();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
   if (window.initEid) initEid();
