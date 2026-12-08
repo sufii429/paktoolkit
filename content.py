@@ -12,8 +12,8 @@ CATEGORIES = {
     "image-tools": {
         "name": "Image Tools",
         "icon": "🖼️",
-        "intro": "Free image tools that run entirely in your browser: compress an image to an exact KB size for online forms, make a correct passport-size photo, or convert between JPG, PNG and WebP. Your images are never uploaded, the work happens on your device.",
-        "tools": ["image-compressor-to-kb", "passport-size-photo-maker", "image-converter"],
+        "intro": "Free image tools that run entirely in your browser: compress an image to an exact KB size for online forms, make a correct passport-size photo, remove a photo background with AI, or convert between JPG, PNG and WebP. Your images are never uploaded, the work happens on your device.",
+        "tools": ["image-compressor-to-kb", "passport-size-photo-maker", "image-converter", "background-remover"],
     },
     "pdf-tools": {
         "name": "PDF Tools",
@@ -343,6 +343,39 @@ TOOLS["passport-size-photo-maker"] = _tool(
 </table>
 <p class="small">Requirements as published on the Directorate General of Immigration &amp; Passports (DGIP) photo requirements page, checked December 2026. Portals can change their rules, so confirm on the portal before you submit, and if your file must fit a KB limit, shrink it free with our <a href="/image-compressor-to-kb/">Image Compressor to KB</a>.</p>
 """)
+
+TOOLS["background-remover"] = _tool(
+    "background-remover", "image-tools", "Background Remover", "✂️",
+    "Remove the background from any photo with AI, free in your browser. Transparent PNG, or a white or blue background.",
+    "Remove the background from any photo with this free AI background remover: portraits, product photos, pictures for forms and listings. You get a clean transparent PNG, or the photo on a plain white or blue background, in one click. The AI runs entirely in your browser, so your photo never leaves your device.",
+    """
+<p class="note">This tool uses the same photo-grade AI model as our passport photo maker: it removes even a busy background and keeps hair edges clean. The first time you use it, the AI model downloads once (about 190 MB, so use Wi-Fi if you can); after that it stays cached, runs right on your device, and your photo is never uploaded. Tip: take earphones and loose wires off before the photo, thin wires can confuse the AI.</p>
+<label for="bg-file">Choose your photo</label><input id="bg-file" type="file" accept="image/*">
+<label for="bg-mode">New background</label>
+<select id="bg-mode">
+<option value="transparent" selected>Transparent (PNG)</option>
+<option value="white">White</option>
+<option value="blue">Blue</option>
+</select>
+<p id="bg-preload" class="note" style="display:none"></p>
+<button class="btn" id="bg-go" type="button">Remove background</button>
+<p id="bg-status" role="status" aria-live="polite"></p>
+<div id="bg-result"></div>
+""",
+    ["Choose the photo whose background you want to remove.",
+     "Pick the new background: transparent, white or blue.",
+     "Press Remove background and wait for the AI to finish (the first time, the model downloads once).",
+     "Download the finished photo as a PNG (transparent) or JPG (white or blue)."],
+    "The tool runs a photo-grade AI matting model, the same tested engine as our passport size photo maker, directly in your browser. The model reads the photo, works out which pixels belong to the subject and which to the background, including fine edges like hair, and cuts the subject out. The first time, the model downloads once (about 190 MB) and is then cached on your device, so later photos process right away, even offline. Very large photos are scaled to at most 1536 pixels on the longest side so the AI runs smoothly on phones. Nothing is uploaded: there is no server in this process at all.",
+    "Example: a shirt photographed on a busy shop counter becomes a clean transparent PNG, ready to place on a white product page or a marketplace listing.",
+    [("Is this background remover really free?", "Yes, completely free, with no sign-up, no watermark and no limit on how many photos you process."),
+     ("Are my photos uploaded anywhere?", "No. The AI model runs inside your browser, on your own device. Your photo is never sent to PakToolkit or anywhere else, and nothing is stored."),
+     ("Why is there a big download the first time?", "The AI model is about 190 MB and downloads once, the first time you use the tool. After that it stays cached on your device and every photo is processed right away, even offline. Use Wi-Fi for the first download if you can."),
+     ("Which photos work best?", "Clear photos with the subject in good light work best. The model handles busy backgrounds and hair edges well; very thin objects like loose wires, and transparent items like glass or veils, can be harder for any AI."),
+     ("What size is the result?", "The result keeps your photo's proportions, scaled to at most 1536 pixels on the longest side. Transparent results download as PNG; white and blue results download as JPG."),
+     ("How is this different from the passport photo maker?", "The passport photo maker uses this same AI, then also crops to the official 35 × 45 mm passport size and can make a print sheet. This tool only removes or replaces the background, at your photo's own proportions.")],
+    False,
+    "")
 
 TOOLS["image-converter"] = _tool(
     "image-converter", "image-tools", "Image Converter", "🔄",

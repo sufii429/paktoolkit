@@ -265,7 +265,8 @@ BODY_LINKS = {
     "walima-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. See the full collection for more wedding card prompts.</p>',
     "save-the-date-card-prompt": '<p class="note">This prompt is part of our <a href="/urdu-ai-tools/">Urdu AI tools</a>. See the full collection for more wedding card prompts.</p>',
     # Items 2-4: image triangle
-    "passport-size-photo-maker": '<p class="note">Need it smaller for an upload? <a href="/image-compressor-to-kb/">Compress your photo to 20 KB</a> for online forms, or <a href="/image-converter/">convert your photo to JPG or PNG</a> first.</p>',
+    "passport-size-photo-maker": '<p class="note">Need it smaller for an upload? <a href="/image-compressor-to-kb/">Compress your photo to 20 KB</a> for online forms, or <a href="/image-converter/">convert your photo to JPG or PNG</a> first. Just need the background removed, without the passport crop? Use the <a href="/background-remover/">background remover</a>.</p>',
+    "background-remover": '<p class="note">Making a passport or CNIC photo? The <a href="/passport-size-photo-maker/">passport size photo maker</a> uses this same AI, then crops to the official 35 × 45 mm size and can make a print sheet.</p>',
     "image-compressor-to-kb": '<p class="note">Need the photo itself in passport size? <a href="/passport-size-photo-maker/">Make a passport size photo online</a> first, then compress it here.</p>',
     "image-converter": '<p class="note">Need it in passport size? Use our <a href="/passport-size-photo-maker/">passport size photo maker</a> first, then convert it here.</p>',
     # Items 5-8: money cluster

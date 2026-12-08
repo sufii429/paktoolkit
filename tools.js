@@ -2265,6 +2265,69 @@ function initIBAN(){
   });
 }
 
+/* ============ 23. Background Remover ============ */
+/* The passport maker's tested AI engine (removeBgSmart: BiRefNet with the
+   imgly fallback) as a standalone tool, added 2026-12-08 on Mazeen's word:
+   cutout at the photo's own proportions, transparent PNG or white/blue JPG. */
+function initBgRemover(){
+  if (!$("bg-go")) return;
+  var preEl = $("bg-preload"), fileEl = $("bg-file"), modeEl = $("bg-mode");
+  var status = $("bg-status"), out = $("bg-result");
+  var lastCutout = null;
+  function warm(){
+    if (!preEl || smartCutout) return;
+    if (!fileEl.files || !fileEl.files.length) return;
+    preEl.style.display = "";
+    if (!birefWarmPromise) preEl.textContent = "The AI is getting ready, the model is downloading in the background; pick your new background below meanwhile…";
+    warmBiref(function(got, total){
+      if (total > 1 && !smartCutout) preEl.textContent = "The AI is getting ready, model download: " + Math.round(100 * got / total) + "% (first time only)";
+    });
+    birefWarmPromise.then(function(){ if (!smartCutout) preEl.textContent = "AI is ready, your photo will now process right away."; });
+  }
+  fileEl.addEventListener("change", function(){ lastCutout = null; out.textContent = ""; warm(); });
+  function renderResult(){
+    if (!lastCutout) return;
+    var mode = modeEl.value;
+    var final = lastCutout;
+    if (mode !== "transparent"){
+      final = document.createElement("canvas");
+      final.width = lastCutout.width; final.height = lastCutout.height;
+      var fx = final.getContext("2d");
+      fx.fillStyle = mode === "blue" ? PASSPORT_BLUE : "#ffffff";
+      fx.fillRect(0, 0, final.width, final.height);
+      fx.drawImage(lastCutout, 0, 0);
+    }
+    final.className = "preview";
+    if (mode === "transparent") final.style.background = "repeating-conic-gradient(#d8d8d8 0% 25%, #ffffff 0% 50%) 0 0 / 18px 18px";
+    out.textContent = "";
+    out.appendChild(final);
+    var isPng = mode === "transparent";
+    canvasBlob(final, isPng ? "image/png" : "image/jpeg", 0.95).then(function(b){
+      out.appendChild(el("p", final.width + " × " + final.height + " px, " + (isPng ? "transparent PNG" : (mode === "blue" ? "blue" : "white") + " background JPG")));
+      out.appendChild(download(URL.createObjectURL(b), isPng ? "background-removed.png" : "background-removed.jpg"));
+    });
+  }
+  if (modeEl) modeEl.addEventListener("change", renderResult);
+  $("bg-go").addEventListener("click", async function(){
+    var f = fileEl.files[0];
+    out.textContent = ""; status.textContent = "";
+    if (!f) { status.textContent = "Please choose a photo first."; return; }
+    status.textContent = "Photo: " + f.name;
+    try {
+      var img = await fileToImage(f);
+      status.textContent = "Removing the background with AI, the first time, the model downloads once (about 190 MB, Wi-Fi recommended), then every photo is instant…";
+      try {
+        lastCutout = await removeBgSmart(img, f.name + ":" + f.size + ":" + f.lastModified, status);
+      } catch(e) {
+        status.textContent = "Background removal could not run. It needs internet once, for the model download; please check your connection and try again.";
+        return;
+      }
+      status.textContent = "";
+      renderResult();
+    } catch(e){ status.textContent = "That file could not be read as an image."; }
+  });
+}
+
 /* Ctrl+K search (Phase 1, 2026-12-05): build-time index at /assets/search-index.json */
 var SEARCH_INDEX = null, SEARCH_SEL = -1;
 function sEsc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -2337,7 +2400,7 @@ document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
   initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge(); initPetrolStrip(); initPetrol();
-  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch(); initIBAN();
+  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch(); initIBAN(); initBgRemover();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
   if (window.initEid) initEid();
