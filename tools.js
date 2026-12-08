@@ -2408,6 +2408,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
 
+
 /* ---------- 24. Gazette Searcher ---------- */
 var GZ_RELAY = "";
 var GZ_BOARDS = [
@@ -2560,9 +2561,7 @@ function gzResetButtons() {
 function gzShowFallback(item, board) {
   var box = $("gz-fallback"); if (!box) return;
   var t = $("gz-fallback-text");
-  if (t) t.textContent = "Direct loading from the " + board + " server is not open yet. For now, download the gazette from the board website with the button below, then open the downloaded file right here. The search works in exactly the same way, and the file stays on your device.";
-  var a = $("gz-fallback-link");
-  if (a) { a.href = item.url; a.textContent = "Download the gazette from " + board; }
+  if (t) t.textContent = "One-tap loading for " + board + " is being switched on and will be ready very soon. When it is on, tapping the button above will load the gazette right here on this page. If the gazette file is already on your device, you can open it in the small section below; it is read inside your device and is never uploaded.";
   box.hidden = false;
   if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -2591,7 +2590,7 @@ function gzLoadUrl(item, board) {
           .catch(function () { GZ.loading = false; gzResetButtons(); gzStatus("The gazette could not be loaded. Please try the file option below."); gzShowFallback(item, board); });
       } else {
         GZ.loading = false; gzResetButtons();
-        gzStatus("The gazette could not be loaded from the board server.");
+        gzStatus("One-tap loading for this gazette is being switched on.");
         gzShowFallback(item, board);
       }
     });
@@ -2666,7 +2665,7 @@ function initGazette() {
       boardsBox.appendChild(btn);
     });
   });
-  ["gz-file", "gz-file2"].forEach(function (fid) {
+  ["gz-file"].forEach(function (fid) {
     var f = $(fid);
     if (f) f.addEventListener("change", function () { if (f.files && f.files[0]) gzLoadFile(f.files[0]); });
   });

@@ -222,16 +222,14 @@ TOOLS["gazette-searcher"] = _tool(
 </div>
 <div id="gz-fallback" hidden>
 <p class="note" id="gz-fallback-text"></p>
-<p><a id="gz-fallback-link" class="btn" href="#" target="_blank" rel="noopener">Download the gazette</a></p>
-<label for="gz-file2">Then open the downloaded gazette here</label>
-<input id="gz-file2" type="file" accept="application/pdf,.pdf">
 </div>
 <h3>More boards</h3>
 <div id="gz-pending"></div>
-<h3>Or open a gazette file from your device</h3>
+<h3>Already have a gazette file? Open it on your device</h3>
+<p class="note">This is not an upload. The file opens inside your own phone or computer and is read there. Nothing is sent to PakToolkit or anywhere else, and nothing is saved.</p>
 <label for="gz-file">Gazette PDF file</label>
 <input id="gz-file" type="file" accept="application/pdf,.pdf">
-<p class="small">If you have already downloaded the gazette PDF from your board's website, open it here and search it in exactly the same way. The file stays on your device.</p>
+<p class="small">If the gazette PDF is already on your device, open it here and search it in exactly the same way.</p>
 <div id="gz-searchbox" hidden>
 <h3>Search the gazette</h3>
 <label for="gz-name">Student name</label>
