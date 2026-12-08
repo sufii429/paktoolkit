@@ -523,17 +523,46 @@ def not_found_page():
     h = head(row, "/404.html")
     h = h.replace(f'<link rel="canonical" href="{BASE}/404.html">', '<meta name="robots" content="noindex">')
     h = h.replace(f'<meta property="og:url" content="{BASE}/404.html">', '')
-    cards = "\n".join(card(s) for s in STAR_TOOLS if s in TOOLS)
+    cards = "\n".join(
+        f'<a class="card tool-card" data-search="{esc(n + " " + b)}" href="/{s}/"><h3>{esc(n)}</h3><p>{esc(b)}</p></a>'
+        for s, n, b in MOST_USED)
     return f"""{h}
 <body>
 {HEADER}
 <main class="wrap">
 <div class="hero">
-<h1>404, Page Not Found</h1>
-<p>The page you are looking for does not exist, or its address has changed. Head back to the homepage, or pick one of the popular tools below.</p>
-<a class="btn-primary" href="/">Back to homepage</a>
+<svg viewBox="0 0 360 230" role="img" aria-label="A tool bag with tools spilled out of it" style="max-width:340px;width:100%;height:auto;display:block;margin:0 auto 12px">
+<title>Tool bag with spilled tools</title>
+<line x1="24" y1="204" x2="336" y2="204" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+<circle cx="118" cy="96" r="4" fill="#141414"/>
+<circle cx="132" cy="126" r="3" fill="#141414"/>
+<g transform="rotate(-22 182 66)">
+<rect x="177" y="22" width="9" height="26" fill="#FDFBF7" stroke="#141414" stroke-width="4"/>
+<polygon points="177,22 186,22 181.5,12" fill="#FDFBF7" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<rect x="172" y="48" width="19" height="20" rx="7" fill="#F5A800" stroke="#141414" stroke-width="4"/>
+</g>
+<path d="M190 64 A25 19 0 0 1 240 64" fill="none" stroke="#141414" stroke-width="7"/>
+<path d="M170 79 L260 79 L267 200 L163 200 Z" fill="#FDFBF7" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+<rect x="166" y="64" width="98" height="15" fill="#F5A800" stroke="#141414" stroke-width="5"/>
+<rect x="193" y="118" width="44" height="38" fill="#0B5136" stroke="#141414" stroke-width="5"/>
+<line x1="193" y1="131" x2="237" y2="131" stroke="#141414" stroke-width="4"/>
+<g transform="rotate(28 86 186)">
+<rect x="80" y="158" width="12" height="42" rx="6" fill="#F5A800" stroke="#141414" stroke-width="4"/>
+<path d="M74 141 A15 15 0 1 0 98 141 L86 150 Z" fill="#F5A800" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<polygon points="151,190 145.5,199.5 134.5,199.5 129,190 134.5,180.5 145.5,180.5" fill="#F5A800" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="140" cy="190" r="4" fill="#0B5136"/>
+<g transform="rotate(-24 292 188)">
+<rect x="286" y="152" width="11" height="50" rx="5" fill="#FDFBF7" stroke="#141414" stroke-width="4"/>
+<rect x="268" y="140" width="48" height="20" rx="4" fill="#F5A800" stroke="#141414" stroke-width="4"/>
+</g>
+</svg>
+<h1>404</h1>
+<p style="font-size:1.3rem;font-weight:700">Looks like this page fell out of the bag.</p>
+<p>The tool or page you are looking for is not here. Try one of the tools below, or head back home.</p>
+<a class="btn-primary" href="/">Back to Tools</a>
 </div>
-<section class="cat-section"><h2>Star Tools</h2><div class="grid">{cards}</div></section>
+<section class="cat-section"><h2>Most Used</h2><div class="grid">{cards}</div></section>
 </main>
 {footer('home')}"""
 
