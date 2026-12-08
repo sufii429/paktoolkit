@@ -2411,7 +2411,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
 /* ---------- 24. Gazette Searcher ---------- */
-var GZ_RELAY = "";
+var GZ_RELAY = "https://gazette-relay.sufyanbarret.workers.dev/?url=";
 var GZ_BOARDS = [
   { board: "BISE Lahore", items: [
     { label: "SSC (Matric), 2nd Annual 2026", url: "https://result-data.biselahore.com/__Result_S26_10/gazette.pdf", size: "12.3 MB" }
