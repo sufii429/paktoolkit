@@ -204,6 +204,12 @@ TOOLS["gazette-searcher"] = _tool(
     "Check any board result by name: search the official result gazette by name, father's name or roll number, free and private, inside your browser.",
     "Boards only let you check a result by roll number on their own websites. If the roll number is lost, or a parent wants to check a result by name, the board's official result gazette is the only way, and it is a PDF with thousands of pages. This gazette searcher opens the gazette right here on the page and reads it on your own device: pick your board below, let it load, then type the student's name and the result appears at once. You can also add the father's name for an exact match, or search by roll number. Nothing is uploaded to us and nothing is stored anywhere.",
     """
+<style>
+.gz-live-btn{display:block;width:100%;text-align:left;background:var(--green);color:#fff;border:3px solid var(--ink);padding:16px 14px;font-size:1.05rem;font-weight:700;cursor:pointer;margin:10px 0;min-height:58px;font-family:inherit}
+.gz-live-btn:active{filter:brightness(.85);transform:translateY(2px)}
+.gz-live-btn[disabled]{opacity:.65;cursor:wait}
+.gz-pending-row{border:2px dashed var(--muted);color:var(--muted);padding:10px 12px;margin:6px 0;background:var(--card)}
+</style>
 <h3>Gazette library: pick your board</h3>
 <div id="gz-boards"></div>
 <p class="small">Tap a gazette and it loads right here on this page, with the progress shown below. The whole gazette is read once, on your device, and then every search is instant.</p>
@@ -214,7 +220,14 @@ TOOLS["gazette-searcher"] = _tool(
 <div style="border:2px solid var(--ink);height:18px;background:#fff"><div id="gz-bar2" style="height:100%;width:0%;background:var(--marigold)"></div></div>
 <p class="small" id="gz-status" role="status" aria-live="polite"></p>
 </div>
-<div id="gz-fallback" hidden></div>
+<div id="gz-fallback" hidden>
+<p class="note" id="gz-fallback-text"></p>
+<p><a id="gz-fallback-link" class="btn" href="#" target="_blank" rel="noopener">Download the gazette</a></p>
+<label for="gz-file2">Then open the downloaded gazette here</label>
+<input id="gz-file2" type="file" accept="application/pdf,.pdf">
+</div>
+<h3>More boards</h3>
+<div id="gz-pending"></div>
 <h3>Or open a gazette file from your device</h3>
 <label for="gz-file">Gazette PDF file</label>
 <input id="gz-file" type="file" accept="application/pdf,.pdf">
