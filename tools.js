@@ -2400,8 +2400,256 @@ document.addEventListener("DOMContentLoaded", function(){
   initBijli(); initArea(); initTax(); initMdcat(); initZakat();
   initCompress(); initPassport(); initConvert();
   initMerge(); initSplit(); initJpgPdf(); initPdfEditor(); initAge(); initPetrolStrip(); initPetrol();
-  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch(); initIBAN(); initBgRemover();
+  initWhatsapp(); initInvoice(); initEmailSig(); initCampaignLink(); initMeetingOverlap(); initCV(); initSearch(); initIBAN(); initBgRemover(); initGazette();
   if (window.initWedding) initWedding();
   if (window.initRamadan) initRamadan();
   if (window.initEid) initEid();
 });
+
+
+/* ---------- 24. Gazette Searcher ---------- */
+var GZ_RELAY = "";
+var GZ_BOARDS = [
+  { board: "BISE Lahore", items: [
+    { label: "SSC (Matric), 2nd Annual 2026", url: "https://result-data.biselahore.com/__Result_S26_10/gazette.pdf", size: "12.3 MB" }
+  ] },
+  { board: "BISE Faisalabad", items: [] },
+  { board: "BISE Rawalpindi", items: [] },
+  { board: "BISE Multan", items: [] },
+  { board: "BISE Gujranwala", items: [] },
+  { board: "BISE Bahawalpur", items: [] },
+  { board: "BISE Sargodha", items: [] },
+  { board: "BISE Sahiwal", items: [] },
+  { board: "BISE Dera Ghazi Khan", items: [] }
+];
+var GZ = { records: [], loading: false, ready: false, title: "" };
+var GZ_VARIANTS = { MOHAMMAD: "MUHAMMAD", MOHAMMED: "MUHAMMAD", MUHAMMED: "MUHAMMAD", MOHAMED: "MUHAMMAD", MUHAMAD: "MUHAMMAD", AHMED: "AHMAD", HUSAIN: "HUSSAIN", SAYED: "SYED", FATMA: "FATIMA", ZEHRA: "ZAHRA" };
+function gzNorm(s) { return (s || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+function gzCanonTok(t) { return GZ_VARIANTS[t] || t; }
+function gzTokens(s) { var n = gzNorm(s); return n ? n.split(" ").map(gzCanonTok) : []; }
+function gzTokMatch(q, t) { return t === q || (q.length >= 3 && t.indexOf(q) === 0); }
+function gzAllMatch(qtoks, rtoks) {
+  for (var i = 0; i < qtoks.length; i++) {
+    var ok = false;
+    for (var j = 0; j < rtoks.length; j++) { if (gzTokMatch(qtoks[i], rtoks[j])) { ok = true; break; } }
+    if (!ok) return false;
+  }
+  return true;
+}
+var GZ_SUBJ = { PHYI: 1, PHYII: 1, CHMI: 1, CHMII: 1, BIOI: 1, BIOII: 1, MATHI: 1, MATHII: 1, ENGI: 1, ENGII: 1, URDI: 1, URDII: 1, ISLI: 1, ISLII: 1, PSI: 1, PSII: 1 };
+function gzIsResultStart(tok, seenName) {
+  if (tok === "PASS" || tok === "FAIL" || tok === "ABSENT" || tok === "CANCELLED" || tok === "RL" || tok === "UMC") return true;
+  if (seenName && /^\d{3,4}$/.test(tok)) return true;
+  if (GZ_SUBJ[tok]) return true;
+  return false;
+}
+function gzMakeRecord(roll, lines) {
+  var toks = lines[0].split(/\s+/).slice(1);
+  var nameToks = [], resultToks = [], dob = "", i, t;
+  for (i = 0; i < toks.length; i++) {
+    t = toks[i];
+    if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(t)) { dob = t; resultToks = toks.slice(i + 1); break; }
+    if (gzIsResultStart(t, nameToks.length > 0)) { resultToks = toks.slice(i); break; }
+    nameToks.push(t);
+  }
+  var name = nameToks.join(" ");
+  var restLines = lines.slice(1);
+  if (!name && restLines.length) { name = restLines[0]; restLines = restLines.slice(1); }
+  var result = (resultToks.join(" ") + " " + restLines.join(" ")).replace(/\s+/g, " ").trim();
+  var hay = (name + " " + (lines[1] || "")).trim();
+  return { roll: roll, name: name, dob: dob, result: result, ntoks: gzTokens(name), htoks: gzTokens(hay) };
+}
+function gzParsePage(items, state) {
+  var anchors = [];
+  items.forEach(function (it) { if (/^ROLL\s*NO$/i.test(it.str.trim()) || /^ROLL$/i.test(it.str.trim())) anchors.push(it.x); });
+  anchors.sort(function (a, b) { return a - b; });
+  var cols = [];
+  anchors.forEach(function (x) { if (!cols.length || x - cols[cols.length - 1] > 20) cols.push(x); });
+  if (cols.length) state.cols = cols;
+  if (!state.cols || !state.cols.length) return;
+  state.cols.forEach(function (anchorX, ci) {
+    var colItems = items.filter(function (it) {
+      var c = 0;
+      for (var k = 0; k < state.cols.length; k++) { if (it.x >= state.cols[k] - 5) c = k; }
+      return c === ci;
+    });
+    var linesMap = {};
+    colItems.forEach(function (it) { var k = Math.round(it.y / 3); (linesMap[k] = linesMap[k] || []).push(it); });
+    var keys = Object.keys(linesMap).map(Number).sort(function (a, b) { return b - a; });
+    var lines = keys.map(function (k) {
+      return linesMap[k].sort(function (p, q) { return p.x - q.x; }).map(function (it) { return it.str; }).join(" ").replace(/\s+/g, " ").trim();
+    }).filter(function (ln) { return ln && !/^Page \d+$/i.test(ln); });
+    var cur = null;
+    lines.forEach(function (ln) {
+      var m = ln.match(/^(\d{5,7})\s+(.*)$/) || ln.match(/^(\d{5,7})$/);
+      if (m && !/^\d{5,7}$/.test((m[2] || "").split(/\s+/)[0] || "")) {
+        if (cur) state.records.push(gzMakeRecord(cur.roll, cur.lines));
+        cur = { roll: m[1], lines: [ln] };
+      }
+      else if (cur) { cur.lines.push(ln); }
+    });
+    if (cur) state.records.push(gzMakeRecord(cur.roll, cur.lines));
+  });
+}
+function gzSetBar(bar, pct) { if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%"; }
+function gzStatus(msg) { var s = $("gz-status"); if (s) s.textContent = msg; }
+function gzFetchBuffer(url, label) {
+  return fetch(url).then(function (res) {
+    if (!res.ok) throw new Error("board server " + res.status);
+    var total = parseInt(res.headers.get("Content-Length") || "0", 10);
+    if (!res.body || typeof res.body.getReader !== "function") return res.arrayBuffer();
+    var reader = res.body.getReader();
+    var chunks = [], got = 0;
+    function pump() {
+      return reader.read().then(function (r) {
+        if (r.done) {
+          var buf = new Uint8Array(got), off = 0;
+          chunks.forEach(function (ch) { buf.set(ch, off); off += ch.length; });
+          return buf.buffer;
+        }
+        chunks.push(r.value); got += r.value.length;
+        var l1 = $("gz-loadlabel");
+        if (l1) l1.textContent = "Downloading " + label + ": " + (got / 1048576).toFixed(1) + " MB" + (total ? " of " + (total / 1048576).toFixed(1) + " MB (" + Math.round(got * 100 / total) + "%)" : "");
+        gzSetBar($("gz-bar1"), total ? got * 100 / total : 0);
+        return pump();
+      });
+    }
+    return pump();
+  });
+}
+function gzReadBuffer(buf) {
+  return loadPdfJs().then(function (pdfjs) {
+    return pdfjs.getDocument({ data: buf }).promise.then(function (pdf) {
+      var state = { cols: null, records: [] };
+      var n = pdf.numPages, p = 1;
+      var l2 = $("gz-loadlabel2");
+      function step() {
+        if (p > n) return state.records;
+        return pdf.getPage(p).then(function (page) {
+          return page.getTextContent().then(function (tc) {
+            var items = tc.items.map(function (it) { return { str: it.str, x: it.transform[4], y: it.transform[5] }; });
+            gzParsePage(items, state);
+            if (l2) l2.textContent = "Reading the gazette: page " + p + " of " + n;
+            gzSetBar($("gz-bar2"), p * 100 / n);
+            p++;
+            if (p % 20 === 0) return new Promise(function (res) { setTimeout(function () { res(step()); }, 0); });
+            return step();
+          });
+        });
+      }
+      return step();
+    });
+  });
+}
+function gzFinish(records, label) {
+  GZ.records = records; GZ.ready = true; GZ.loading = false; GZ.title = label;
+  gzSetBar($("gz-bar1"), 100); gzSetBar($("gz-bar2"), 100);
+  gzStatus("Gazette ready: " + records.length.toLocaleString("en-US") + " students found. Type a name or a roll number to search.");
+  var sb = $("gz-searchbox"); if (sb) sb.hidden = false;
+  gzSearch();
+}
+function gzShowFallback(item, board) {
+  var box = $("gz-fallback"); if (!box) return;
+  box.textContent = "";
+  var p = el("p", "Direct loading from the " + board + " server is not open yet. For now, download the gazette from the board website with the link below, then open the file in the box under this note. The search works in exactly the same way, and the file stays on your device.");
+  p.className = "note";
+  var a = el("a", "Download the gazette from " + board);
+  a.href = item.url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn";
+  box.appendChild(p); box.appendChild(a);
+  box.hidden = false;
+}
+function gzStartLoad() {
+  GZ.loading = true; GZ.ready = false;
+  var lb = $("gz-loadbox"); if (lb) lb.hidden = false;
+  gzSetBar($("gz-bar1"), 0); gzSetBar($("gz-bar2"), 0);
+  var fb = $("gz-fallback"); if (fb) fb.hidden = true;
+}
+function gzLoadUrl(item, board) {
+  if (GZ.loading) return;
+  var label = board + ", " + item.label;
+  gzStartLoad();
+  var l1 = $("gz-loadlabel"); if (l1) l1.textContent = "Downloading " + label + "...";
+  gzFetchBuffer(item.url, label)
+    .then(function (buf) { return gzReadBuffer(buf); })
+    .then(function (recs) { gzFinish(recs, label); })
+    .catch(function () {
+      if (GZ_RELAY) {
+        gzStatus("The board server did not answer directly. Trying the relay...");
+        gzFetchBuffer(GZ_RELAY + encodeURIComponent(item.url), label)
+          .then(function (buf) { return gzReadBuffer(buf); })
+          .then(function (recs) { gzFinish(recs, label); })
+          .catch(function () { GZ.loading = false; gzStatus("The gazette could not be loaded. Please try the file option below."); gzShowFallback(item, board); });
+      } else {
+        GZ.loading = false;
+        gzStatus("The gazette could not be loaded from the board server.");
+        gzShowFallback(item, board);
+      }
+    });
+}
+function gzLoadFile(file) {
+  if (GZ.loading) return;
+  gzStartLoad();
+  var l1 = $("gz-loadlabel");
+  if (l1) l1.textContent = "File selected: " + file.name + " (" + (file.size / 1048576).toFixed(1) + " MB)";
+  gzSetBar($("gz-bar1"), 100);
+  file.arrayBuffer()
+    .then(function (buf) { return gzReadBuffer(buf); })
+    .then(function (recs) { gzFinish(recs, file.name); })
+    .catch(function () { GZ.loading = false; gzStatus("That file could not be read as a PDF gazette. Please pick the official gazette PDF."); });
+}
+function gzSearch() {
+  var box = $("gz-results"); if (!box) return;
+  box.textContent = "";
+  if (!GZ.ready) return;
+  var nameQ = gzTokens($("gz-name").value);
+  var fatherQ = gzTokens($("gz-father").value);
+  var rollQ = ($("gz-roll").value || "").replace(/\D/g, "");
+  if (!nameQ.length && !rollQ) { box.appendChild(el("p", "Type a name or a roll number above.")); return; }
+  var hits = [], total = 0;
+  for (var i = 0; i < GZ.records.length; i++) {
+    var r = GZ.records[i];
+    if (rollQ && r.roll.indexOf(rollQ) !== 0) continue;
+    if (nameQ.length && !gzAllMatch(nameQ, r.ntoks)) continue;
+    if (fatherQ.length && !gzAllMatch(fatherQ, r.htoks)) continue;
+    total++;
+    if (hits.length < 60) hits.push(r);
+  }
+  box.appendChild(el("p", total === 0 ? "No match found. Check the spelling, or try again without the father's name." : total + (total === 1 ? " student" : " students") + " found" + (total > 60 ? ", showing the first 60" : "") + ":"));
+  hits.forEach(function (r) {
+    var d = el("div");
+    d.style.cssText = "border:2px solid var(--ink);background:#fff;padding:10px 12px;margin:8px 0";
+    var s = document.createElement("strong"); s.textContent = "Roll No " + r.roll;
+    d.appendChild(s);
+    if (r.name) { d.appendChild(document.createElement("br")); d.appendChild(document.createTextNode(r.name)); }
+    if (r.dob) { d.appendChild(document.createElement("br")); d.appendChild(document.createTextNode("Date of birth: " + r.dob)); }
+    if (r.result) { d.appendChild(document.createElement("br")); d.appendChild(document.createTextNode(r.result)); }
+    box.appendChild(d);
+  });
+}
+function initGazette() {
+  var boardsBox = $("gz-boards"); if (!boardsBox) return;
+  GZ_BOARDS.forEach(function (b) {
+    var h = el("p"); var hs = document.createElement("strong"); hs.textContent = b.board; h.appendChild(hs);
+    boardsBox.appendChild(h);
+    if (!b.items.length) {
+      var np = el("p", "The gazette will be added here when the board publishes it in the next result wave.");
+      np.className = "small";
+      boardsBox.appendChild(np);
+      return;
+    }
+    b.items.forEach(function (item) {
+      var btn = el("button", b.board + " · " + item.label + (item.size ? " (" + item.size + ")" : ""));
+      btn.type = "button"; btn.className = "btn";
+      btn.style.display = "block"; btn.style.margin = "6px 0";
+      btn.addEventListener("click", function () { gzLoadUrl(item, b.board); });
+      boardsBox.appendChild(btn);
+    });
+  });
+  var f = $("gz-file");
+  if (f) f.addEventListener("change", function () { if (f.files && f.files[0]) gzLoadFile(f.files[0]); });
+  ["gz-name", "gz-father", "gz-roll"].forEach(function (id) {
+    var inp = $(id); if (!inp) return;
+    var t;
+    inp.addEventListener("input", function () { clearTimeout(t); t = setTimeout(gzSearch, 180); });
+  });
+}
