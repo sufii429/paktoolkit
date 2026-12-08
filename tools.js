@@ -2496,8 +2496,13 @@ function gzParsePage(items, state) {
 }
 function gzSetBar(bar, pct) { if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%"; }
 function gzStatus(msg) { var s = $("gz-status"); if (s) s.textContent = msg; }
-function gzFetchBuffer(url, label) {
-  return fetch(url).then(function (res) {
+function gzFetchBuffer(url, label, timeoutMs) {
+  var ctrl = null, timer = null, opts = {};
+  if (timeoutMs && typeof AbortController !== "undefined") {
+    ctrl = new AbortController(); opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+  }
+  var p = fetch(url, opts).then(function (res) {
     if (!res.ok) throw new Error("board server " + res.status);
     var total = parseInt(res.headers.get("Content-Length") || "0", 10);
     if (!res.body || typeof res.body.getReader !== "function") return res.arrayBuffer();
@@ -2511,6 +2516,7 @@ function gzFetchBuffer(url, label) {
           return buf.buffer;
         }
         chunks.push(r.value); got += r.value.length;
+        var b1el = $("gz-bar1"); if (b1el && b1el.className) b1el.className = "";
         var l1 = $("gz-loadlabel");
         if (l1) l1.textContent = "Downloading " + label + ": " + (got / 1048576).toFixed(1) + " MB" + (total ? " of " + (total / 1048576).toFixed(1) + " MB (" + Math.round(got * 100 / total) + "%)" : "");
         gzSetBar($("gz-bar1"), total ? got * 100 / total : 0);
@@ -2519,6 +2525,8 @@ function gzFetchBuffer(url, label) {
     }
     return pump();
   });
+  if (timer) { var clearT = function () { clearTimeout(timer); }; p.then(clearT, clearT); }
+  return p;
 }
 function gzReadBuffer(buf) {
   return loadPdfJs().then(function (pdfjs) {
@@ -2547,6 +2555,7 @@ function gzReadBuffer(buf) {
 function gzFinish(records, label) {
   GZ.records = records; GZ.ready = true; GZ.loading = false; GZ.title = label;
   gzResetButtons();
+  var fb1 = $("gz-bar1"); if (fb1) fb1.className = "";
   gzSetBar($("gz-bar1"), 100); gzSetBar($("gz-bar2"), 100);
   gzStatus("Gazette ready: " + records.length.toLocaleString("en-US") + " students found. Type a name or a roll number to search.");
   var sb = $("gz-searchbox"); if (sb) sb.hidden = false;
@@ -2562,7 +2571,9 @@ function gzResetButtons() {
 function gzShowFallback(item, board) {
   var box = $("gz-fallback"); if (!box) return;
   var t = $("gz-fallback-text");
-  if (t) t.textContent = "One-tap loading for " + board + " is being switched on and will be ready very soon.";
+  if (t) t.textContent = GZ_RELAY
+    ? "The gazette could not be loaded just now. Please tap the button again to retry."
+    : "One-tap loading for " + board + " is being switched on and will be ready very soon.";
   box.hidden = false;
   if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -2579,21 +2590,18 @@ function gzLoadUrl(item, board) {
   gzStartLoad();
   var l1 = $("gz-loadlabel"); if (l1) l1.textContent = "Downloading " + label + "...";
   gzStatus("Contacting the board server...");
-  gzFetchBuffer(item.url, label)
+  var b1 = $("gz-bar1"); if (b1) b1.className = "gz-ind";
+  var attempt = GZ_RELAY
+    ? gzFetchBuffer(GZ_RELAY + encodeURIComponent(item.url), label, 0)
+    : gzFetchBuffer(item.url, label, 12000);
+  attempt
     .then(function (buf) { return gzReadBuffer(buf); })
     .then(function (recs) { gzFinish(recs, label); })
     .catch(function () {
-      if (GZ_RELAY) {
-        gzStatus("The board server did not answer directly. Trying the relay...");
-        gzFetchBuffer(GZ_RELAY + encodeURIComponent(item.url), label)
-          .then(function (buf) { return gzReadBuffer(buf); })
-          .then(function (recs) { gzFinish(recs, label); })
-          .catch(function () { GZ.loading = false; gzResetButtons(); gzStatus("The gazette could not be loaded. Please try the file option below."); gzShowFallback(item, board); });
-      } else {
-        GZ.loading = false; gzResetButtons();
-        gzStatus("One-tap loading for this gazette is being switched on.");
-        gzShowFallback(item, board);
-      }
+      GZ.loading = false; gzResetButtons();
+      var bb = $("gz-bar1"); if (bb) { bb.className = ""; gzSetBar(bb, 0); }
+      gzStatus(GZ_RELAY ? "The gazette could not be loaded." : "One-tap loading for this gazette is being switched on.");
+      gzShowFallback(item, board);
     });
 }
 function gzLoadFile(file) {

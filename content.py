@@ -209,6 +209,8 @@ TOOLS["gazette-searcher"] = _tool(
 .gz-live-btn:active{filter:brightness(.85);transform:translateY(2px)}
 .gz-live-btn[disabled]{opacity:.65;cursor:wait}
 .gz-pending-row{border:2px dashed var(--muted);color:var(--muted);padding:10px 12px;margin:6px 0;background:var(--card)}
+@keyframes gzpulse{from{width:6%}to{width:38%}}
+.gz-ind{animation:gzpulse 1.1s ease-in-out infinite alternate}
 </style>
 <h3>Gazette library: pick your board</h3>
 <div id="gz-boards"></div>
@@ -235,7 +237,6 @@ TOOLS["gazette-searcher"] = _tool(
 <input id="gz-roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 100473">
 <div class="result" id="gz-results" role="status" aria-live="polite"></div>
 </div>
-<p class="small">Open your own gazette file here, it never leaves your device: <input id="gz-file" type="file" accept="application/pdf,.pdf" aria-label="Open a gazette PDF file from your device"></p>
 """,
     ["Pick your board above, wait while the gazette is read, then search by name or roll number."],
     "Every board publishes its full result as a gazette: one PDF listing every candidate roll number wise, with names and results. This tool loads that PDF with pdf.js, a free library that runs in your browser, and reads it page by page, keeping only the text of each student's entry. Because the reading happens on your device, the gazette file is never uploaded to PakToolkit and never stored anywhere. Name matching is forgiving about spellings: Muhammad, Mohammad and Muhammed are treated as the same name, and a name can be typed in part. Boards change their gazette links every season, so the library above is checked and refreshed each result wave, and only official board files are listed. On result days the board websites are often slow or down under traffic; once a gazette is loaded here, searching it needs no board website at all.",
