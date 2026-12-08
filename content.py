@@ -98,7 +98,7 @@ TOOLS["petrol-prices"] = _tool(
 TOOLS["bijli-bill-calculator"] = _tool(
     "bijli-bill-calculator", "pakistan-calculators", "Bijli Bill Calculator", "💡",
     "Estimate your electricity bill from units, slab by slab, with GST.",
-    "Use this bijli bill calculator Pakistan households rely on to estimate a monthly electricity bill from the units on your meter. Pick your consumer category, enter the units, and see the full slab-wise breakdown before the real bill arrives.",
+    "Use this bijli bill calculator Pakistan households rely on to estimate a monthly electricity bill from the units on your meter. Pick your consumer category, enter the units, and this electricity bill calculator shows the full slab-wise breakdown before the real bill arrives.",
     """
 <label for="b-units">Units consumed (kWh)</label>
 <input id="b-units" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="350">
