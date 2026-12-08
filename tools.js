@@ -2409,6 +2409,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
 
+
 /* ---------- 24. Gazette Searcher ---------- */
 var GZ_RELAY = "";
 var GZ_BOARDS = [
@@ -2561,7 +2562,7 @@ function gzResetButtons() {
 function gzShowFallback(item, board) {
   var box = $("gz-fallback"); if (!box) return;
   var t = $("gz-fallback-text");
-  if (t) t.textContent = "One-tap loading for " + board + " is being switched on and will be ready very soon. When it is on, tapping the button above will load the gazette right here on this page. If the gazette file is already on your device, you can open it in the small section below; it is read inside your device and is never uploaded.";
+  if (t) t.textContent = "One-tap loading for " + board + " is being switched on and will be ready very soon.";
   box.hidden = false;
   if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }

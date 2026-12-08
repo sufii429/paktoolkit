@@ -202,7 +202,7 @@ TOOLS["iban-generator"] = _tool(
 TOOLS["gazette-searcher"] = _tool(
     "gazette-searcher", "pakistan-calculators", "Result Gazette Searcher", "🎓",
     "Check any board result by name: search the official result gazette by name, father's name or roll number, free and private, inside your browser.",
-    "Boards only let you check a result by roll number on their own websites. If the roll number is lost, or a parent wants to check a result by name, the board's official result gazette is the only way, and it is a PDF with thousands of pages. This gazette searcher opens the gazette right here on the page and reads it on your own device: pick your board below, let it load, then type the student's name and the result appears at once. You can also add the father's name for an exact match, or search by roll number. Nothing is uploaded to us and nothing is stored anywhere.",
+    "Check any board result by name, free and private. Pick your board below, the official gazette is read right here on your device, and you can search by name, father's name or roll number. Nothing is uploaded and nothing is stored.",
     """
 <style>
 .gz-live-btn{display:block;width:100%;text-align:left;background:var(--green);color:#fff;border:3px solid var(--ink);padding:16px 14px;font-size:1.05rem;font-weight:700;cursor:pointer;margin:10px 0;min-height:58px;font-family:inherit}
@@ -212,7 +212,6 @@ TOOLS["gazette-searcher"] = _tool(
 </style>
 <h3>Gazette library: pick your board</h3>
 <div id="gz-boards"></div>
-<p class="small">Tap a gazette and it loads right here on this page, with the progress shown below. The whole gazette is read once, on your device, and then every search is instant.</p>
 <div id="gz-loadbox" hidden>
 <p class="small" id="gz-loadlabel">Preparing...</p>
 <div style="border:2px solid var(--ink);height:18px;background:#fff"><div id="gz-bar1" style="height:100%;width:0%;background:var(--green)"></div></div>
@@ -225,31 +224,25 @@ TOOLS["gazette-searcher"] = _tool(
 </div>
 <h3>More boards</h3>
 <div id="gz-pending"></div>
-<h3>Already have a gazette file? Open it on your device</h3>
-<p class="note">This is not an upload. The file opens inside your own phone or computer and is read there. Nothing is sent to PakToolkit or anywhere else, and nothing is saved.</p>
-<label for="gz-file">Gazette PDF file</label>
-<input id="gz-file" type="file" accept="application/pdf,.pdf">
-<p class="small">If the gazette PDF is already on your device, open it here and search it in exactly the same way.</p>
 <div id="gz-searchbox" hidden>
 <h3>Search the gazette</h3>
 <label for="gz-name">Student name</label>
 <input id="gz-name" type="text" autocomplete="off" placeholder="e.g. Ayesha Batool">
 <label for="gz-father">Father's name (optional)</label>
 <input id="gz-father" type="text" autocomplete="off" placeholder="Optional, makes the match exact">
-<p class="small">Some gazettes do not print father's names. If a search with the father's name finds nothing, clear that box and search by name only.</p>
+<p class="small">If a search with the father's name finds nothing, clear that box and search by name only.</p>
 <label for="gz-roll">Roll number</label>
 <input id="gz-roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 100473">
 <div class="result" id="gz-results" role="status" aria-live="polite"></div>
 </div>
+<p class="small">Open your own gazette file here, it never leaves your device: <input id="gz-file" type="file" accept="application/pdf,.pdf" aria-label="Open a gazette PDF file from your device"></p>
 """,
-    ["Pick your board and exam from the gazette library and tap it. The gazette loads on this page, and you can watch the download and reading progress.",
-     "Wait until the reading progress finishes. The whole gazette is read once, on your own device.",
-     "Type the student's name. Add the father's name if you want an exact match, or type the roll number in its own box instead."],
+    ["Pick your board above, wait while the gazette is read, then search by name or roll number."],
     "Every board publishes its full result as a gazette: one PDF listing every candidate roll number wise, with names and results. This tool loads that PDF with pdf.js, a free library that runs in your browser, and reads it page by page, keeping only the text of each student's entry. Because the reading happens on your device, the gazette file is never uploaded to PakToolkit and never stored anywhere. Name matching is forgiving about spellings: Muhammad, Mohammad and Muhammed are treated as the same name, and a name can be typed in part. Boards change their gazette links every season, so the library above is checked and refreshed each result wave, and only official board files are listed. On result days the board websites are often slow or down under traffic; once a gazette is loaded here, searching it needs no board website at all.",
     "Example: in the BISE Lahore SSC 2nd Annual 2026 gazette, typing the name Ayesha Batool finds roll number 100473 with the result PASS 835 B.",
     [("How can I check a board result by name?", "Load your board's gazette above, then type the student's name in the search box. Boards do not offer name search on their own websites, so the gazette is the official way to find a result by name."),
      ("Is anything uploaded or saved?", "No. The gazette is read inside your browser, on your own phone or computer. PakToolkit receives nothing, stores nothing, and the search results never leave your device."),
-     ("Why is my board missing from the library?", "Boards publish gazette files on their own websites and the links change every season. Each board is added as soon as its official gazette file for the latest result is live and verified. Until then, you can download the gazette from your board's website and open the file on this page instead."),
+     ("Why is my board missing from the library?", "Boards publish gazette files on their own websites and the links change every season. Each board is added as soon as its official gazette file for the latest result is live and verified. Until then, the board is shown above as coming in the next result wave."),
      ("The search shows many students with the same name. What should I do?", "Add the father's name in its box to narrow the match, or search by roll number if you have it. The gazette entry itself is always shown in full, so you can confirm the right student."),
      ("Does the father's name search work for every gazette?", "Only where the gazette prints father's names. Some boards print names and roll numbers only. If a search with the father's name finds nothing, clear that box and search by name alone."),
      ("Is this the official result?", "The gazette itself is the board's own published record, and this tool only searches it. For admissions and official use, the result card issued by your board is the final document.")],
