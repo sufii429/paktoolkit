@@ -1876,6 +1876,34 @@ function cvSafe(s){
 function initCV(){
   var sheet = $("cv-sheet"); if (!sheet) return;
   var expBox = $("cv-exp-rows"), eduBox = $("cv-edu-rows");
+  /* Two kinds of CV share this form. Pharma mode keeps the original
+     fields and templates exactly as they were; General mode hides the
+     pharma-only fields and offers its own two templates. */
+  var cvMode = "pharma";
+  var cvTplFor = { pharma: "classic", general: "simple" };
+  var CV_PH = {
+    pharma: { title: "e.g. Medical Representative",
+      summary: "2-3 lines about yourself, e.g. Medical Representative with 3 years of experience in the Faisalabad territory, consistently achieving monthly sales targets.",
+      skills: "e.g. Doctor calling, Product knowledge, MS Office",
+      role: "Role, e.g. Medical Representative", co: "Company, e.g. ABC Pharmaceuticals", deg: "Degree, e.g. BSc, Pharm-D, MBA" },
+    general: { title: "e.g. Accounts Officer",
+      summary: "2-3 lines about yourself, e.g. Accounts Officer with 4 years of experience in bookkeeping and invoicing, careful with numbers and deadlines.",
+      skills: "e.g. MS Excel, Bookkeeping, Data entry, Customer dealing",
+      role: "Role, e.g. Accounts Assistant", co: "Company, e.g. Star Trading Company", deg: "Degree, e.g. B.Com, BBA, BA" }
+  };
+  function applyPlaceholders(){
+    var P = CV_PH[cvMode];
+    $("cv-title").placeholder = P.title;
+    $("cv-summary").placeholder = P.summary;
+    $("cv-skills").placeholder = P.skills;
+    expBox.querySelectorAll(".cv-row").forEach(function(r){
+      r.querySelector(".cv-exp-role").placeholder = P.role;
+      r.querySelector(".cv-exp-co").placeholder = P.co;
+    });
+    eduBox.querySelectorAll(".cv-row").forEach(function(r){
+      r.querySelector(".cv-edu-deg").placeholder = P.deg;
+    });
+  }
   function mkInput(cls, ph, val){
     var i = el("input"); i.type = "text"; i.className = cls; i.placeholder = ph;
     i.setAttribute("aria-label", ph); if (val) i.value = val;
@@ -1884,8 +1912,8 @@ function initCV(){
   function addExp(v){
     v = v || {};
     var row = el("div"); row.className = "cv-row";
-    row.appendChild(mkInput("cv-exp-role", "Role, e.g. Medical Representative", v.role));
-    row.appendChild(mkInput("cv-exp-co", "Company, e.g. ABC Pharmaceuticals", v.co));
+    row.appendChild(mkInput("cv-exp-role", CV_PH[cvMode].role, v.role));
+    row.appendChild(mkInput("cv-exp-co", CV_PH[cvMode].co, v.co));
     row.appendChild(mkInput("cv-exp-dur", "Duration, e.g. Jan 2022 – Present", v.dur));
     row.appendChild(mkInput("cv-exp-det", "One line about the work (optional)", v.det));
     var del = el("button", "✕ Remove"); del.type = "button"; del.className = "cv-del";
@@ -1895,7 +1923,7 @@ function initCV(){
   function addEdu(v){
     v = v || {};
     var row = el("div"); row.className = "cv-row";
-    row.appendChild(mkInput("cv-edu-deg", "Degree, e.g. BSc, Pharm-D, MBA", v.deg));
+    row.appendChild(mkInput("cv-edu-deg", CV_PH[cvMode].deg, v.deg));
     row.appendChild(mkInput("cv-edu-inst", "Institute, e.g. University of the Punjab", v.inst));
     row.appendChild(mkInput("cv-edu-year", "Year, e.g. 2021", v.year));
     var del = el("button", "✕ Remove"); del.type = "button"; del.className = "cv-del";
@@ -1914,7 +1942,7 @@ function initCV(){
   function data(){
     var d = { name: val("cv-name"), title: val("cv-title"), phone: val("cv-phone"), email: val("cv-email"),
       city: val("cv-city"), salary: val("cv-salary"), summary: val("cv-summary"),
-      territories: val("cv-territories"), brands: val("cv-brands"),
+      territories: cvMode === "pharma" ? val("cv-territories") : "", brands: cvMode === "pharma" ? val("cv-brands") : "",
       skills: splitList(val("cv-skills")), langs: splitList(val("cv-langs")),
       tpl: (document.querySelector("input[name='cv-tpl']:checked") || {}).value || "classic", exp: [], edu: [] };
     expBox.querySelectorAll(".cv-row").forEach(function(r){
@@ -1988,7 +2016,7 @@ function initCV(){
   function update(){
     var d = data();
     sheet.textContent = "";
-    sheet.className = "cv-sheet " + (d.tpl === "modern" ? "cv-modern" : "cv-classic");
+    sheet.className = "cv-sheet " + (d.tpl === "modern" ? "cv-modern" : d.tpl === "simple" ? "cv-simple" : d.tpl === "fresh" ? "cv-fresh" : "cv-classic");
     if (d.tpl === "modern"){
       var wrap = el("div"); wrap.className = "cv-mod";
       var side = el("aside"); side.className = "cv-side";
@@ -2006,6 +2034,22 @@ function initCV(){
       var tt = el("div"); tt.className = "cv-title"; tt.appendChild(span(d.title, "Post you are applying for")); main.appendChild(tt);
       fillMain(main, d, true);
       wrap.appendChild(main); sheet.appendChild(wrap);
+    } else if (d.tpl === "simple"){
+      if (cvPhotoUrl){ var imS = el("img"); imS.src = cvPhotoUrl; imS.alt = "Your CV photo"; imS.className = "cv-photo-s"; sheet.appendChild(imS); }
+      var nmS = el("div"); nmS.className = "cv-name"; nmS.appendChild(span(d.name, "Your Name")); sheet.appendChild(nmS);
+      var ttS = el("div"); ttS.className = "cv-title"; ttS.appendChild(span(d.title, "Post you are applying for")); sheet.appendChild(ttS);
+      sheet.appendChild(contactLine(d));
+      fillMain(sheet, d, false);
+    } else if (d.tpl === "fresh"){
+      var band = el("div"); band.className = "cv-band";
+      if (cvPhotoUrl){ var imF = el("img"); imF.src = cvPhotoUrl; imF.alt = "Your CV photo"; imF.className = "cv-photo-f"; band.appendChild(imF); }
+      var nmF = el("div"); nmF.className = "cv-name"; nmF.appendChild(span(d.name, "Your Name")); band.appendChild(nmF);
+      var ttF = el("div"); ttF.className = "cv-title"; ttF.appendChild(span(d.title, "Post you are applying for")); band.appendChild(ttF);
+      band.appendChild(contactLine(d));
+      sheet.appendChild(band);
+      var fbody = el("div"); fbody.className = "cv-fresh-body";
+      fillMain(fbody, d, false);
+      sheet.appendChild(fbody);
     } else {
       if (cvPhotoUrl){ var im2 = el("img"); im2.src = cvPhotoUrl; im2.alt = "Your CV photo"; im2.className = "cv-photo-c"; sheet.appendChild(im2); }
       var nm2 = el("div"); nm2.className = "cv-name"; nm2.appendChild(span(d.name, "Your Name")); sheet.appendChild(nm2);
@@ -2036,6 +2080,7 @@ function initCV(){
       var FB = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
       var rgb = PDFLib.rgb;
       var INK = rgb(0.1, 0.1, 0.1), MUT = rgb(0.35, 0.35, 0.35), BLUE = rgb(0.078, 0.314, 0.478), WHITE = rgb(1, 1, 1), LGREY = rgb(0.85, 0.9, 0.94);
+      var GREEN = rgb(0.043, 0.318, 0.212), GOLD = rgb(0.961, 0.659, 0), GOLDLT = rgb(1, 0.85, 0.54), RULE = rgb(0.8, 0.8, 0.8);
       var photo = null;
       if (cvPhotoPng){ try { photo = await doc.embedPng(cvPhotoPng); } catch (e) { photo = null; } }
       var W = 595, H = 842, page = doc.addPage([W, H]), y = H - 52;
@@ -2093,6 +2138,85 @@ function initCV(){
         if (d.brands) mx.push(["Brands / products handled: ", d.brands]);
         if (d.salary) mx.push(["Expected salary: ", d.salary]);
         if (mx.length){ mSec("Additional information"); mx.forEach(function(p){ mPara(p[0] + p[1]); }); }
+      } else if (d.tpl === "simple"){
+        var SX = 48, SW = W - 96;
+        function sNeed(n){ if (y - n < 50){ page = doc.addPage([W, H]); y = H - 52; } }
+        function sSec(title){
+          sNeed(34); y -= 8;
+          draw(title.toUpperCase(), SX, y, FB, 11.5); y -= 5;
+          page.drawLine({ start: { x: SX, y: y }, end: { x: W - SX, y: y }, thickness: 1, color: RULE }); y -= 15;
+        }
+        function sPara(text, size){
+          wrapLines(text, F, size || 10, SW).forEach(function(w){ sNeed(14); draw(w, SX, y, F, size || 10); y -= 13.5; });
+        }
+        function sEntry(head, right, det){
+          sNeed(det ? 52 : 40);
+          var rt = cvSafe(right || "");
+          var rw = rt ? F.widthOfTextAtSize(rt, 9.5) + 10 : 0;
+          var lines = wrapLines(head, FB, 10.5, SW - rw);
+          lines.forEach(function(w, i){
+            draw(w, SX, y, FB, 10.5);
+            if (i === 0 && rt) draw(rt, W - SX - F.widthOfTextAtSize(rt, 9.5), y, F, 9.5, MUT);
+            y -= 13.5;
+          });
+          if (det) sPara(det, 9.8);
+          y -= 4;
+        }
+        if (photo){ page.drawImage(photo, { x: W - SX - 80, y: y - 80, width: 80, height: 80 }); }
+        draw(d.name, SX, y, FB, 22); y -= 19;
+        if (d.title){ draw(d.title, SX, y, F, 12, MUT); y -= 15; }
+        var sl = [d.phone, d.email, d.city].filter(Boolean).join("  |  ");
+        if (sl){ draw(sl, SX, y, F, 9.5, MUT); y -= 8; }
+        page.drawLine({ start: { x: SX, y: y }, end: { x: W - SX, y: y }, thickness: 1, color: RULE }); y -= 6;
+        if (photo) y = Math.min(y, H - 52 - 96);
+        if (d.summary){ sSec("Profile"); sPara(d.summary); }
+        if (d.exp.length){ sSec("Experience"); d.exp.forEach(function(e){ sEntry([e.role, e.co].filter(Boolean).join(" - ") || "Role - Company", e.dur, e.det); }); }
+        if (d.edu.length){ sSec("Education"); d.edu.forEach(function(e){ sEntry([e.deg, e.inst].filter(Boolean).join(" - ") || "Degree - Institute", e.year, ""); }); }
+        if (d.skills.length){ sSec("Skills"); sPara(d.skills.join("  -  ")); }
+        if (d.langs.length){ sSec("Languages"); sPara(d.langs.join(", ")); }
+        var sx2 = [];
+        if (d.salary) sx2.push(["Expected salary: ", d.salary]);
+        if (sx2.length){ sSec("Additional information"); sx2.forEach(function(p){ sPara(p[0] + p[1]); }); }
+      } else if (d.tpl === "fresh"){
+        var FX = 48, FW = W - 96;
+        page.drawRectangle({ x: 0, y: H - 118, width: W, height: 118, color: GREEN });
+        if (photo){ page.drawImage(photo, { x: W - FX - 76, y: H - 96, width: 76, height: 76 }); }
+        draw(d.name, FX, H - 54, FB, 21, WHITE);
+        var fy = H - 76;
+        if (d.title){ draw(d.title, FX, fy, F, 12, GOLDLT); fy -= 17; }
+        var fl = [d.phone, d.email, d.city].filter(Boolean).join("  |  ");
+        if (fl){ draw(fl, FX, fy, F, 9.5, WHITE); }
+        y = H - 118 - 24;
+        function fNeed(n){ if (y - n < 50){ page = doc.addPage([W, H]); y = H - 52; } }
+        function fSec(title){
+          fNeed(34); y -= 8;
+          draw(title.toUpperCase(), FX, y, FB, 11.5, GREEN); y -= 5;
+          page.drawLine({ start: { x: FX, y: y }, end: { x: W - FX, y: y }, thickness: 2.2, color: GOLD }); y -= 15;
+        }
+        function fPara(text, size){
+          wrapLines(text, F, size || 10, FW).forEach(function(w){ fNeed(14); draw(w, FX, y, F, size || 10); y -= 13.5; });
+        }
+        function fEntry(head, right, det){
+          fNeed(det ? 52 : 40);
+          var rt = cvSafe(right || "");
+          var rw = rt ? F.widthOfTextAtSize(rt, 9.5) + 10 : 0;
+          var lines = wrapLines(head, FB, 10.5, FW - rw);
+          lines.forEach(function(w, i){
+            draw(w, FX, y, FB, 10.5);
+            if (i === 0 && rt) draw(rt, W - FX - F.widthOfTextAtSize(rt, 9.5), y, F, 9.5, MUT);
+            y -= 13.5;
+          });
+          if (det) fPara(det, 9.8);
+          y -= 4;
+        }
+        if (d.summary){ fSec("Profile"); fPara(d.summary); }
+        if (d.exp.length){ fSec("Experience"); d.exp.forEach(function(e){ fEntry([e.role, e.co].filter(Boolean).join(" - ") || "Role - Company", e.dur, e.det); }); }
+        if (d.edu.length){ fSec("Education"); d.edu.forEach(function(e){ fEntry([e.deg, e.inst].filter(Boolean).join(" - ") || "Degree - Institute", e.year, ""); }); }
+        if (d.skills.length){ fSec("Skills"); fPara(d.skills.join("  -  ")); }
+        if (d.langs.length){ fSec("Languages"); fPara(d.langs.join(", ")); }
+        var fx2 = [];
+        if (d.salary) fx2.push(["Expected salary: ", d.salary]);
+        if (fx2.length){ fSec("Additional information"); fx2.forEach(function(p){ fPara(p[0] + p[1]); }); }
       } else {
         var MX = 48, MW2 = W - 96;
         function cNeed(n){ if (y - n < 50){ page = doc.addPage([W, H]); y = H - 52; } }
@@ -2161,7 +2285,24 @@ function initCV(){
   ["cv-name", "cv-title", "cv-phone", "cv-email", "cv-city", "cv-salary", "cv-summary", "cv-territories", "cv-brands", "cv-skills", "cv-langs"].forEach(function(id){
     $(id).addEventListener("input", update); $(id).addEventListener("change", update);
   });
-  document.querySelectorAll("input[name='cv-tpl']").forEach(function(r){ r.addEventListener("change", update); });
+  document.querySelectorAll("input[name='cv-tpl']").forEach(function(r){
+    r.addEventListener("change", function(){ cvTplFor[cvMode] = r.value; update(); });
+  });
+  document.querySelectorAll("input[name='cv-mode']").forEach(function(r){
+    r.addEventListener("change", function(){
+      var old = cvMode; cvMode = r.value;
+      var cur = (document.querySelector("input[name='cv-tpl']:checked") || {}).value;
+      if (cur) cvTplFor[old] = cur;
+      var want = document.querySelector("input[name='cv-tpl'][value='" + cvTplFor[cvMode] + "']");
+      if (want) want.checked = true;
+      var pf = $("cv-pharma-fields"); if (pf) pf.style.display = cvMode === "pharma" ? "" : "none";
+      document.querySelectorAll(".cv-tpl[data-tpl-mode]").forEach(function(l){
+        l.style.display = l.getAttribute("data-tpl-mode") === cvMode ? "" : "none";
+      });
+      applyPlaceholders();
+      update();
+    });
+  });
   $("cv-exp-add").addEventListener("click", function(){ addExp(); update(); });
   $("cv-edu-add").addEventListener("click", function(){ addEdu(); update(); });
   $("cv-photo").addEventListener("change", function(){
@@ -2178,6 +2319,25 @@ function initCV(){
   });
   $("cv-download").addEventListener("click", makePdf);
   $("cv-sample").addEventListener("click", function(){
+    if (cvMode === "general"){
+      $("cv-name").value = "Bilal Ahmed";
+      $("cv-title").value = "Accounts Officer";
+      $("cv-phone").value = "0301 2345678";
+      $("cv-email").value = "bilal.ahmed@gmail.com";
+      $("cv-city").value = "Lahore";
+      $("cv-salary").value = "Rs 90,000 per month";
+      $("cv-summary").value = "Accounts Officer with 4 years of experience in bookkeeping, invoicing and bank reconciliation. Careful with numbers, comfortable with deadlines, and used to dealing with customers and suppliers politely.";
+      $("cv-skills").value = "MS Excel, Bookkeeping, Data entry, Customer dealing, Urdu typing";
+      $("cv-langs").value = "Urdu, English, Punjabi";
+      expBox.textContent = ""; eduBox.textContent = "";
+      addExp({ role: "Accounts Assistant", co: "Star Trading Company", dur: "Mar 2022 – Present", det: "Maintained daily sales and purchase records, prepared monthly salary sheets and reconciled bank statements." });
+      addExp({ role: "Sales Executive", co: "City Electronics", dur: "Jun 2020 – Feb 2022", det: "Handled walk-in customers, prepared quotations and followed up payments." });
+      addEdu({ deg: "B.Com", inst: "University of the Punjab", year: "2020" });
+      addEdu({ deg: "Diploma in Computer Applications", inst: "Virtual University", year: "2021" });
+      update();
+      $("cv-note").textContent = "Yeh aik sample hai, apni maloomat se badal lein, CV khud update hota jayega.";
+      return;
+    }
     $("cv-name").value = "Ahmed Khan";
     $("cv-title").value = "Medical Representative";
     $("cv-phone").value = "0300 1234567";

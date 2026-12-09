@@ -796,9 +796,13 @@ TOOLS["meeting-time-overlap"] = _tool(
 TOOLS["cv-maker"] = _tool(
     "cv-maker", "everyday-calculators", "CV Maker", "📄",
     "Fill a simple form and download a clean, ready-to-send CV as a PDF, free, in about 3 minutes.",
-    "This free CV maker online turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick the Classic or Modern template, and download a proper PDF, the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers, medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs, who otherwise pay a shop or send an untidy Word file. Whether you call it a CV or a resume, the result is the same clean PDF employers expect.",
+    "This free CV maker online turns a simple form into a polished, ready-to-send CV: type your details, watch the CV build itself in the live preview, pick a template (Classic or Modern for pharmaceutical jobs, Simple or Fresh for a general CV), and download a proper PDF, the kind you can send on WhatsApp or email with a job application. It is made for Pakistan's job seekers, medical representatives, pharmacists, fresh graduates and everyone applying through boards like MrJobs, who otherwise pay a shop or send an untidy Word file. Whether you call it a CV or a resume, the result is the same clean PDF employers expect.",
     """
 <h3>Your details</h3>
+<div class="cv-tpls" role="radiogroup" aria-label="CV type">
+<label class="cv-tpl"><input type="radio" name="cv-mode" value="pharma" checked> Pharmaceutical job CV</label>
+<label class="cv-tpl"><input type="radio" name="cv-mode" value="general"> General CV</label>
+</div>
 <div class="row2">
 <div><label for="cv-name">Full name *</label><input id="cv-name" type="text" placeholder="e.g. Ahmed Khan" autocomplete="name"></div>
 <div><label for="cv-title">Applying for (post)</label><input id="cv-title" type="text" placeholder="e.g. Medical Representative"></div>
@@ -822,19 +826,23 @@ TOOLS["cv-maker"] = _tool(
 <h3>Education</h3>
 <div id="cv-edu-rows"></div>
 <button class="btn secondary" id="cv-edu-add" type="button">+ Add education</button>
+<div id="cv-pharma-fields">
 <h3>Pharma details (optional)</h3>
 <label for="cv-territories">Territories covered</label>
 <input id="cv-territories" type="text" placeholder="e.g. Faisalabad, Jhang, Toba Tek Singh">
 <label for="cv-brands">Brands / products handled</label>
 <input id="cv-brands" type="text" placeholder="e.g. Antibiotics, multivitamins, gastro range">
+</div>
 <div class="row2">
 <div><label for="cv-skills">Skills (comma separated)</label><input id="cv-skills" type="text" placeholder="e.g. Doctor calling, Product knowledge, MS Office"></div>
 <div><label for="cv-langs">Languages</label><input id="cv-langs" type="text" placeholder="e.g. Urdu, English, Punjabi"></div>
 </div>
 <h3>Template</h3>
 <div class="cv-tpls" role="radiogroup" aria-label="CV template">
-<label class="cv-tpl"><input type="radio" name="cv-tpl" value="classic" checked> Classic, formal, black &amp; white</label>
-<label class="cv-tpl"><input type="radio" name="cv-tpl" value="modern"> Modern, blue sidebar</label>
+<label class="cv-tpl" data-tpl-mode="pharma"><input type="radio" name="cv-tpl" value="classic" checked> Classic, formal, black &amp; white</label>
+<label class="cv-tpl" data-tpl-mode="pharma"><input type="radio" name="cv-tpl" value="modern"> Modern, blue sidebar</label>
+<label class="cv-tpl" data-tpl-mode="general" style="display:none"><input type="radio" name="cv-tpl" value="simple"> Simple, clean, one column</label>
+<label class="cv-tpl" data-tpl-mode="general" style="display:none"><input type="radio" name="cv-tpl" value="fresh"> Fresh, green header</label>
 </div>
 <h3>Your CV, live preview</h3>
 <div class="cv-sheet" id="cv-sheet"></div>
@@ -845,7 +853,7 @@ TOOLS["cv-maker"] = _tool(
 <p class="small">Looking for a job to send this CV to? See today's vacancies across Pakistan on <a href="https://mrjobs.top/">MrJobs</a>.</p>
 """,
     ["Type your name, phone number and the post you are applying for, the CV preview builds itself as you type.",
-     "Add your experience and education, plus pharma details like territories covered and brands handled if they apply. Pick the Classic or Modern template.",
+     "Add your experience and education, plus pharma details like territories covered and brands handled if they apply. Pick a template: Classic or Modern for pharmaceutical jobs, Simple or Fresh for a general CV.",
      "Press Download CV as PDF and send the file with your job application on WhatsApp or email."],
     "Everything happens inside your browser. As you type, the tool rebuilds the CV preview from your details; when you press download, it draws the same CV into a real PDF file on your own device using an open-source PDF library loaded on demand. No account, no server and no storage are involved, the details you type never leave your phone or computer, and closing this page wipes them. The one exception is the optional MrJobs Weekly tick-box: only if you tick it are your name, email and city sent to MrJobs so the weekly jobs email can reach you.",
     "Example: Ahmed Khan, applying for Medical Representative, adds 3 years at a pharma company in Faisalabad, a BSc, his territories (Faisalabad and Jhang) and brands handled, and downloads a one-page Classic CV as a clean PDF, ready to attach to a WhatsApp application the same minute.",
@@ -853,7 +861,7 @@ TOOLS["cv-maker"] = _tool(
      ("Is my personal data saved anywhere?", "No. Your details and photo are processed inside your browser only and are never uploaded or stored. When you close the page, they are gone. Only the optional MrJobs Weekly subscription sends your name, email and city, and only if you tick that box yourself."),
      ("Should I add a photo to my CV?", "It is optional. Many Pakistani companies, including pharma companies hiring medical representatives, are used to a photo on the CV. If you add one, use a clear, plain-background photo, our Passport Size Photo Maker can prepare one."),
      ("Why is there no Current Salary field?", "Deliberately. Your current salary is your private information and sharing it weakens your position in an interview. This CV carries only your expected salary, and that too only if you choose to write it."),
-     ("Which template should I pick?", "Classic is the safe, formal choice for pharma companies and government-style applications. Modern, with its blue sidebar, stands out a little more and suits private-sector and sales roles. Both carry exactly the same details."),
+     ("Which template should I pick?", "For a pharmaceutical job, Classic is the safe, formal choice and Modern, with its blue sidebar, stands out a little more. For any other job, pick General CV at the top: Simple is clean and plain, Fresh has a green header band. Every template carries exactly the same details."),
      ("Can I make a CV on my phone?", "Yes, the form, the live preview and the PDF download all work on a phone. Most people finish in about three minutes.")],
     False,
     '<p class="note"><strong>Your privacy:</strong> this CV maker runs entirely in your browser, your name, number, photo and work history are never uploaded or saved anywhere. The only exception is the optional MrJobs Weekly tick-box above, which sends your name, email and city to <a href="https://mrjobs.top/">MrJobs</a> only if you tick it.</p>')
