@@ -1,20 +1,26 @@
 "use strict";
 /* ============ CONFIG, rates live here, edit in ONE place ============ */
-/* Bijli: base tariff per S.R.O. 279(I)/2026 (NEPRA tariff kept unchanged for
-   calendar 2026). Progressive slabs, Rs per unit. Rates are also editable
-   in the on-page rates table, that is deliberate, as upper-slab figures
-   can vary slightly between DISCO publications. */
+/* Bijli: base tariff per S.R.O. 279(I)/2026 (notified 12 Feb 2026),
+   domestic consumers, sanctioned load under 5 kW. Billing is NOT
+   progressive for non-protected consumers: every unit is charged at
+   the single rate of the slab the month's total reaches. Only
+   protected consumers get the benefit of one previous slab. Lifeline
+   consumers pay one flat rate and no fixed charge. Fixed charges are
+   Rs per kW of sanctioned load per month and rise with the slab.
+   Rates and fixed charges are also editable in the on-page table,
+   in case a future notification changes them. */
 var BIJLI_CONFIG = {
   gstPercent: 18,
   categories: {
     nonprotected: { label: "Non-protected", slabs: [
-      {upTo:100, rate:22.44},{upTo:200, rate:28.91},{upTo:300, rate:33.10},
-      {upTo:400, rate:37.99},{upTo:500, rate:40.20},{upTo:600, rate:41.62},
-      {upTo:700, rate:42.76},{upTo:null, rate:47.69} ]},
+      {upTo:100, rate:22.44, fixed:275},{upTo:200, rate:28.91, fixed:300},
+      {upTo:300, rate:33.10, fixed:350},{upTo:400, rate:36.46, fixed:400},
+      {upTo:500, rate:38.95, fixed:500},{upTo:600, rate:40.22, fixed:675},
+      {upTo:700, rate:41.85, fixed:675},{upTo:null, rate:47.20, fixed:675} ]},
     protected: { label: "Protected", slabs: [
-      {upTo:100, rate:10.54},{upTo:200, rate:13.01} ]},
+      {upTo:100, rate:10.54, fixed:200},{upTo:200, rate:13.01, fixed:300} ]},
     lifeline: { label: "Lifeline", slabs: [
-      {upTo:50, rate:3.95},{upTo:100, rate:7.74} ]}
+      {upTo:50, rate:3.95, fixed:0},{upTo:100, rate:7.74, fixed:0} ]}
   }
 };
 /* Salary tax: Finance Act 2026 slabs for tax year 2026-27 (verified).
@@ -137,44 +143,77 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 /* ============ 1. Bijli Bill ============ */
-function bijliSlabsFor(units, category){
-  /* Returns {slabs, note} applying protected/lifeline fallback rules. */
+function bijliMethodFor(units, category){
+  /* Returns {mode, slabs, catUsed, note}. Mode "single": one slab rate
+     on ALL units (non-protected, and lifeline which gets no slab
+     benefit). Mode "previous": protected consumers only, the first
+     slab keeps its lower rate (benefit of one previous slab). */
   if (category === "protected" && units > 200)
-    return { slabs: BIJLI_CONFIG.categories.nonprotected.slabs,
+    return { mode: "single", slabs: BIJLI_CONFIG.categories.nonprotected.slabs, catUsed: "nonprotected",
              note: "Protected status is lost above 200 units, so all units are calculated on the non-protected tariff." };
-  if (category === "lifeline" && units > 100)
-    return { slabs: (units > 200 ? BIJLI_CONFIG.categories.nonprotected.slabs : BIJLI_CONFIG.categories.protected.slabs),
-             note: "Lifeline tariff no longer applies above 100 units, so the " + (units > 200 ? "non-protected" : "protected") + " tariff is used instead." };
-  return { slabs: BIJLI_CONFIG.categories[category].slabs, note: "" };
+  if (category === "lifeline" && units > 100){
+    var toProtected = units <= 200;
+    return { mode: toProtected ? "previous" : "single",
+             slabs: toProtected ? BIJLI_CONFIG.categories.protected.slabs : BIJLI_CONFIG.categories.nonprotected.slabs,
+             catUsed: toProtected ? "protected" : "nonprotected",
+             note: "Lifeline tariff no longer applies above 100 units, so the " + (toProtected ? "protected" : "non-protected") + " tariff is used instead." };
+  }
+  return { mode: category === "protected" ? "previous" : "single",
+           slabs: BIJLI_CONFIG.categories[category].slabs, catUsed: category, note: "" };
 }
-function computeBijli(units, category, gstPct, extraPerUnit, rateOverrides){
-  var pick = bijliSlabsFor(units, category), rows = [], prev = 0, base = 0;
-  pick.slabs.forEach(function(s, i){
-    var top = (s.upTo == null ? units : Math.min(units, s.upTo));
-    var u = Math.max(0, top - prev);
-    var rate = (rateOverrides && rateOverrides[i] != null && !isNaN(rateOverrides[i])) ? rateOverrides[i] : s.rate;
-    if (u > 0) { rows.push([ (prev+1) + "–" + (s.upTo == null ? "above" : s.upTo), u, fmtN(rate), fmtN(u * rate) ]); base += u * rate; }
-    prev = (s.upTo == null ? units : s.upTo);
-  });
+function bijliSlabIndex(slabs, units){
+  for (var i = 0; i < slabs.length; i++)
+    if (slabs[i].upTo == null || units <= slabs[i].upTo) return i;
+  return slabs.length - 1;
+}
+function bijliSlabLabel(slabs, i){
+  var prev = i === 0 ? 0 : slabs[i - 1].upTo;
+  return (prev + 1) + " – " + (slabs[i].upTo == null ? "above" : slabs[i].upTo);
+}
+function computeBijli(units, category, gstPct, extraPerUnit, kw, overrides){
+  var m = bijliMethodFor(units, category);
+  /* Editable-table overrides belong to the category the user picked;
+     when a fallback rule switches the tariff, official rates apply. */
+  var useOv = (m.catUsed === category) ? overrides : null;
+  function rateAt(i){ var o = useOv && useOv.rates ? useOv.rates[i] : null; return (o != null && !isNaN(o)) ? o : m.slabs[i].rate; }
+  function fixedAt(i){ var o = useOv && useOv.fixeds ? useOv.fixeds[i] : null; return (o != null && !isNaN(o)) ? o : (m.slabs[i].fixed || 0); }
+  var rows = [], base = 0, idx = bijliSlabIndex(m.slabs, units);
+  if (m.mode === "previous"){
+    var prev = 0;
+    m.slabs.forEach(function(s, i){
+      var top = (s.upTo == null ? units : Math.min(units, s.upTo));
+      var u = Math.max(0, top - prev);
+      if (u > 0) { rows.push([ bijliSlabLabel(m.slabs, i), u, fmtN(rateAt(i)), fmtN(u * rateAt(i)) ]); base += u * rateAt(i); }
+      prev = (s.upTo == null ? units : s.upTo);
+    });
+  } else {
+    var r = rateAt(idx);
+    rows.push([ bijliSlabLabel(m.slabs, idx), units, fmtN(r), fmtN(units * r) ]);
+    base = units * r;
+  }
+  var fixedPerKw = fixedAt(idx), fixed = fixedPerKw * kw;
   var extra = units * extraPerUnit;
-  var subtotal = base + extra;
+  var subtotal = base + fixed + extra;
   var gst = subtotal * gstPct / 100;
-  return { rows: rows, base: base, extra: extra, gst: gst, total: subtotal + gst, note: pick.note };
+  return { rows: rows, base: base, fixedPerKw: fixedPerKw, fixed: fixed, extra: extra, gst: gst, total: subtotal + gst, note: m.note };
 }
 function renderBijliRates(){
   var cat = $("b-cat").value, box = $("b-rates"); if (!box) return;
   box.textContent = "";
   var t = el("table"), tb = el("tbody");
-  var hr = el("tr"); hr.appendChild(el("th","Slab (units)")); hr.appendChild(el("th","Rate (Rs/unit, editable)")); tb.appendChild(hr);
-  var prev = 0;
+  var hr = el("tr"); hr.appendChild(el("th","Slab (units)")); hr.appendChild(el("th","Rate (Rs/unit, editable)")); hr.appendChild(el("th","Fixed charge (Rs/kW, editable)")); tb.appendChild(hr);
   BIJLI_CONFIG.categories[cat].slabs.forEach(function(s, i){
     var tr = el("tr");
-    tr.appendChild(el("td", (prev+1) + " – " + (s.upTo == null ? "above" : s.upTo)));
+    tr.appendChild(el("td", bijliSlabLabel(BIJLI_CONFIG.categories[cat].slabs, i)));
     var td = el("td"), inp = el("input"); inp.type = "number"; inp.step = "0.01"; inp.min = "0";
     inp.inputMode = "decimal"; inp.enterKeyHint = "done"; /* numeric keyboard (audit fix 2, 2026-11-20) */
     inp.value = s.rate; inp.className = "rate-input"; inp.id = "b-rate-" + i;
-    td.appendChild(inp); tr.appendChild(td); tb.appendChild(tr);
-    prev = (s.upTo == null ? prev : s.upTo);
+    td.appendChild(inp); tr.appendChild(td);
+    var td2 = el("td"), inp2 = el("input"); inp2.type = "number"; inp2.step = "1"; inp2.min = "0";
+    inp2.inputMode = "decimal"; inp2.enterKeyHint = "done";
+    inp2.value = s.fixed || 0; inp2.className = "rate-input"; inp2.id = "b-fixed-" + i;
+    td2.appendChild(inp2); tr.appendChild(td2);
+    tb.appendChild(tr);
   });
   t.appendChild(tb); box.appendChild(t);
 }
@@ -189,15 +228,21 @@ function initBijli(){
       out0.appendChild(el("p", "Please enter the units consumed, a number above 0 (read it from your meter or your last bill)."));
       return;
     }
-    var overrides = BIJLI_CONFIG.categories[cat].slabs.map(function(s, i){ var f = $("b-rate-" + i); return f ? parseFloat(f.value) : s.rate; });
-    var r = computeBijli(units, cat, num("b-gst") || 0, num("b-extra") || 0, overrides);
+    var kw = num("b-kw"); if (kw < 0) kw = 0;
+    var overrides = { rates: [], fixeds: [] };
+    BIJLI_CONFIG.categories[cat].slabs.forEach(function(s, i){
+      var f = $("b-rate-" + i); overrides.rates.push(f ? parseFloat(f.value) : s.rate);
+      var g = $("b-fixed-" + i); overrides.fixeds.push(g ? parseFloat(g.value) : (s.fixed || 0));
+    });
+    var r = computeBijli(units, cat, num("b-gst") || 0, num("b-extra") || 0, kw, overrides);
     var out = $("b-result"); out.className = "result show"; out.textContent = "";
     out.appendChild(el("div", "Estimated bill")).className = "";
     var big = el("div", fmt(r.total)); big.className = "big"; out.appendChild(big);
     var tbl = el("div"); out.appendChild(tbl);
     makeTable(tbl, ["Slab (units)","Units","Rate (Rs)","Amount (Rs)"], r.rows);
     var lines = el("div");
-    lines.appendChild(el("p", "Base tariff: " + fmt(r.base)));
+    lines.appendChild(el("p", "Energy charges: " + fmt(r.base)));
+    lines.appendChild(el("p", "Fixed charge (" + fmt(r.fixedPerKw) + " per kW × " + fmtN(kw) + " kW): " + fmt(r.fixed)));
     lines.appendChild(el("p", "FPA / extra charges: " + fmt(r.extra)));
     lines.appendChild(el("p", "GST: " + fmt(r.gst)));
     if (r.note) { var n = el("p", r.note); n.className = "note"; lines.appendChild(n); }

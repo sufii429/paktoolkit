@@ -97,8 +97,8 @@ TOOLS["petrol-prices"] = _tool(
 
 TOOLS["bijli-bill-calculator"] = _tool(
     "bijli-bill-calculator", "pakistan-calculators", "Bijli Bill Calculator", "💡",
-    "Estimate your electricity bill from units, slab by slab, with GST.",
-    "Use this bijli bill calculator Pakistan households rely on to estimate a monthly electricity bill from the units on your meter. Pick your consumer category, enter the units, and this electricity bill calculator shows the full slab-wise breakdown before the real bill arrives.",
+    "Estimate your electricity bill from units, with the fixed charge and GST.",
+    "Use this bijli bill calculator Pakistan households rely on to estimate a monthly electricity bill from the units on your meter. Pick your consumer category, enter the units, and this electricity bill calculator shows the full breakdown before the real bill arrives.",
     """
 <label for="b-units">Units consumed (kWh)</label>
 <input id="b-units" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="350">
@@ -108,27 +108,31 @@ TOOLS["bijli-bill-calculator"] = _tool(
   <option value="protected">Protected (up to 200 units)</option>
   <option value="lifeline">Lifeline (up to 100 units)</option>
 </select>
+<label for="b-kw">Sanctioned load (kW), printed on your bill</label>
+<input id="b-kw" type="number" inputmode="decimal" enterkeyhint="done" step="0.5" min="0" value="1">
+<p class="small">The fixed charge is charged per kW of sanctioned load, so a 3 kW connection pays three times the per-kW figure in the table below. Lifeline consumers pay no fixed charge.</p>
 <div class="row2">
 <div><label for="b-gst">GST % (editable)</label><input id="b-gst" type="number" inputmode="decimal" enterkeyhint="done" step="0.1" value="18"></div>
 <div><label for="b-extra">FPA / extra charges per unit, Rs (editable)</label><input id="b-extra" type="number" inputmode="decimal" enterkeyhint="done" step="0.01" value="0"></div>
 </div>
 <p class="small">FPA is charged <strong>per unit</strong>, copy the small per-unit FPA rate from your bill, not the total FPA amount printed on it.</p>
 <h3>Slab rates (Rs/unit, editable)</h3>
-<p class="small">Base tariff per S.R.O. 279(I)/2026. Rates are editable because upper-slab figures can vary slightly between DISCO publications.</p>
+<p class="small">Base tariff and fixed charges per S.R.O. 279(I)/2026 (notified 12 February 2026), verified December 2026. Both are editable in case a future notification changes them.</p>
 <div id="b-rates"></div>
 <button class="btn" id="b-calc" type="button">Calculate my bill</button>
 <div class="result" id="b-result" role="status" aria-live="polite"></div>
 """,
     ["Read the units consumed from your meter or last bill and type them in.",
-     "Select your consumer category, Non-protected, Protected or Lifeline, and adjust GST or FPA only if you know your latest figures.",
-     "Press Calculate to see the slab-wise breakdown and the estimated total."],
-    "The bill is progressive: the first block of units is charged at the lowest rate, the next block at a higher rate, and so on, you never pay the top rate on all units. This calculator uses the base tariff per S.R.O. 279(I)/2026, before FPA (Fuel Price Adjustment), quarterly adjustments and fixed charges, so it is an estimate only and your DISCO bill (LESCO, IESCO, K-Electric and others) is final. Protected consumers lose protected status above 200 units, and lifeline rates stop applying above 100 units; the calculator applies those rules automatically and tells you when it does.",
-    "Example: 350 units, Non-protected = 100 × Rs 22.44 + 100 × Rs 28.91 + 100 × Rs 33.10 + 50 × Rs 37.99 = Rs 10,344.50 base; plus 18% GST = Rs 12,206.51, about Rs 12,207.",
-    [("How is a bijli bill calculated in Pakistan?", "Your units are split into slabs. Each slab is charged at its own rate, the amounts are added, extra charges such as FPA are added, and then 18% GST is applied on the total."),
-     ("What is the difference between protected and non-protected consumers?", "Protected consumers use 200 units or less over the qualifying period and pay much lower slab rates. If consumption goes above 200 units, protected status is lost and all units are charged at non-protected rates."),
+     "Select your consumer category, Non-protected, Protected or Lifeline, type your sanctioned load from your bill, and adjust GST or FPA only if you know your latest figures.",
+     "Press Calculate to see the breakdown and the estimated total."],
+    "Domestic billing in Pakistan is not slab by slab for most homes. A non-protected consumer pays one rate on every unit: the rate of the slab the month's total reaches, so at 350 units all 350 units are charged at the 301 to 400 slab rate. Only protected consumers get the benefit of one previous slab, which keeps their first 100 units at the lower rate. Lifeline consumers pay one flat lifeline rate and no fixed charge. On top of the energy charge there is a fixed charge per kW of sanctioned load, which rises with the slab, and then FPA and GST are added. This calculator uses the base tariff per S.R.O. 279(I)/2026, verified in December 2026, so it is an estimate only and your DISCO bill (LESCO, IESCO, K-Electric and others) is final. Protected status needs 200 units or less in each of the last six months; above 200 units in a month the non-protected tariff applies, and lifeline rates stop applying above 100 units. The calculator applies those rules automatically and tells you when it does.",
+    "Example: 350 units, Non-protected, 1 kW sanctioned load = all 350 units at the 301 to 400 slab rate of Rs 36.46 = Rs 12,761 energy charge; plus fixed charge Rs 400 per kW × 1 kW = Rs 400; plus 18% GST on Rs 13,161 = Rs 2,368.98; estimated total about Rs 15,530.",
+    [("How is a bijli bill calculated in Pakistan?", "For non-protected consumers, every unit is charged at the single rate of the slab the month's total reaches. Protected consumers keep the lower rate on their first 100 units. The fixed charge for that slab, per kW of sanctioned load, is added, then FPA and other adjustments, and 18% GST is applied on the total."),
+     ("What is the difference between protected and non-protected consumers?", "Protected consumers have used 200 units or less in each of the last six months. They pay Rs 10.54 per unit for the first 100 units and Rs 13.01 for the next 100, the benefit of one previous slab, plus a fixed charge of Rs 200 to 300 per kW. Non-protected consumers pay one slab rate on every unit, from Rs 22.44 up to Rs 47.20, plus a fixed charge of Rs 275 to 675 per kW. One month above 200 units ends protected status."),
+     ("What is the fixed charge on my electricity bill?", "Since February 2026 the tariff includes a monthly fixed charge for every kW of sanctioned load, from Rs 200 per kW for protected consumers up to Rs 675 per kW in the highest slabs. Your sanctioned load is printed on your bill. Lifeline consumers pay no fixed charge."),
      ("What is FPA in an electricity bill?", "FPA is Fuel Price Adjustment, a monthly per-unit charge (sometimes a refund) that passes fuel cost changes to consumers. It changes month to month, so it is an editable field here and defaults to zero."),
-     ("Why is my real bill different from this estimate?", "The real bill can include FPA, quarterly tariff adjustments, fixed charges, meter rent, TV fee and arrears, which vary by month and DISCO. This tool estimates from the base tariff per S.R.O. 279(I)/2026 only."),
-     ("Does this work for LESCO, IESCO and K-Electric?", "Yes, the same notified national tariff structure applies across DISCOs, though small publication differences can occur, which is why the slab rates on this page are editable.")],
+     ("Why is my real bill different from this estimate?", "The real bill can include FPA, quarterly tariff adjustments, the financing cost surcharge, meter rent and arrears, which vary by month and DISCO. This tool estimates from the base tariff and fixed charges per S.R.O. 279(I)/2026 only."),
+     ("Does this work for LESCO, IESCO and K-Electric?", "Yes, the same notified national tariff applies across DISCOs and K-Electric, and the rates and fixed charges on this page are editable in case a future notification changes them.")],
     True)
 
 TOOLS["marla-kanal-converter"] = _tool(
