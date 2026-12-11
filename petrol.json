@@ -1,20 +1,27 @@
 {
-  "effective": "2026-12-10",
-  "updated": "2026-12-10",
+  "effective": "2026-12-11",
+  "updated": "2026-12-11",
   "source": "OGRA",
   "prices": {
     "petrol": 315,
-    "hsd": 335,
+    "hsd": 332,
     "sko": 260,
     "ldo": 209.25
   },
   "prev": {
     "petrol": 315,
-    "hsd": 337,
+    "hsd": 335,
     "sko": 260,
     "ldo": 209.25
   },
   "history": [
+    {
+      "date": "2026-12-11",
+      "petrol": 315,
+      "hsd": 332,
+      "sko": 260,
+      "ldo": 209.25
+    },
     {
       "date": "2026-12-10",
       "petrol": 315,
