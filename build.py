@@ -101,6 +101,14 @@ def schema_for(path, row, extra=None):
             for i, slug in enumerate(cat["tools"], 1):
                 items.append({"@type": "ListItem", "position": i, "name": TOOLS[slug]["name"], "url": BASE + "/" + slug + "/"})
             out.append(ld({"@context": "https://schema.org", "@type": "ItemList", "name": row["h1"], "itemListElement": items}))
+    if "FAQPage" in types and "WebApplication" not in types:
+        if path == "/":
+            faqs = HOME_FAQS
+        else:
+            faqs = CATEGORIES.get(path.strip("/"), {}).get("faqs", [])
+        if faqs:
+            out.append(ld({"@context": "https://schema.org", "@type": "FAQPage",
+                           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}))
     if "BreadcrumbList" in types and "WebApplication" not in types:
         name = row["h1"]
         out.append(ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -184,7 +192,6 @@ def footer(active="", extra=""):
     return """<footer class="site"><div class="wrap">
 <p><strong>PakToolkit</strong>, free online tools for Pakistan. Every tool runs in your browser; your files never leave your device.</p>
 <p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a></p>
-<p>A <a href="https://silsilk.com/">SilSilk</a> project.</p>
 <p>Our other projects: <a href="https://mrjobs.top/">MrJobs, Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha, Urdu Film Reviews</a></p>
 <p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Everyday Calculators</a> <a href="/cards-invitations/">Cards &amp; Invitations</a> <a href="/urdu-ai-tools/">Urdu AI Tools</a> <a href="/ai-prompts/">AI Prompts</a></p>
 </div></footer>
