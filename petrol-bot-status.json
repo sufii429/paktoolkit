@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-14T03:05:17.442Z",
-  "outcome": "no-change",
-  "detail": " prices unchanged, confirmed by PSO + Shell Pakistan (price-board)"
+  "lastRun": "2026-12-15T03:05:18.923Z",
+  "outcome": "updated",
+  "detail": " unresolved-link:Business Recorder fetch-fail:Pakistan Today {\"petrol\":311,\"hsd\":323,\"sko\":241.41,\"ldo\":193.61} via PSO + Shell Pakistan (price-board)"
 }
