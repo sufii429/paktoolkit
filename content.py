@@ -32,9 +32,9 @@ CATEGORIES = {
         ],
     },
     "everyday-calculators": {
-        "name": "Everyday Calculators",
+        "name": "Work & Business Tools",
         "icon": "🔢",
-        "intro": "Small tools for everyday questions, an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, a meeting time overlap finder for Karachi, London, Dubai and more, and a CV maker that turns a simple form into a ready-to-send PDF for job seekers. Everything runs in your browser; nothing is sent anywhere.",
+        "intro": "Small tools for everyday questions, an exact age and date difference calculator, a WhatsApp click-to-chat link maker with a QR code, a simple invoice maker in PKR, USD, GBP and AED, an email signature maker, a campaign link builder with UTM tags, a meeting time overlap finder for Karachi, London, Dubai and more, and a CV maker that turns a simple form into a ready-to-send PDF for job seekers. Everything runs in your browser and your inputs are not uploaded to PakToolkit. The one exception here is the optional MrJobs Weekly tick-box on the CV Maker, which sends your name, email and city only if you tick it yourself.",
         "tools": ["age-calculator", "whatsapp-link-maker", "invoice-maker", "email-signature-maker", "campaign-link-builder", "meeting-time-overlap", "cv-maker"],
     },
     "cards-invitations": {
@@ -1244,7 +1244,7 @@ HOME_FAQS = [
 TRUST = {
     "about": ("About PakToolkit", [
         ("What PakToolkit is", "PakToolkit is a free online tools website made for Pakistan, live at paktoolkit.top. It brings together two kinds of tools: Pakistan-specific calculators that global websites simply do not offer, a bijli (electricity) bill calculator using the notified tariff, a salary tax calculator for 2026-27, an MDCAT aggregate calculator, a zakat calculator using the government-notified nisab, and a Marla/Kanal land converter, and universal image and PDF tools (compress to KB, passport-size photo maker, image converter, merge/split PDF, JPG to PDF) that everyone needs."),
-        ("How it works", "Every tool runs 100% inside your browser. There is no server processing your files, no upload, no account and no sign-up. When you compress a photo or merge a PDF on PakToolkit, the work happens on your own phone or computer and your file never travels anywhere."),
+        ("How it works", "Tools run inside your browser, with no account and no sign-up. When you compress a photo or merge a PDF on PakToolkit, the work happens on your own phone or computer and your file is not uploaded to us. A few tools use outside services in ways that are stated on their pages, such as Urdu Voice Typing using your browser's speech service, and the site uses Google Analytics cookies; the Privacy and Cookie Policies give the full, consistent picture."),
         ("Who runs it", "PakToolkit is an independent Pakistani project, run by the same maker behind mrjobs.top, a free job board for Pakistan. Tool ideas and corrections from visitors directly shape what gets built next, send yours through the Contact page."),
     ]),
     "contact": ("Contact PakToolkit", [
@@ -1253,14 +1253,14 @@ TRUST = {
         ("Response time", "PakToolkit is run by a small team, so replies can take a few days. Urgent calculator errors reported with an official source are fixed on priority."),
     ]),
     "privacy-policy": ("Privacy Policy", [
-        ("The short version", "PakToolkit tools run in your browser. We do not upload, receive, store or sell your files or the numbers you enter into calculators. There are no user accounts on PakToolkit."),
-        ("Your files and inputs", "Images, PDFs and documents you open in a tool are processed locally on your device by JavaScript in the page. They are never transmitted to us or to any third party by the tools themselves. Closing the tab removes everything."),
-        ("What the website itself loads", "PakToolkit pages are static files. PDF tools load open-source libraries (pdf-lib and pdf.js) from a public CDN (jsDelivr) only when you use those tools; those libraries run locally in your browser. Standard web hosting logs (such as IP address and page requested) may be kept by the hosting provider for security and are not used to identify individual tool usage."),
+        ("The short version", "PakToolkit tools run in your browser. We do not upload, receive, store or sell your files or the numbers you enter into calculators, and there are no user accounts. The site does use Google Analytics cookies, and a few tools have stated exceptions, such as voice typing using your browser's speech service; both are explained below so this page and the Cookie Policy say the same thing."),
+        ("Your files and inputs", "Images, PDFs and documents you open in a tool are processed locally on your device by JavaScript in the page and are not transmitted to PakToolkit. Closing the tab removes them. The stated exceptions are: Urdu Voice Typing sends your speech to your browser's own speech service for conversion (your written text stays on your device); the background-removal tools download an AI model to your device once, your photo itself is not uploaded; the Gazette Searcher downloads the official board gazette PDF to your device to search it locally; and the CV Maker sends your name, email and city to MrJobs only if you tick the optional subscription box yourself."),
+        ("What the website itself loads", "PakToolkit pages are static files. Some tools load open-source libraries (such as pdf-lib and pdf.js) or an AI model from a public CDN only when you use them; those files run locally in your browser and receive nothing you enter. Standard web hosting logs (such as IP address and page requested) may be kept by the hosting provider for security and are not used to identify individual tool usage."),
         ("Cookies and analytics", "PakToolkit uses Google Analytics 4 to understand its traffic; it sets analytics cookies (such as _ga), and we set no advertising cookies. Two small choices are also remembered in your browser's local storage, on your own device only, the full details are in the Cookie Policy."),
         ("Changes", "If this policy changes, the new version will be published on this page. Questions about privacy can be sent via the Contact page."),
     ]),
     "cookie-policy": ("Cookie Policy", [
-        ("The short version", "PakToolkit uses one analytics service, Google Analytics, which sets cookies so we can understand our traffic and which tools people use. We set no advertising cookies, and we do not sell data. Our tools run entirely in your browser, and nothing you type or open in a tool is uploaded to us."),
+        ("The short version", "PakToolkit uses one analytics service, Google Analytics, which sets cookies so we can understand our traffic and which tools people use. We set no advertising cookies, and we do not sell data. Tools run in your browser and nothing you type or open in a tool is uploaded to PakToolkit; the few stated exceptions, such as voice typing using your browser's speech service, are listed in the Privacy Policy."),
         ("Cookies and local storage", "A cookie is a small file a website asks your browser to store and send back on later visits. Local storage is similar storage that stays on your device and is never sent to a server automatically. PakToolkit itself uses local storage for two small things, listed below; the cookies used on this site come from Google Analytics, described in its own section below."),
         ("What we remember on your device", "First, your cookie-banner choice (saved as pt-cookie-consent), so the banner does not keep asking on every page. Second, in the Ramadan Calendar Maker, whether the premium designs were unlocked on this device (saved as r-premium). Both entries live only in your browser on your own device; we cannot see them, and they are never transmitted to us."),
         ("Analytics cookies, Google Analytics", "We use Google Analytics 4 (measurement ID G-DLES5DCSJN) to count visits and see which tools are used, so we know what to improve. Google Analytics sets cookies (the main one is called _ga) that give your browser a random ID and record general usage statistics, pages visited, approximate location and device type. These cookies never receive anything you type or open in a tool, and we do not use them for advertising. If you prefer not to be counted, you can block or delete cookies for paktoolkit.top in your browser settings, or use Google's Analytics opt-out add-on; the tools will keep working exactly the same."),
@@ -1285,7 +1285,7 @@ TRUST = {
 CATEGORIES["urdu-ai-tools"] = {
     "name": "Urdu & AI Tools",
     "icon": "🎙️",
-    "intro": "Urdu-first tools powered by your browser and AI: speak Urdu and get written text with the Urdu voice typing tool, free, with no account and nothing uploaded.",
+    "intro": "Urdu-first tools powered by your browser and AI: speak Urdu and get written text with the Urdu voice typing tool, free and with no account. Speech is converted by your browser's speech service and your written text stays on your device.",
     "tools": ["urdu-voice-typing"],
 }
 CATEGORIES["ai-prompts"] = {

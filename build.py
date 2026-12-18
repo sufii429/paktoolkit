@@ -165,7 +165,7 @@ HEADER = """<header class="site"><div class="wrap header-in">
 <a href="/pakistan-calculators/">Pakistan Calculators</a>
 <a href="/image-tools/">Image Tools</a>
 <a href="/pdf-tools/">PDF Tools</a>
-<a href="/everyday-calculators/">Everyday</a>
+<a href="/everyday-calculators/">Work Tools</a>
 <a href="/urdu-ai-tools/">Urdu AI Tools</a>
 <a href="/about/">About</a>
 <a href="/tools/">All Tools</a>
@@ -190,15 +190,15 @@ def tabbar(active):
 
 def footer(active="", extra=""):
     return """<footer class="site"><div class="wrap">
-<p><strong>PakToolkit</strong>, free online tools for Pakistan. Every tool runs in your browser; your files never leave your device.</p>
+<p><strong>PakToolkit</strong>, free online tools for Pakistan. Tools run in your browser and your files are not uploaded to PakToolkit; see our <a href="/privacy-policy/">Privacy Policy</a> for the few exceptions.</p>
 <p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a></p>
 <p>Our other projects: <a href="https://mrjobs.top/">MrJobs, Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha, Urdu Film Reviews</a></p>
-<p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Everyday Calculators</a> <a href="/cards-invitations/">Cards &amp; Invitations</a> <a href="/urdu-ai-tools/">Urdu AI Tools</a> <a href="/ai-prompts/">AI Prompts</a></p>
+<p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Work &amp; Business Tools</a> <a href="/cards-invitations/">Cards &amp; Invitations</a> <a href="/urdu-ai-tools/">Urdu AI Tools</a> <a href="/ai-prompts/">AI Prompts</a></p>
 </div></footer>
 """ + tabbar(active) + """
 <script src="/assets/tools.js" defer></script>
 """ + extra + """
-<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic, no advertising cookies, and nothing you enter in a tool ever leaves your device. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
+<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic, with no advertising cookies. What you enter in a tool is not uploaded to PakToolkit; the Cookie Policy lists the few exceptions, such as your browser's speech service. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
 <script>(function(){try{var k="pt-cookie-consent";if(!localStorage.getItem(k)){var b=document.getElementById("cookiebar");if(b){b.hidden=false;document.getElementById("cookieok").addEventListener("click",function(){try{localStorage.setItem(k,"1");}catch(e){}b.hidden=true;});}}}catch(e){}})();</script>
 <div class="search-palette" id="search-palette" hidden role="dialog" aria-label="Search tools">
 <div class="search-box">
@@ -325,7 +325,7 @@ def tool_page(path, row):
         _p = PETROL["prices"]["petrol"]
         example = re.sub(r"at Rs [\d,.]+ per litre costs Rs [\d,.]+",
                          f"at {_rs(_p)} per litre costs Rs {12 * _p:,.0f}", example)
-    privacy = '<p class="privacy">🔒 Your files never leave your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else ('<p class="privacy">🔒 Everything runs in your browser, your voice and text are never uploaded to us.</p>' if t["cat"] in ("urdu-ai-tools", "ai-prompts") else '<p class="privacy">🔒 Your numbers never leave your device, everything is calculated in your browser.</p>')
+    privacy = '<p class="privacy">🔒 Your files are not uploaded to PakToolkit, they are processed on your device.</p>' if t["cat"] in ("image-tools", "pdf-tools") else ('<p class="privacy">🔒 Voice typing uses your browser\'s speech service to convert speech; your written text stays on your device and is not uploaded to PakToolkit.</p>' if t["cat"] == "urdu-ai-tools" else ('<p class="privacy">🔒 These prompts are plain text to copy; PakToolkit does not receive your photo.</p>' if t["cat"] == "ai-prompts" else '<p class="privacy">🔒 Your numbers are not uploaded to PakToolkit, everything is calculated in your browser.</p>'))
     body = f"""{head(row, path)}
 <body>
 {HEADER}
@@ -382,7 +382,8 @@ def category_page(path, row):
 
 STAR_TOOLS = ["passport-size-photo-maker", "ramadan-calendar-maker", "wedding-invitation-maker", "eid-card-maker"]  # Mazeen's star tools, always on top of the homepage.
 
-# "Most Used" (Jellykit Phase 1, Mazeen's decision 5 Dec 2026): GA4-verified
+# "Featured Tools" (shown as "Most Used" until 18 Dec 2026, renamed because
+# the label implied current usage data): originally GA4-verified
 # top tool pages, last 30 days (5 Nov - 4 Dec 2026, 75 views). Homepage (42),
 # About (4) and the PARKed PDF Editor (5) were excluded, only tool pages kept.
 # Order is Mazeen's: CV Maker, PDF Tools, Urdu Voice Typing, AI Prompts,
@@ -493,7 +494,7 @@ def home_page(path, row):
     most_cards = "\n".join(
         f'<a class="card tool-card" data-search="{esc(n + " " + b)}" href="/{s}/"><h3>{esc(n)}</h3><p>{esc(b)}</p></a>'
         for s, n, b in MOST_USED)
-    most_section = f'<section class="cat-section"><h2>Most Used</h2><div class="grid">{most_cards}</div></section>'
+    most_section = f'<section class="cat-section"><h2>Featured Tools</h2><div class="grid">{most_cards}</div></section>'
     sections = [f'<section class="cat-section star-section"><h2>Star Tools</h2><div class="grid">{star_cards}</div></section>']
     for cslug, cat in CATEGORIES.items():
         cards = "\n".join(card(s) for s in cat["tools"])
@@ -516,7 +517,7 @@ def home_page(path, row):
 <section class="panel-block">
 <h2>Why PakToolkit</h2>
 <p><strong>Pakistan first:</strong> global tool sites do not have Pakistani tariff slabs, the MDCAT 10/40/50 formula or a Marla/Kanal converter. We do.</p>
-<p><strong>Private by design:</strong> every tool runs inside your browser. Your images, PDFs and numbers are never uploaded to a server, we could not see them even if we wanted to.</p>
+<p><strong>Private by design:</strong> tools run inside your browser and your images, PDFs and numbers are not uploaded to PakToolkit. The few exceptions, such as voice typing using your browser's speech service, are listed in our Privacy Policy.</p>
 <p><strong>Free, no sign-up:</strong> open a tool and use it. No accounts, no watermarks, no “premium” lock on basic tools.</p>
 <h2>Frequently asked questions</h2>
 {faq_html(HOME_FAQS)}
@@ -545,7 +546,7 @@ def not_found_page():
 <p>The tool or page you are looking for is not here. Try one of the tools below, or head back home.</p>
 <a class="btn-primary" href="/">Back to Tools</a>
 </div>
-<section class="cat-section"><h2>Most Used</h2><div class="grid">{cards}</div></section>
+<section class="cat-section"><h2>Featured Tools</h2><div class="grid">{cards}</div></section>
 </main>
 {footer('home')}"""
 
