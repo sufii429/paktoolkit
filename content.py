@@ -539,7 +539,7 @@ TOOLS["split-pdf"] = _tool(
 TOOLS["jpg-to-pdf"] = _tool(
     "jpg-to-pdf", "pdf-tools", "JPG to PDF Converter", "🖼️",
     "Images to PDF, and PDF pages back to JPG, in one private tool.",
-    "This jpg to pdf converter does both directions: turn one or more JPG/PNG images into a single PDF, or render every page of a PDF into JPG images. Everything happens in your browser, no uploads, no sign-up.",
+    "This free online jpg to pdf converter does both directions: turn one or more JPG/PNG images into a single PDF, or render every page of a PDF into JPG images. Everything happens in your browser, no uploads, no sign-up.",
     """
 <h3>Mode 1, Images to PDF</h3>
 <label for="j-files">Choose images (JPG / PNG)</label>
