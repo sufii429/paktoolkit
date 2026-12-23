@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-22T03:05:22.107Z",
-  "outcome": "updated",
-  "detail": " fetch-fail:Dawn unresolved-link:Business Recorder unresolved-link:Dawn unresolved-link:Business Recorder {\"petrol\":301,\"hsd\":313,\"sko\":229.34,\"ldo\":182.39} via PSO + Shell Pakistan (price-board)"
+  "lastRun": "2026-12-23T03:05:23.073Z",
+  "outcome": "no-change",
+  "detail": " fetch-fail:Dawn unresolved-link:Business Recorder unresolved-link:Dawn prices unchanged, confirmed by PSO + Dawn (headline)"
 }
