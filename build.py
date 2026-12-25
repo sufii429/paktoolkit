@@ -584,7 +584,7 @@ def trust_page(path, row):
     parts = []
     for h, p in sections:
         parts.append(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>")
-    mail = '<p>Email: <a href="mailto:sufyanbarret@gmail.com">sufyanbarret@gmail.com</a></p>' if slug == "contact" else ""
+    mail = '<p>Email: <a href="mailto:hello@paktoolkit.top">hello@paktoolkit.top</a></p>' if slug == "contact" else ""
     if slug == "cookie-policy":
         mail = '<p>See also: <a href="/privacy-policy/">Privacy Policy</a></p>'
     elif slug == "privacy-policy":
