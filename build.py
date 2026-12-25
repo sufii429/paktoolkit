@@ -121,14 +121,7 @@ def head(row, path):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DLES5DCSJN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-  gtag('config', 'G-DLES5DCSJN');
-</script>
+<!-- Google Analytics loads only after cookie Accept (see consent bar in footer) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
@@ -191,15 +184,50 @@ def tabbar(active):
 def footer(active="", extra=""):
     return """<footer class="site"><div class="wrap">
 <p><strong>PakToolkit</strong>, free online tools for Pakistan. Tools run in your browser and your files are not uploaded to PakToolkit; see our <a href="/privacy-policy/">Privacy Policy</a> for the few exceptions.</p>
-<p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a></p>
+<p><a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy-policy/">Privacy Policy</a> <a href="/cookie-policy/">Cookie Policy</a> <a href="/terms/">Terms of Use</a> <a href="/disclaimer/">Disclaimer</a> <button type="button" class="cookie-settings" id="cookieSettings">Cookie settings</button></p>
 <p>Our other projects: <a href="https://mrjobs.top/">MrJobs, Jobs in Pakistan</a> · <a href="https://kitaabcha.blogspot.com/">Kitaabcha, Urdu Film Reviews</a></p>
 <p><a href="/pakistan-calculators/">Pakistan Calculators</a> <a href="/image-tools/">Image Tools</a> <a href="/pdf-tools/">PDF Tools</a> <a href="/everyday-calculators/">Work &amp; Business Tools</a> <a href="/cards-invitations/">Cards &amp; Invitations</a> <a href="/urdu-ai-tools/">Urdu AI Tools</a> <a href="/ai-prompts/">AI Prompts</a></p>
 </div></footer>
 """ + tabbar(active) + """
 <script src="/assets/tools.js" defer></script>
 """ + extra + """
-<div id="cookiebar" class="cookiebar" hidden><p>🍪 PakToolkit uses Google Analytics cookies to understand its traffic, with no advertising cookies. What you enter in a tool is not uploaded to PakToolkit; the Cookie Policy lists the few exceptions, such as your browser's speech service. See our <a href="/cookie-policy/">Cookie Policy</a>.</p><button id="cookieok" type="button">Theek hai (OK)</button></div>
-<script>(function(){try{var k="pt-cookie-consent";if(!localStorage.getItem(k)){var b=document.getElementById("cookiebar");if(b){b.hidden=false;document.getElementById("cookieok").addEventListener("click",function(){try{localStorage.setItem(k,"1");}catch(e){}b.hidden=true;});}}}catch(e){}})();</script>
+<div id="cookiebar" class="cookiebar" role="dialog" aria-label="Cookie consent" hidden><p>We use Google Analytics cookies to count visits. Accept to allow them, or reject and only essential storage will be used. <a href="/privacy-policy/">Privacy Policy</a></p><div class="cookie-btns"><button id="cookieReject" type="button">Reject</button><button id="cookieAccept" type="button">Accept</button></div></div>
+<script>(function(){
+var KEY="pt-cookie-consent",GA_ID="G-DLES5DCSJN",loaded=false;
+var bar=document.getElementById("cookiebar");
+function loadGA(){
+  if(loaded)return;loaded=true;
+  window["ga-disable-"+GA_ID]=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  var sc=document.createElement("script");sc.async=true;
+  sc.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
+  document.head.appendChild(sc);
+  window.gtag("js",new Date());window.gtag("config",GA_ID);
+}
+function clearGA(){
+  window["ga-disable-"+GA_ID]=true;
+  document.cookie.split(";").forEach(function(c){
+    var name=c.split("=")[0].trim();
+    if(name.indexOf("_ga")===0){
+      document.cookie=name+"=; Max-Age=0; path=/";
+      document.cookie=name+"=; Max-Age=0; path=/; domain="+location.hostname;
+      document.cookie=name+"=; Max-Age=0; path=/; domain=."+location.hostname;
+    }
+  });
+}
+function apply(choice){
+  if(choice==="accepted"){loadGA();}else{clearGA();}
+  if(bar)bar.hidden=true;
+}
+function save(choice){try{localStorage.setItem(KEY,choice);}catch(e){}apply(choice);}
+var a=document.getElementById("cookieAccept"),r=document.getElementById("cookieReject"),set=document.getElementById("cookieSettings");
+if(a)a.addEventListener("click",function(){save("accepted");});
+if(r)r.addEventListener("click",function(){save("rejected");});
+if(set)set.addEventListener("click",function(){if(bar){bar.hidden=false;}});
+var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+if(saved==="accepted"||saved==="rejected"){apply(saved);}else if(bar){bar.hidden=false;}
+})();</script>
 <div class="search-palette" id="search-palette" hidden role="dialog" aria-label="Search tools">
 <div class="search-box">
 <input id="search-input" type="search" placeholder="Search tools, try 'passport' or 'zakat'" aria-label="Search tools" autocomplete="off">
