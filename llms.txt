@@ -1,0 +1,19 @@
+# PakToolkit
+
+> PakToolkit offers free online tools made for Pakistan: bijli bill, salary tax, MDCAT aggregate and zakat calculators, petrol prices, and image and PDF tools. No sign-up. Tools run in the browser and files stay on the visitor's device. PakToolkit is a SilSilk project.
+
+## Main pages
+
+- [Home](https://paktoolkit.top/): All free tools for Pakistan.
+- [Pakistan calculators](https://paktoolkit.top/pakistan-calculators/): Bijli bill, salary tax, zakat, Marla and Kanal converter and more.
+- [Petrol prices](https://paktoolkit.top/petrol-prices/): Latest OGRA petrol, diesel, kerosene and light diesel rates with price history.
+- [Image tools](https://paktoolkit.top/image-tools/): Compress images to KB, passport size photos and image conversion.
+- [PDF tools](https://paktoolkit.top/pdf-tools/): Edit PDF text, merge PDF, split PDF and JPG to PDF.
+- [Bijli bill calculator](https://paktoolkit.top/bijli-bill-calculator/): Electricity bill estimate from units used, slab-wise with GST.
+- [Salary tax calculator](https://paktoolkit.top/salary-tax-calculator-pakistan/): Income tax on salary in Pakistan for 2026-27.
+- [CV maker](https://paktoolkit.top/cv-maker/): Create a CV online and download it as a free PDF.
+
+## About and contact
+
+- [About](https://paktoolkit.top/about/): About PakToolkit.
+- [Contact](https://paktoolkit.top/contact/): Suggestions, corrections and tool requests.

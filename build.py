@@ -604,10 +604,22 @@ def sitemap(urls):
     prio = {"/": "1.0", "/pakistan-calculators/": "0.9", "/image-tools/": "0.9", "/pdf-tools/": "0.9",
             "/everyday-calculators/": "0.8", "/about/": "0.5", "/contact/": "0.5",
             "/privacy-policy/": "0.4", "/cookie-policy/": "0.4", "/terms/": "0.4", "/disclaimer/": "0.4"}
+    # lastmod comes from the seo-meta.csv lastmod column, the date that page
+    # last really changed. Update that cell when a page changes; never stamp
+    # the build date. The petrol page follows petrol.json instead, which the
+    # price bot updates only when prices actually change.
+    petrol_lastmod = ""
+    try:
+        with open(os.path.join(HERE, "petrol.json"), encoding="utf-8") as fh:
+            petrol_lastmod = str(json.load(fh).get("updated", "")).strip()
+    except Exception:
+        petrol_lastmod = ""
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         p = u[len(BASE):] or "/"
-        lines.append(f'  <url><loc>{u}</loc><priority>{prio.get(p, "0.8")}</priority></url>')
+        lastmod = petrol_lastmod if p == "/petrol-prices/" else str(META.get(p, {}).get("lastmod", "")).strip()
+        lm = f"<lastmod>{lastmod}</lastmod>" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod) else ""
+        lines.append(f'  <url><loc>{u}</loc>{lm}<priority>{prio.get(p, "0.8")}</priority></url>')
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -693,6 +705,7 @@ def main():
                 with open(_out, "wb") as _of:
                     _of.write(_b64.b64decode(_data))
     shutil.copy(os.path.join(HERE, "robots.txt"), os.path.join(DIST, "robots.txt"))
+    shutil.copy(os.path.join(HERE, "llms.txt"), os.path.join(DIST, "llms.txt"))
     # engine-test.html and imgly-test.html stay in the repo as dormant diagnostics (not copied to dist).
     # Engine comparison concluded 2026-11-09: BiRefNet-lite 512 (WASM + fp32) won and is integrated in tools.js.
     with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
