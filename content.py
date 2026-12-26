@@ -335,7 +335,7 @@ TOOLS["zakat-calculator"] = _tool(
 TOOLS["image-compressor-to-kb"] = _tool(
     "image-compressor-to-kb", "image-tools", "Image Compressor to KB", "🗜️",
     "Shrink a JPG or PNG to an exact KB size for online forms, without uploading it.",
-    "Need to reduce photo size for a job application, admission form or portal that rejects big files? Choose your photo, set the target size in KB, and this tool recompresses it on your own device until it fits.",
+    "Need to reduce photo size for a job application, admission form or portal that rejects big files? Choose your photo, set the target size in KB, and this tool recompresses it on your own device until it fits. This image compressor shrinks JPG and PNG photos to the exact KB limit your form asks for, free and with no sign-up.",
     """
 <label for="c-file">Choose an image (JPG / PNG)</label><input id="c-file" type="file" accept="image/*">
 <label for="c-target">Target size (KB)</label><input id="c-target" type="number" inputmode="numeric" enterkeyhint="done" min="10" value="200">
