@@ -504,7 +504,7 @@ def directory_page(path, row):
 <main class="wrap">
 <div class="hero">
 <h1>{esc(row['h1'])}</h1>
-<p>{esc(row['meta_description'])}</p>
+<p>Every PakToolkit tool in one list. Search by name or pick a category.</p>
 <p>All {total} pages on PakToolkit, grouped by category. New tools join this list automatically.</p>
 <button class="btn-primary" type="button" data-open-search>Search tools (Ctrl+K)</button>
 </div>
@@ -536,6 +536,7 @@ def home_page(path, row):
 <h1>{esc(row['h1'])}</h1>
 <p>Free online tools made for Pakistan, bijli bill, salary tax, MDCAT aggregate and zakat calculators, plus image and PDF tools such as our <a href="/passport-size-photo-maker/">passport size photo maker</a>. No sign-up, works on mobile, and your files stay on your device.</p>
 <input class="searchbox" id="toolSearch" type="search" placeholder="Search tools… try “bijli”, “pdf” or “zakat”" aria-label="Search tools">
+<p><a href="/tools/">Browse all tools</a></p>
 </div>
 {most_section}
 <section class="cv-panel"><h2 class="cv-title">{esc(TOOLS["cv-maker"]["name"])}</h2><p class="cv-desc">{esc(TOOLS["cv-maker"]["blurb"])}</p><a class="btn-primary" href="/cv-maker/">{esc(TOOLS["cv-maker"]["name"])}</a></section>
