@@ -731,6 +731,8 @@ def main():
     with open(os.path.join(DIST, "manifest.webmanifest"), "w", encoding="utf-8") as _mf:
         json.dump(_manifest, _mf, ensure_ascii=False, indent=2)
         _mf.write("\n")
+    with open(os.path.join(DIST, "_headers"), "w", encoding="utf-8") as _hf:
+        _hf.write("/manifest.webmanifest\n  Content-Type: application/manifest+json\n")
     shutil.copy(os.path.join(HERE, "robots.txt"), os.path.join(DIST, "robots.txt"))
     shutil.copy(os.path.join(HERE, "llms.txt"), os.path.join(DIST, "llms.txt"))
     # engine-test.html and imgly-test.html stay in the repo as dormant diagnostics (not copied to dist).
