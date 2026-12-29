@@ -72,6 +72,8 @@ def schema_for(path, row, extra=None):
         tool = TOOLS[slug]
         out.append(ld({"@context": "https://schema.org", "@type": "WebApplication", "name": row["h1"], "url": url,
                        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any, browser",
+                       "browserRequirements": "Requires JavaScript", "inLanguage": "en",
+                       "isAccessibleForFree": True,
                        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "PKR"},
                        "description": row["meta_description"]}))
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
@@ -145,6 +147,7 @@ def head(row, path):
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,10 +240,10 @@ if(saved==="accepted"||saved==="rejected"){apply(saved);}else if(bar){bar.hidden
 </div>
 </body></html>"""
 
-def card(slug):
+def card(slug, level=3):
     t = TOOLS[slug]
     search = esc(t["name"] + " " + t["blurb"])
-    return f'<a class="card tool-card" data-search="{search}" href="/{slug}/"><h3>{esc(t["name"])}</h3><p>{esc(t["blurb"])}</p></a>'
+    return f'<a class="card tool-card" data-search="{search}" href="/{slug}/"><h{level}>{esc(t["name"])}</h{level}><p>{esc(t["blurb"])}</p></a>'
 
 def faq_html(faqs):
     parts = []
@@ -328,6 +331,8 @@ BODY_LINKS = {
 }
 
 HUB_LINKS = {
+    "image-tools": '<p class="note">Applying for a job? Start with the <a href="/passport-size-photo-maker/">passport size photo maker</a>, then <a href="/image-compressor-to-kb/">compress the photo to the KB limit</a> your form asks for.</p>',
+    "urdu-ai-tools": '<p class="note">Want tested AI looks as well? Browse our <a href="/ai-prompts/">AI prompts for Lollywood photos and shadi cards</a>, each one actually run before publishing.</p>', 
     # Item 11: cards-invitations hub -> ramadan + eid
     "cards-invitations": '<p class="note">Planning for Ramadan? Make a <a href="/ramadan-calendar-maker/">Ramadan calendar with sehri and iftar times</a> for your city. For Eid, <a href="/eid-card-maker/">make an Eid card with your name</a> and share it on WhatsApp.</p>',
     # Item 1 fallback: ai-prompts hub -> urdu-ai-tools hub
@@ -347,7 +352,8 @@ def tool_page(path, row):
                          f"<ol dir=\"rtl\" lang=\"ur\" style=\"font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.4;text-align:right\">{items_ur}</ol>")
     rel_cards = "\n".join(card(s) for s in related(slug))
     disclaimer = '<p class="note">Disclaimer: figures from this calculator are estimates based on published rates. The official figure, from your DISCO bill, FBR or the relevant authority, is always final. See our <a href="/disclaimer/">Disclaimer</a>.</p>' if t["disclaimer"] else ""
-    ui_html = t["ui"]
+    ui_html = re.sub(r"<h4(?=[\s>])", "<h3", t["ui"]).replace("</h4>", "</h3>")
+    ui_html = re.sub(r"<h3(?=[\s>])", '<h2 class="tool-sub"', ui_html).replace("</h3>", "</h2>")
     if slug == "petrol-prices" and PETROL:
         ui_html = petrol_dynamic(ui_html)
         _p = PETROL["prices"]["petrol"]
@@ -388,7 +394,7 @@ def tool_page(path, row):
 def category_page(path, row):
     slug = path.strip("/")
     cat = CATEGORIES[slug]
-    cards = "\n".join(card(s) for s in cat["tools"])
+    cards = "\n".join(card(s, level=2) for s in cat["tools"])
     body_html = ""
     if cat.get("body"):
         body_html = "\n" + "\n".join(f"<p>{esc(p)}</p>" for p in cat["body"])
@@ -705,6 +711,26 @@ def main():
                 os.makedirs(os.path.dirname(_out), exist_ok=True)
                 with open(_out, "wb") as _of:
                     _of.write(_b64.b64decode(_data))
+    # Web app manifest (25 Dec audit: missing). Icons are the existing brand
+    # icons only; no new artwork. Theme/background match the site palette.
+    _manifest = {
+        "name": "PakToolkit",
+        "short_name": "PakToolkit",
+        "description": "Free online tools for Pakistan: calculators, image and PDF tools that run in your browser.",
+        "lang": "en",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#FDFBF7",
+        "theme_color": "#0B5136",
+        "icons": [
+            {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+        ],
+    }
+    with open(os.path.join(DIST, "manifest.webmanifest"), "w", encoding="utf-8") as _mf:
+        json.dump(_manifest, _mf, ensure_ascii=False, indent=2)
+        _mf.write("\n")
     shutil.copy(os.path.join(HERE, "robots.txt"), os.path.join(DIST, "robots.txt"))
     shutil.copy(os.path.join(HERE, "llms.txt"), os.path.join(DIST, "llms.txt"))
     # engine-test.html and imgly-test.html stay in the repo as dormant diagnostics (not copied to dist).

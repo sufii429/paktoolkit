@@ -25,7 +25,7 @@ nav.mainnav a:hover{background:rgba(255,255,255,.16);color:#fff}
 .searchbox{width:100%;padding:15px 18px;font-size:1.06rem;border:2.5px solid var(--ink);border-radius:0;min-height:56px;background:#fff;box-shadow:none;font-family:inherit}
 h1{font-size:1.7rem;line-height:1.25;margin:14px 0 8px}
 h2{font-size:1.3rem;margin:30px 0 10px}
-h3{font-size:1.08rem;margin:18px 0 6px}
+h3,h2.tool-sub{font-size:1.08rem;margin:18px 0 6px}
 .breadcrumb{font-size:.9rem;color:var(--muted);padding-top:14px}
 .breadcrumb a{color:var(--muted)}
 .grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
@@ -34,7 +34,7 @@ h3{font-size:1.08rem;margin:18px 0 6px}
 .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--green)}
 .grid .card:nth-child(3n+2)::before{background:var(--ink)}
 .card .icon{font-size:1.5rem;width:52px;height:52px;border-radius:0;background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
-.card h3{margin:0 0 3px;color:var(--ink);font-weight:800;font-size:1.06rem;line-height:1.15;letter-spacing:-.01em}
+.card h2,.card h3{margin:0 0 3px;color:var(--ink);font-weight:800;font-size:1.06rem;line-height:1.15;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.5}
 .toolbox{background:#fff;border:2.5px solid var(--ink);border-radius:0;padding:18px;margin:14px 0;box-shadow:none}
 .toolbox label{display:block;font-weight:600;margin:12px 0 4px}
