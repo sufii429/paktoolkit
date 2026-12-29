@@ -18,7 +18,7 @@ CATEGORIES = {
     "pdf-tools": {
         "name": "PDF Tools",
         "icon": "📄",
-        "intro": "Edit, merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
+        "intro": "These free online PDF tools let you edit, merge, split and convert PDFs without uploading them anywhere. Most PDF websites send your documents to their servers; PakToolkit processes every PDF inside your browser, so private documents stay private.",
         "tools": ["pdf-editor", "merge-pdf", "split-pdf", "jpg-to-pdf"],
         "body": [
             "Your documents never leave your device. Most PDF websites work by uploading your file to their server, doing the job there and sending the result back, which means a copy of your document sits on a stranger's computer. PakToolkit is built the other way round: the PDF libraries (pdf-lib and pdf.js) load into your browser and do all the work on your own phone or computer. A bank statement, a CNIC scan, a degree or a signed contract is never transmitted to us, never stored anywhere, and cannot be seen by anyone else. Close the tab and everything is gone.",
