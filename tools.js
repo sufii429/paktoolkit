@@ -783,6 +783,60 @@ function removeBgSmart(img, fileKey, statusEl){
   }).then(function(cc){ smartCutout = cc; smartCutoutKey = fileKey; return cc; });
 }
 
+
+/* Auto face crop: MediaPipe BlazeFace (lazy loaded, on-device) finds the
+   face so the passport frame can put the head at the official size, 29 to
+   34 mm of the 45 mm height. Any failure falls back to the centre crop. */
+var faceDetectorPromise = null;
+function loadFaceDetector(){
+  if (!faceDetectorPromise){
+    faceDetectorPromise = import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs").then(function(mp){
+      return mp.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm").then(function(vision){
+        return mp.FaceDetector.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite", delegate: "CPU" },
+          runningMode: "IMAGE"
+        });
+      });
+    }).catch(function(e){ faceDetectorPromise = null; throw e; });
+  }
+  return faceDetectorPromise;
+}
+function detectFace(img){
+  return loadFaceDetector().then(function(fd){
+    var scale = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(img.naturalWidth * scale);
+    cv.height = Math.round(img.naturalHeight * scale);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    var res = fd.detect(cv), best = null;
+    (res.detections || []).forEach(function(d){
+      var b = d.boundingBox;
+      if (!best || b.width * b.height > best.width * best.height) best = b;
+    });
+    if (!best) return null;
+    return { x: best.originX / scale, y: best.originY / scale, w: best.width / scale, h: best.height / scale };
+  }).catch(function(){ return null; });
+}
+function passportCrop(W, H, face, zoom){
+  var ratio = 35 / 45, cropW, cropH, sx, sy;
+  if (face){
+    /* The detector box is about 55% of the full head height, so a crop
+       1/0.375 times the box puts the head near 68% of the frame. */
+    cropH = face.h / 0.375 / zoom; cropW = cropH * ratio;
+    sx = face.x + face.w / 2 - cropW / 2;
+    sy = face.y + face.h / 2 - cropH * 0.54;
+  } else {
+    cropW = W / zoom; cropH = cropW / ratio;
+    if (cropH > H / zoom) { cropH = H / zoom; cropW = cropH * ratio; }
+    sx = (W - cropW) / 2; sy = (H - cropH) / 3;
+  }
+  if (cropW > W) { cropW = W; cropH = cropW / ratio; }
+  if (cropH > H) { cropH = H; cropW = cropH * ratio; }
+  sx = Math.max(0, Math.min(sx, W - cropW));
+  sy = Math.max(0, Math.min(sy, H - cropH));
+  return { sx: sx, sy: sy, cropW: cropW, cropH: cropH };
+}
+
 var PASSPORT_BLUE = "#4f9fe0";
 var passportCanvas = null;
 function initPassport(){
@@ -796,14 +850,15 @@ function initPassport(){
     var wantsBg = !$("p-bg") || $("p-bg").value !== "keep";
     if (!hasFile && !wantsBg) return;
     preEl.style.display = "";
-    if (!birefWarmPromise) preEl.textContent = "AI tayyar ho raha hai, model is downloading in the background; set your photo and zoom meanwhile…";
+    if (!birefWarmPromise) preEl.textContent = "The AI is getting ready, the model is downloading in the background; set your photo and zoom meanwhile…";
     warmBiref(function(got, total){
-      if (total > 1 && !smartCutout) preEl.textContent = "AI tayyar ho raha hai, model download: " + Math.round(100 * got / total) + "% (first time only)";
+      if (total > 1 && !smartCutout) preEl.textContent = "The AI is getting ready, model download: " + Math.round(100 * got / total) + "% (first time only)";
     });
     birefWarmPromise.then(function(){ if (!smartCutout) preEl.textContent = "AI is ready ✓, your photo will now process right away."; });
   }
   if ($("p-file")) $("p-file").addEventListener("change", warm);
   if ($("p-bg")) $("p-bg").addEventListener("change", warm);
+  if ($("p-file")) $("p-file").addEventListener("change", function(){ loadFaceDetector().catch(function(){}); });
   $("p-go").addEventListener("click", async function(){
     var f = $("p-file").files[0], status = $("p-status"), out = $("p-result");
     out.textContent = ""; status.textContent = "";
@@ -811,11 +866,10 @@ function initPassport(){
     status.textContent = "Photo: " + f.name;
     try {
       var img = await fileToImage(f), zoom = parseFloat($("p-zoom").value) || 1;
-      var ratio = 35 / 45; /* width : height */
-      var cropW = img.naturalWidth / zoom, cropH = cropW / ratio;
-      if (cropH > img.naturalHeight / zoom) { cropH = img.naturalHeight / zoom; cropW = cropH * ratio; }
-      cropW = Math.min(cropW, img.naturalWidth); cropH = Math.min(cropH, img.naturalHeight);
-      var sx = (img.naturalWidth - cropW) / 2, sy = (img.naturalHeight - cropH) / 3;
+      status.textContent = "Finding your face for the passport crop…";
+      var face = await detectFace(img);
+      var crop = passportCrop(img.naturalWidth, img.naturalHeight, face, zoom);
+      var sx = crop.sx, sy = crop.sy, cropW = crop.cropW, cropH = crop.cropH;
       var cv = document.createElement("canvas"); cv.width = 413; cv.height = 531;
       var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 413, 531);
       var bgMode = $("p-bg") ? $("p-bg").value : "keep", failMsg = "";
@@ -825,13 +879,10 @@ function initPassport(){
         status.textContent = "Removing the background with AI, the first time, the model downloads once (about 190 MB, Wi-Fi recommended), then every photo is instant…";
         try {
           var cutout = await removeBgSmart(img, f.name + ":" + f.size + ":" + f.lastModified, status);
-          var cw2 = cutout.width / zoom, ch2 = cw2 / ratio;
-          if (ch2 > cutout.height / zoom) { ch2 = cutout.height / zoom; cw2 = ch2 * ratio; }
-          cw2 = Math.min(cw2, cutout.width); ch2 = Math.min(ch2, cutout.height);
-          var csx = (cutout.width - cw2) / 2, csy = (cutout.height - ch2) / 3;
+          var cs = cutout.width / img.naturalWidth;
           ctx.fillStyle = bgMode === "blue" ? PASSPORT_BLUE : "#ffffff";
           ctx.fillRect(0, 0, 413, 531);
-          ctx.drawImage(cutout, csx, csy, cw2, ch2, 0, 0, 413, 531);
+          ctx.drawImage(cutout, sx * cs, sy * cs, cropW * cs, cropH * cs, 0, 0, 413, 531);
           status.textContent = "";
         } catch(e){
           ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, 413, 531);
@@ -841,7 +892,7 @@ function initPassport(){
       passportCanvas = cv;
       cv.className = "preview"; out.appendChild(cv);
       var b = await canvasBlob(cv, "image/jpeg", 0.95);
-      out.appendChild(el("p", "Passport size: 35 × 45 mm (413 × 531 px at 300 DPI)" + (bgMode !== "keep" && !failMsg ? ", background replaced by the AI matting model: clean hair edges, works on busy backgrounds too." : "")));
+      out.appendChild(el("p", "Passport size: 35 × 45 mm (413 × 531 px at 300 DPI)" + (face ? ", your face was found and framed automatically at the official head size" : ", no face was detected so a centre crop was used, adjust the zoom if the framing looks off") + (bgMode !== "keep" && !failMsg ? ", background replaced by the AI matting model: clean hair edges, works on busy backgrounds too." : ".")));
       out.appendChild(download(URL.createObjectURL(b), "passport-photo.jpg"));
       status.textContent = failMsg; /* keep a removal-failure note visible instead of wiping it */
     } catch(e){ status.textContent = "That file could not be read as an image."; }
