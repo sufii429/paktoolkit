@@ -465,18 +465,27 @@ def petrol_dynamic(ui):
     if not PETROL:
         return ui
     names = [("petrol", "Petrol"), ("hsd", "Diesel (HSD)"), ("sko", "Kerosene (SKO)"), ("ldo", "Light Diesel (LDO)")]
-    cards = "\n".join(
-        f'<div class="fp-card"><div class="fp-name">{n}</div><div class="fp-price">{_rs(PETROL["prices"][k])}</div>{_fp_diff(k)}</div>'
-        for k, n in names)
+    sko_ldo_date = PETROL.get("skoLdoEffective") or PETROL["effective"]
+    partial = sko_ldo_date != PETROL["effective"]
+    def _card(k, n):
+        diff = (f'<div class="fp-diff">Last confirmed {_dstr(sko_ldo_date)}</div>'
+                if partial and k in ("sko", "ldo") else _fp_diff(k))
+        return f'<div class="fp-card"><div class="fp-name">{n}</div><div class="fp-price">{_rs(PETROL["prices"][k])}</div>{diff}</div>'
+    cards = "\n".join(_card(k, n) for k, n in names)
     ui = re.sub(r'(<div id="fp-cards" class="fp-cards">)[\s\S]*?(</div>\s*<p id="fp-meta")',
                 lambda m: m.group(1) + "\n" + cards + "\n" + m.group(2), ui)
+    meta = (f'Petrol and Diesel effective {_dstr(PETROL["effective"])} · Kerosene and Light Diesel last confirmed {_dstr(sko_ldo_date)} · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre'
+            if partial else
+            f'Effective {_dstr(PETROL["effective"])} · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre')
     ui = re.sub(r'(<p id="fp-meta"[^>]*>)[^<]*',
-                lambda m: m.group(1) + f'Effective {_dstr(PETROL["effective"])} · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre', ui)
+                lambda m: m.group(1) + meta, ui)
     rows = "".join(
-        f'<tr><td>{_dstr(h["date"])}</td><td>{h["petrol"]:.2f}</td><td>{h["hsd"]:.2f}</td><td>{h["sko"]:.2f}</td><td>{h["ldo"]:.2f}</td></tr>'
+        f'<tr><td>{_dstr(h["date"])}{" *" if h.get("partial") else ""}</td><td>{h["petrol"]:.2f}</td><td>{h["hsd"]:.2f}</td><td>{h["sko"]:.2f}</td><td>{h["ldo"]:.2f}</td></tr>'
         for h in PETROL.get("history", []))
+    note = ('<p class="small">* Petrol and Diesel updated on this date. Kerosene and Light Diesel are the last confirmed rates from an earlier date.</p>'
+            if any(h.get("partial") for h in PETROL.get("history", [])) else "")
     ui = re.sub(r'(<div id="fp-history">)<table[\s\S]*?</table>',
-                lambda m: m.group(1) + '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + '</table>', ui)
+                lambda m: m.group(1) + '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + '</table>' + note, ui)
     return ui
 
 def dir_card(path):

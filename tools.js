@@ -1081,17 +1081,28 @@ function initPetrol(){
   }
   function render(){
     var names = [["petrol", "Petrol"], ["hsd", "Diesel (HSD)"], ["sko", "Kerosene (SKO)"], ["ldo", "Light Diesel (LDO)"]];
+    var skoLdoDate = data.skoLdoEffective || data.effective;
+    var partial = skoLdoDate !== data.effective;
     $("fp-cards").innerHTML = names.map(function(n){
+      var diff = (partial && (n[0] === "sko" || n[0] === "ldo"))
+        ? '<div class="fp-diff">Last confirmed ' + petrolDate(skoLdoDate) + '</div>'
+        : diffHtml(n[0]);
       return '<div class="fp-card"><div class="fp-name">' + n[1] + '</div><div class="fp-price">' +
-        petrolRs(data.prices[n[0]]) + '</div>' + diffHtml(n[0]) + '</div>';
+        petrolRs(data.prices[n[0]]) + '</div>' + diff + '</div>';
     }).join("");
-    $("fp-meta").textContent = "Effective " + petrolDate(data.effective) +
-      " · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre";
+    $("fp-meta").textContent = partial
+      ? "Petrol and Diesel effective " + petrolDate(data.effective) +
+        " · Kerosene and Light Diesel last confirmed " + petrolDate(skoLdoDate) +
+        " · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre"
+      : "Effective " + petrolDate(data.effective) +
+        " · Source: OGRA (Oil and Gas Regulatory Authority) · Prices per litre";
     var rows = (data.history || []).map(function(h){
-      return "<tr><td>" + petrolDate(h.date) + "</td><td>" + (+h.petrol).toFixed(2) + "</td><td>" +
+      return "<tr><td>" + petrolDate(h.date) + (h.partial ? " *" : "") + "</td><td>" + (+h.petrol).toFixed(2) + "</td><td>" +
         (+h.hsd).toFixed(2) + "</td><td>" + (+h.sko).toFixed(2) + "</td><td>" + (+h.ldo).toFixed(2) + "</td></tr>";
     }).join("");
-    $("fp-history").innerHTML = '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + "</table>";
+    var note = (data.history || []).some(function(h){ return h.partial; })
+      ? '<p class="small">* Petrol and Diesel updated on this date. Kerosene and Light Diesel are the last confirmed rates from an earlier date.</p>' : "";
+    $("fp-history").innerHTML = '<table class="reqtable"><tr><th>Date</th><th>Petrol</th><th>HSD</th><th>SKO</th><th>LDO</th></tr>' + rows + "</table>" + note;
   }
   render();
   fetchPetrol().then(function(d){ data = d; render(); });

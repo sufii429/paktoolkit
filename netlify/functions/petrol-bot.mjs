@@ -10,8 +10,13 @@
 // can confirm PSO's absolutes against the current file). petrol.json is
 // updated ONLY when PSO and at least one independent news source agree
 // exactly on petrol and HSD and nothing conflicts on SKO/LDO.
-// Any doubt = no write. A status file is committed on every run when a
-// token is available, so failures are visible.
+// Partial rule (Sufyan, 30 Dec 2026): SKO/LDO often go unreported for days,
+// which froze the whole file. When petrol and HSD are confirmed exactly by
+// at least three independent sources and no source reports a different
+// SKO/LDO, petrol and HSD update alone. SKO/LDO keep their last confirmed
+// values and date (skoLdoEffective), and the page labels both dates.
+// Any other doubt = no write. A status file is committed on every run when
+// a token is available, so failures are visible.
 //
 // Env vars (Netlify UI):
 //   GITHUB_TOKEN       fine-grained PAT, sufii429/paktoolkit, Contents RW
@@ -260,30 +265,48 @@ export default async () => {
       }
     }
     if (agreed) {
-      if (agreed.sko === null || agreed.ldo === null) {
+      const partial = agreed.sko === null || agreed.ldo === null;
+      const confirmSources = new Set(candidates
+        .filter(c => c.prices.petrol === agreed.petrol && c.prices.hsd === agreed.hsd)
+        .map(c => c.source));
+      if (pso && pso.petrol === agreed.petrol && pso.hsd === agreed.hsd) confirmSources.add("PSO");
+      const skoLdoConflict = candidates.some(c =>
+        (c.prices.sko !== null && c.prices.sko !== current.prices.sko) ||
+        (c.prices.ldo !== null && c.prices.ldo !== current.prices.ldo));
+      if (partial && (confirmSources.size < 3 || skoLdoConflict)) {
         outcome = "partial-agreement";
-        detail += " agreed petrol/hsd but SKO or LDO missing: " + JSON.stringify(agreed);
+        detail += " agreed petrol/hsd but SKO or LDO missing, confirming sources=" +
+                  confirmSources.size + " (" + [...confirmSources].join(", ") + ")" +
+                  (skoLdoConflict ? ", SKO/LDO conflict reported" : "") + ": " + JSON.stringify(agreed);
       } else if (Math.abs(agreed.petrol - current.prices.petrol) > 20 || Math.abs(agreed.hsd - current.prices.hsd) > 20) {
         outcome = "implausible-change";
         detail += " " + JSON.stringify(agreed);
       } else if (agreed.petrol === current.prices.petrol && agreed.hsd === current.prices.hsd &&
-                 agreed.sko === current.prices.sko && agreed.ldo === current.prices.ldo) {
+                 (partial || (agreed.sko === current.prices.sko && agreed.ldo === current.prices.ldo))) {
         outcome = "no-change";
         detail += " prices unchanged, confirmed by " + agreed.sources;
       } else {
         const today = pktToday();
-        const next = { effective: today, updated: today, source: "OGRA",
-          prices: { petrol: agreed.petrol, hsd: agreed.hsd, sko: agreed.sko, ldo: agreed.ldo },
+        const sko = partial ? current.prices.sko : agreed.sko;
+        const ldo = partial ? current.prices.ldo : agreed.ldo;
+        const skoLdoEffective = partial ? (current.skoLdoEffective || current.effective) : today;
+        const next = { effective: today, updated: today, source: "OGRA", skoLdoEffective,
+          prices: { petrol: agreed.petrol, hsd: agreed.hsd, sko, ldo },
           prev: { ...current.prices },
-          history: [ { date: today, petrol: agreed.petrol, hsd: agreed.hsd, sko: agreed.sko, ldo: agreed.ldo },
+          history: [ { date: today, petrol: agreed.petrol, hsd: agreed.hsd, sko, ldo,
+                       ...(partial ? { partial: true } : {}) },
                      ...current.history.filter(h => h.date !== today) ].slice(0, 14) };
         if (process.env.PETROL_BOT_WRITE === "1" && process.env.GITHUB_TOKEN) {
-          await ghPut(process.env.GITHUB_TOKEN, "petrol.json", next, "Petrol prices " + today + " (bot: " + agreed.sources + ")");
-          outcome = "updated";
+          await ghPut(process.env.GITHUB_TOKEN, "petrol.json", next,
+                      "Petrol prices " + today + (partial ? " (partial, SKO/LDO of " + skoLdoEffective + ")" : "") +
+                      " (bot: " + agreed.sources + ")");
+          outcome = partial ? "updated-partial" : "updated";
         } else {
-          outcome = "watch-agreement";
+          outcome = partial ? "watch-partial-agreement" : "watch-agreement";
         }
-        detail += " " + JSON.stringify(next.prices) + " via " + agreed.sources;
+        detail += " " + JSON.stringify(next.prices) + " via " + agreed.sources +
+                  (partial ? ", SKO/LDO kept from " + skoLdoEffective +
+                             ", confirming sources: " + [...confirmSources].join(", ") : "");
       }
     }
   } catch (e) {
