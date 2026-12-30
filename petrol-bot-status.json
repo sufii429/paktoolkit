@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-29T03:05:23.200Z",
-  "outcome": "no-change",
-  "detail": " fetch-fail:Dawn unresolved-link:Dawn prices unchanged, confirmed by PSO + Shell Pakistan (price-board)"
+  "lastRun": "2026-12-30T03:05:23.284Z",
+  "outcome": "partial-agreement",
+  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Pakistan Today pso={\"petrol\":305,\"hsd\":314,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",306,313,\"price-board\"],[\"Pakistan Today\",-1,8,\"headline\"],[\"Business Recorder\",306,313,\"headline\"],[\"Pakistan Today\",-1,8,\"headline\"],[\"The Express Tribune\",306,313,\"article\"]] agreed petrol/hsd but SKO or LDO missing: {\"petrol\":306,"
 }
