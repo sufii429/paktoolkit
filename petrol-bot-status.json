@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-30T03:05:23.284Z",
-  "outcome": "partial-agreement",
-  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Pakistan Today pso={\"petrol\":305,\"hsd\":314,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",306,313,\"price-board\"],[\"Pakistan Today\",-1,8,\"headline\"],[\"Business Recorder\",306,313,\"headline\"],[\"Pakistan Today\",-1,8,\"headline\"],[\"The Express Tribune\",306,313,\"article\"]] agreed petrol/hsd but SKO or LDO missing: {\"petrol\":306,"
+  "lastRun": "2026-12-31T03:05:21.920Z",
+  "outcome": "updated-partial",
+  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Business Recorder unresolved-link:Business Recorder pso={\"petrol\":306,\"hsd\":313,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",306,311,\"price-board\"],[\"Dawn\",306,311,\"headline\"],[\"Dawn\",306,311,\"headline\"],[\"Business Recorder\",306,311,\"headline\"]] {\"petrol\":306,\"hsd\":311,\"sko\":229.16,\"ldo\":183.55} via Shell Pakistan + Bus"
 }
