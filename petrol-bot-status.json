@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-31T03:05:21.920Z",
-  "outcome": "updated-partial",
-  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Business Recorder unresolved-link:Business Recorder pso={\"petrol\":306,\"hsd\":313,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",306,311,\"price-board\"],[\"Dawn\",306,311,\"headline\"],[\"Dawn\",306,311,\"headline\"],[\"Business Recorder\",306,311,\"headline\"]] {\"petrol\":306,\"hsd\":311,\"sko\":229.16,\"ldo\":183.55} via Shell Pakistan + Bus"
+  "lastRun": "2027-01-01T03:05:22.148Z",
+  "outcome": "partial-agreement",
+  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Business Recorder unresolved-link:The Express Tribune pso={\"petrol\":306,\"hsd\":311,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",308,309,\"price-board\"],[\"Dawn\",308,309,\"headline\"],[\"Dawn\",308,309,\"headline\"]] agreed petrol/hsd but SKO or LDO missing, confirming sources=2 (Shell Pakistan, Dawn): {\"petrol\":308,\"hsd\":309,\"sk"
 }
