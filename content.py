@@ -327,7 +327,7 @@ TOOLS["mdcat-aggregate-calculator"] = _tool(
 TOOLS["zakat-calculator"] = _tool(
     "zakat-calculator", "pakistan-calculators", "Zakat Calculator", "🌙",
     "Zakat at 2.5% on cash, gold, silver and savings, checked against the notified nisab.",
-    "This zakat calculator Pakistan Muslims can use before Ramadan or at their yearly Zakat date adds up your cash, gold, silver and other assets, deducts liabilities, checks the total against the government-notified nisab, and calculates 2.5% Zakat if nisab is reached.",
+    "Use this zakat calculator Pakistan Muslims rely on before Ramadan 2027 or on their yearly Zakat date: it adds up your cash, gold, silver and other assets, deducts liabilities, checks the total against the nisab, and calculates 2.5% Zakat if nisab is reached.",
     """
 <label for="z-cash">Cash in hand + bank balances (Rs)</label><input id="z-cash" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
 <label for="z-gold">Value of gold owned (Rs)</label><input id="z-gold" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
@@ -336,16 +336,16 @@ TOOLS["zakat-calculator"] = _tool(
 <label for="z-other">Other zakatable assets, savings, business stock, money owed to you (Rs)</label><input id="z-other" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
 <label for="z-liab">Liabilities, debts you must repay (Rs)</label><input id="z-liab" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0">
 <label for="z-nisab">Nisab (Rs, editable)</label><input id="z-nisab" type="number" inputmode="numeric" enterkeyhint="done" min="0">
-<p class="small">Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver; editable.</p>
+<p class="small">Prefilled with the last Government-notified nisab, for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver. The 1448 AH nisab for Ramadan 2027 is notified before Ramadan and will be updated here when announced; the field stays editable meanwhile.</p>
 <button class="btn" id="z-calc" type="button">Calculate Zakat</button>
 <div class="result" id="z-result" role="status" aria-live="polite"></div>
 """,
     ["Add up your cash, bank balances, and the current value of gold and silver you own.",
      "Add other zakatable assets, subtract debts you must repay, and check the nisab figure.",
      "Press Calculate Zakat, if your net assets reach nisab, Zakat is 2.5% of the net amount."],
-    "Zakat is 2.5% (one-fortieth) of net zakatable wealth held for a full lunar year, payable when that wealth reaches the nisab, the value of 52.5 tola silver (or 7.5 tola gold). Personal items such as your home, car and household goods are not zakatable. The nisab field uses the Government-notified nisab for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver, and stays editable for later years.",
+    "Zakat is 2.5% (one-fortieth) of net zakatable wealth held for a full lunar year, payable when that wealth reaches the nisab, the value of 52.5 tola silver (or 7.5 tola gold). Personal items such as your home, car and household goods are not zakatable. The nisab field is prefilled with the last Government-notified nisab, for 1447 AH (Ramadan 2026): Rs 503,529, based on 52.5 tola silver. The 1448 AH nisab for Ramadan 2027 will replace it here when the Government notifies it before Ramadan, and the field stays editable if you follow a different figure.",
     "Example: net assets of Rs 1,000,000 are above the Rs 503,529 nisab, so Zakat due = 2.5% × 1,000,000 = Rs 25,000.",
-    [("What is the nisab for Zakat in 2026?", "The Government-notified nisab for 1447 AH (Ramadan 2026) is Rs 503,529, based on the value of 52.5 tola silver. If your net zakatable assets are below this, Zakat is not due."),
+    [("What is the nisab for Zakat in 2027?", "The Government notifies the nisab for 1448 AH (Ramadan 2027) before Ramadan begins, based on the value of 52.5 tola silver. Until that figure is announced, this calculator is prefilled with the last notified nisab, for 1447 AH (Ramadan 2026): Rs 503,529, and the field is editable. This page will be updated as soon as the 1448 AH figure is notified. If your net zakatable assets are below the nisab, Zakat is not due."),
      ("How much Zakat is charged on cash and savings?", "2.5% of the total net amount, once it reaches nisab and a lunar year has passed over it."),
      ("Is Zakat due on the house I live in and my car?", "No. Your residence, personal car and household items are not zakatable. Zakat applies to cash, gold, silver, savings and trade goods beyond personal use."),
      ("Should I deduct my debts?", "Yes, money you genuinely owe and must repay is deducted before checking nisab and calculating the 2.5%."),

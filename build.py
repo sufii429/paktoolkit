@@ -276,7 +276,7 @@ UPDATED_NOTES = {
     "salary-tax-calculator-pakistan": '<p class="note">Last updated: November 2026. Source: FBR Circular No. 02 of 2026-27, salaried income tax slabs under the Finance Act 2026.</p>',
     "mdcat-aggregate-calculator": '<p class="note">Last updated: 2026. Formula source: the standard MDCAT aggregate weightage, Matric 10%, FSc 40%, MDCAT 50%.</p>',
     "marla-kanal-converter": '<p class="note">Last updated: 2026. Units: standard Punjab land measurement, 1 Marla = 272.25 sq ft; 1 Kanal = 20 Marla = 5,445 sq ft.</p>',
-    "zakat-calculator": '<p class="note">Last updated: December 2026. Nisab source: Ministry of Poverty Alleviation and Social Safety notification for 1447 AH, Rs 503,529, the value of 52.5 tola silver.</p>',
+    "zakat-calculator": '<p class="note">Last updated: January 2027. Nisab source: Ministry of Poverty Alleviation and Social Safety notification for 1447 AH, Rs 503,529, the value of 52.5 tola silver. The 1448 AH nisab for Ramadan 2027 will be added when it is notified.</p>',
 }
 
 INT_NOTES = {
