@@ -1,5 +1,5 @@
 {
-  "lastRun": "2027-01-01T03:05:22.148Z",
-  "outcome": "partial-agreement",
-  "detail": " fetch-fail:Dawn unresolved-link:Dawn unresolved-link:Business Recorder unresolved-link:The Express Tribune pso={\"petrol\":306,\"hsd\":311,\"sko\":229.16,\"ldo\":183.55} unconfirmed; candidates=[[\"Shell Pakistan\",308,309,\"price-board\"],[\"Dawn\",308,309,\"headline\"],[\"Dawn\",308,309,\"headline\"]] agreed petrol/hsd but SKO or LDO missing, confirming sources=2 (Shell Pakistan, Dawn): {\"petrol\":308,\"hsd\":309,\"sk"
+  "lastRun": "2027-01-02T03:05:21.906Z",
+  "outcome": "updated",
+  "detail": " fetch-fail:Dawn fetch-fail:Dawn fetch-fail:Dawn {\"petrol\":308,\"hsd\":309,\"sko\":229.16,\"ldo\":183.55} via PSO + Shell Pakistan (price-board)"
 }
